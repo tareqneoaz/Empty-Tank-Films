@@ -1,0 +1,503 @@
+{
+ "title": "ONE MORE",
+ "film_id": "one-more",
+ "look": "line",
+ "fps": 30,
+ "gamma": 0.82,
+ "grain": 0.0,
+ "boil": false,
+ "promise": "A man in bed at 1:52 a.m. tries to stop autoplay before the next episode starts.",
+ "logline": "At 1:52 a.m. a man lets the autoplay countdown win one more episode, then four more, until at 3:10 he shuts the lid before it reaches zero and wakes into sunrise.",
+ "want": "one more episode",
+ "need": "to stop before the countdown decides for him",
+ "lie": "one more won't cost anything",
+ "thesis_line": {
+  "text": "Quit before it asks.",
+  "t": 7.85,
+  "dur": 2.1,
+  "y": 210
+ },
+ "hook_type": "the device in second one: NEXT EPISODE IN 5, already counting",
+ "loop_or_bridge": {
+  "type": "mirror",
+  "note": "Opening: the countdown ticks over his glowing face. End: the clock ticks over his face in sunrise light."
+ },
+ "total_seconds": 10.0,
+ "biggest_hit": 7.0,
+ "attempts": [
+  {
+   "t": 2.7,
+   "what": "his hand rises to the lid",
+   "fails_how": "Tomorrow-Me says 'just one more' and the hand drops back"
+  },
+  {
+   "t": 6.4,
+   "what": "his hand rises to the lid again as the countdown restarts",
+   "fails_how": "it does not fail: he shuts the lid before zero"
+  }
+ ],
+ "villain": {
+  "name": "Tomorrow-Me",
+  "design": "the hero's double in crimson lines and crimson slippers, relaxed and smug"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 2.5,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "bedroom, night",
+   "beat": "1:52 a.m. In bed, the laptop on his knees. The episode ends; the screen counts down NEXT EPISODE IN 5 in a crimson ring.",
+   "link": "start",
+   "light_source": "the laptop screen",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "heavy-eyed, hooked",
+   "emotion_intensity": 4,
+   "device_state": "the autoplay countdown at 5, then 4",
+   "open_loop": "Will he close it before it plays?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 0.0,
+     "what": "the countdown ring starts draining"
+    },
+    {
+     "t": 1.3,
+     "what": "insert: the countdown, face on"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 0.4,
+     "what": "countdown tick"
+    },
+    {
+     "t": 1.4,
+     "what": "countdown tick"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_0",
+     "t": 0.4,
+     "sfx": "tick",
+     "gain": 0.9
+    },
+    {
+     "id": "tick_1",
+     "t": 1.4,
+     "sfx": "tick",
+     "gain": 0.9
+    },
+    {
+     "id": "tick_2",
+     "t": 2.4,
+     "sfx": "tick",
+     "gain": 0.9
+    }
+   ],
+   "captions": [
+    {
+     "t": 0.0,
+     "dur": 2.5,
+     "text": "Alarm at 6:30."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "hook",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "laptop",
+    "bed",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 0.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 5%",
+     "note": "him and the glowing laptop"
+    },
+    {
+     "start": 1.3,
+     "size": "insert",
+     "angle": "screen, face on",
+     "move": "push-in 4%",
+     "note": "NEXT EPISODE IN 4, the crimson ring draining"
+    }
+   ],
+   "hud": {
+    "label": "TIME",
+    "value": "1:52",
+    "day": "TUESDAY NIGHT"
+   }
+  },
+  {
+   "id": "s2",
+   "start": 2.5,
+   "end": 5.0,
+   "act": 2,
+   "environment": "bedroom",
+   "location": "bedroom, night",
+   "beat": "His hand rises to the lid. Tomorrow-Me appears behind him, a hand on his shoulder: just one more. The hand drops back to the keys. The countdown hits zero and the next episode plays.",
+   "link": "but",
+   "light_source": "the laptop screen",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "talked out of it",
+   "emotion_intensity": 3,
+   "device_state": "the countdown at 2, 1, then PLAYING",
+   "open_loop": "How long will one more last?",
+   "closes_loop": "Will he close it before it plays?",
+   "new_info_events": [
+    {
+     "t": 2.5,
+     "what": "the wide: the room, the window"
+    },
+    {
+     "t": 2.7,
+     "what": "Tomorrow-Me appears behind him"
+    },
+    {
+     "t": 4.4,
+     "what": "relapse: the countdown hits zero, the next episode plays"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 2.7,
+     "what": "the villain's whisper"
+    },
+    {
+     "t": 4.4,
+     "what": "the episode starts"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_3",
+     "t": 3.4,
+     "sfx": "tick",
+     "gain": 0.9
+    },
+    {
+     "id": "whoosh_play",
+     "t": 4.4,
+     "sfx": "whoosh",
+     "gain": 0.45
+    }
+   ],
+   "captions": [],
+   "villain_lines": [
+    {
+     "t": 2.7,
+     "dur": 2.25,
+     "text": "just one more."
+    }
+   ],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": true,
+   "comment_moment": true,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "laptop",
+    "bed",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 2.5,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 4%",
+     "note": "the bed, the window, Tomorrow-Me behind him"
+    }
+   ],
+   "hud": {
+    "label": "TIME",
+    "value": "1:52",
+    "day": "TUESDAY NIGHT"
+   }
+  },
+  {
+   "id": "s3",
+   "start": 5.0,
+   "end": 6.75,
+   "act": 2,
+   "environment": "bedroom",
+   "location": "bedroom, night",
+   "beat": "3:10 a.m. Four episodes later. The crimson countdown starts again on his face. His brow sets; his hand rises to the lid.",
+   "link": "therefore",
+   "light_source": "the laptop screen",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "spent",
+   "emotion_intensity": 2,
+   "device_state": "the countdown restarting, crimson on his face",
+   "open_loop": "Will he let it play again?",
+   "closes_loop": "How long will one more last?",
+   "new_info_events": [
+    {
+     "t": 5.0,
+     "what": "the close: 3:10 a.m., four episodes later"
+    },
+    {
+     "t": 5.6,
+     "what": "the crimson countdown light returns to his face"
+    },
+    {
+     "t": 6.1,
+     "what": "his brow sets"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 5.0,
+     "what": "near silence"
+    }
+   ],
+   "cues": [
+    {
+     "id": "heart_1",
+     "t": 5.9,
+     "sfx": "heartbeat",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 5.0,
+     "dur": 2.5,
+     "text": "Four episodes later.",
+     "x": 560,
+     "y": 1010
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "silent",
+   "retention_role": "rock-bottom",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [],
+   "props": [
+    "laptop"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 5.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his face in the screen light, the lid's edge at frame right"
+    }
+   ],
+   "hud": {
+    "label": "TIME",
+    "value": "3:10",
+    "day": "TUESDAY NIGHT"
+   }
+  },
+  {
+   "id": "s4",
+   "start": 6.75,
+   "end": 7.8,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom, night",
+   "beat": "He shuts the lid before zero. Thud. A small cyan sleep light.",
+   "link": "but",
+   "light_source": "the laptop's cyan sleep light",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "decided",
+   "emotion_intensity": 7,
+   "device_state": "the lid shut, the countdown gone",
+   "open_loop": null,
+   "closes_loop": "Will he let it play again?",
+   "new_info_events": [
+    {
+     "t": 6.75,
+     "what": "close: his hand on the lid"
+    },
+    {
+     "t": 7.0,
+     "what": "the lid shuts"
+    },
+    {
+     "t": 7.25,
+     "what": "the cyan sleep light"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 7.0,
+     "what": "the thud"
+    }
+   ],
+   "cues": [
+    {
+     "id": "lid_thud",
+     "t": 7.0,
+     "sfx": "thud",
+     "gain": 1.0
+    },
+    {
+     "id": "lid_click",
+     "t": 7.02,
+     "sfx": "click",
+     "gain": 0.5
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "turn",
+   "share_moment": true,
+   "comment_moment": false,
+   "accent_allowed": [
+    "system"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "laptop"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 6.75,
+     "size": "close",
+     "angle": "eye level, tight",
+     "move": "hold, shake on the hit",
+     "note": "his face, his hand bringing the lid down onto the keys"
+    }
+   ],
+   "hud": {
+    "label": "TIME",
+    "value": "3:10",
+    "day": "TUESDAY NIGHT"
+   }
+  },
+  {
+   "id": "s5",
+   "start": 7.8,
+   "end": 10.0,
+   "act": 4,
+   "environment": "bedroom",
+   "location": "bedroom, sunrise",
+   "beat": "6:30. Gold through the window. The laptop shut on the nightstand. He sits up, rested, as the clock ticks.",
+   "link": "therefore",
+   "light_source": "the sunrise through the window",
+   "colour_temp": "warm",
+   "brightness": 6,
+   "emotion": "rested, quietly pleased",
+   "emotion_intensity": 5,
+   "device_state": "the laptop shut on the nightstand",
+   "open_loop": null,
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 7.8,
+     "what": "sunrise: 6:30, gold through the window"
+    },
+    {
+     "t": 8.6,
+     "what": "he opens his eyes"
+    },
+    {
+     "t": 9.0,
+     "what": "he sits up"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 7.8,
+     "what": "the morning: birds and the theme home"
+    }
+   ],
+   "cues": [
+    {
+     "id": "shimmer_sun",
+     "t": 7.8,
+     "sfx": "shimmer",
+     "gain": 0.5
+    },
+    {
+     "id": "tick_m1",
+     "t": 8.6,
+     "sfx": "tick",
+     "gain": 0.9
+    },
+    {
+     "id": "tick_m2",
+     "t": 9.6,
+     "sfx": "tick",
+     "gain": 0.9
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "mirror",
+   "share_moment": false,
+   "comment_moment": true,
+   "accent_allowed": [
+    "first_light"
+   ],
+   "ambience": [
+    "birdsong"
+   ],
+   "props": [
+    "laptop",
+    "bed",
+    "window",
+    "nightstand"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 7.8,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 6%",
+     "note": "gold through the window; he sits up"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "6:30",
+    "day": "WEDNESDAY"
+   }
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "cues": [
+  {
+   "id": "tick_0",
+   "sfx": "tick",
+   "t": 0.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "tick_1",
+   "sfx": "tick",
+   "t": 1.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "tick_2",
+   "sfx": "tick",
+   "t": 2.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "tick_3",
+   "sfx": "tick",
+   "t": 3.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "whoosh_play",
+   "sfx": "whoosh",
+   "t": 4.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "heart_1",
+   "sfx": "heartbeat",
+   "t": 5.9,
+   "err_ms": 0.0
+  },
+  {
+   "id": "lid_thud",
+   "sfx": "thud",
+   "t": 7.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "lid_click",
+   "sfx": "click",
+   "t": 7.02,
+   "err_ms": 0.0
+  },
+  {
+   "id": "shimmer_sun",
+   "sfx": "shimmer",
+   "t": 7.8,
+   "err_ms": 0.0
+  },
+  {
+   "id": "tick_m1",
+   "sfx": "tick",
+   "t": 8.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "tick_m2",
+   "sfx": "tick",
+   "t": 9.6,
+   "err_ms": 0.0
+  }
+ ],
+ "villain_lines": [
+  {
+   "text": "just one more.",
+   "t": 2.7,
+   "dur": 1.95,
+   "text_dur": 2.25,
+   "err_ms": 0.0
+  }
+ ],
+ "integrated_lufs": -15.01,
+ "true_peak_dbtp": -1.6,
+ "clipping": false,
+ "scenes_phone_lufs": {
+  "s1": {
+   "phone_lufs": -18.48,
+   "silent_planned": false
+  },
+  "s2": {
+   "phone_lufs": -18.09,
+   "silent_planned": false
+  },
+  "s3": {
+   "phone_lufs": -36.54,
+   "silent_planned": true
+  },
+  "s4": {
+   "phone_lufs": -20.61,
+   "silent_planned": false
+  },
+  "s5": {
+   "phone_lufs": -18.09,
+   "silent_planned": false
+  }
+ }
+}
