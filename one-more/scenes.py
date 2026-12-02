@@ -216,7 +216,7 @@ def hud(f):
 
 # ----------------------------------------------------------------- the set (world space, floor at 860)
 HIP_BED = (470, 735)               # his hip in bed (five-more-minutes' bed)
-FEET_UP = (632, 744)               # knees up under the laptop
+FEET_UP = (650, 744)               # knees up under the laptop
 GHOST_HIP = (318, 688)             # the double stands at the head of the bed and leans to his ear
 WINDOW = (860, 250, 220, 270)
 STAND = (930, 700, 150, 160)       # the nightstand at the foot end, under the window
@@ -295,7 +295,7 @@ def sleep_light(c, at, t, a=1.0):
 def room(f, sun=0.0, screen=1.0, crimson=0.0, laptop_on_stand=False):
     c, t = f.c, f.time()
     c.drawColor(world.col(C.LINE_BG))
-    glow_col = C.mix(C.LINE_WARM, C.DEMON_GLOW, crimson)
+    glow_col = C.mix(C.LAMP_LIGHT, C.DEMON_GLOW, crimson)
     if screen > 0:                                              # the one practical light: the laptop screen
         pool_of_light(c, (600, 600), 760, glow_col, 0.20 * screen)
     if sun > 0:                                                 # Act IV: the sunrise through the window
@@ -320,7 +320,7 @@ def knee_of(p):
 class Laptop:
     """A laptop resting on his thigh and knee: the base along the thigh, the hinge at the knee end, the lid opening
     back toward his face. Grip points: 'keys' (near hand), 'palm' (far hand), 'lid' (the lid's top edge)."""
-    L, LID, THICK = 135, 122, 12
+    L, LID, THICK = 120, 100, 12
 
     def __init__(self, p, open_=1.0):
         hipn, knee = knee_of(p)
@@ -349,10 +349,18 @@ class Laptop:
         y = self.top0[1] + (self.hinge[1] - self.top0[1]) * u
         return (x + self.n[0] * (rig.HAND + 1), y + self.n[1] * (rig.HAND + 1))
 
-    def box(self):
-        xs = [self.p0[0], self.p1[0], self.top0[0], self.hinge[0]]
-        ys = [self.p0[1], self.p1[1], self.top0[1], self.hinge[1]]
-        return (min(xs), min(ys) + 4, max(xs) - min(xs), max(ys) - min(ys) - 4)
+    def boxes(self, k=8):
+        """The tilted slab as k thin axis-aligned pieces along its length (qa CLIPPING checks boxes, and one box
+        round a tilted slab would swallow the air above it, where a resting hand really is)."""
+        out = []
+        for i in range(k):
+            a = lerp(self.p0, self.p1, i / k)
+            b = lerp(self.top0, self.hinge, (i + 1) / k)
+            c = lerp(self.p0, self.p1, (i + 1) / k)
+            d = lerp(self.top0, self.hinge, i / k)
+            xs, ys = [a[0], b[0], c[0], d[0]], [a[1], b[1], c[1], d[1]]
+            out.append((min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)))
+        return out
 
     def draw(self, c, glow_col, glow=1.0):
         base = skia.Path()
@@ -444,13 +452,14 @@ def _with(p, **kw):
     return p
 
 
-def hero_with_laptop(f, p, open_=1.0, near=None, near_touch=None, glow_col=C.LINE_WARM, glow=1.0):
+def hero_with_laptop(f, p, open_=1.0, near=None, near_touch=None, glow_col=C.LAMP_LIGHT, glow=1.0):
     """Draws the laptop then him over it: his far hand on the palm rest, his near hand where asked (a 'touch' when
     it is on the laptop). Returns (him, laptop)."""
     t = f.time()
     lap = Laptop(p, open_)
     lap.draw(f.c, glow_col, glow)
-    f.solid("laptop", lap.box())
+    for b in lap.boxes():
+        f.solid("laptop", b)
     touch = {"hand_far": lap.grip("palm")}
     if near_touch:
         touch["hand_near"] = lap.grip(near_touch)
@@ -471,7 +480,7 @@ def screen_insert(f, u, T):
     c.translate(C.W / 2, C.H / 2 + 40)
     c.scale(z, z)
     c.translate(-C.W / 2, -C.H / 2 - 40)
-    pool_of_light(c, (960, 560), 900, C.LINE_WARM, 0.16)
+    pool_of_light(c, (960, 560), 900, C.LAMP_LIGHT, 0.16)
     lined(c, R(300, 170, 1320, 760), r=26, fill=C.LINE_PROP_DARK, width=3)       # the lid, face on
     c.drawRoundRect(R(340, 206, 1240, 690), 10, 10, P(C.mix(C.LINE_BG, C.LINE_SKY_DUSK, 0.45)))
     for k in range(5):                                          # the episode's end credits, dimmed behind
@@ -539,14 +548,14 @@ def s3(f):
     """3:10, four episodes later. The countdown's crimson returns to his face; his brow sets; his hand rises."""
     i, ts, u = shot(f)
     t = f.time()
-    cam(f, 520, 540, 3.0, u, push=0.03)
+    cam(f, 505, 520, 3.3, u, push=0.03)
     with f.layer(1.0):
         red = ease_in_out(clamp((t - 0.6) / 0.4)) * (0.75 + 0.25 * math.sin(t * 6.3))
         room(f, crimson=red)
         p = bed_pose(t, 1.0, blend(SPENT, SET, clamp((t - 1.1) / 0.35)))
         lap0 = Laptop(p)
         reach = ease_in_out(clamp((t - 1.3) / 0.4))
-        glow_col = C.mix(C.LINE_WARM, C.DEMON_GLOW, red)
+        glow_col = C.mix(C.LAMP_LIGHT, C.DEMON_GLOW, red)
         if reach >= 0.999:
             hero_with_laptop(f, p, near_touch="lid", glow_col=glow_col)
         else:
@@ -559,14 +568,14 @@ def s4(f):
     i, ts, u = shot(f)
     t = f.time()
     hit = ev(f, "the lid shuts")
-    shake = 14 * math.exp(-7 * max(0.0, t - hit)) if t >= hit else 0.0
-    cam(f, 560, 612, 3.6, u, push=0.0, shake=shake)
+    shake = 10 * math.exp(-7 * max(0.0, t - hit)) if t >= hit else 0.0
+    cam(f, 560, 556, 2.5, u, push=0.0, shake=shake)
     with f.layer(1.0):
         k = 1.0 - (clamp(t / hit) ** 2.2)                       # the lid accelerates down: a slam
         room(f, screen=k, crimson=0.8)
         p = bed_pose(f.time(), 1.0, SET)
         p.lean += 0.10 * (1 - k)                                # he leans into the push
-        glow_col = C.mix(C.LINE_WARM, C.DEMON_GLOW, 0.8)
+        glow_col = C.mix(C.LAMP_LIGHT, C.DEMON_GLOW, 0.8)
         out, lap = hero_with_laptop(f, p, open_=k, near_touch="lid", glow_col=glow_col, glow=k)
         light = ease_in_out(clamp((t - (ev(f, "the cyan sleep light") - 0.0)) / 0.3))
         if light > 0:
