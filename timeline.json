@@ -1,0 +1,2964 @@
+{
+ "title": "FIVE MORE MINUTES",
+ "film_id": "five-more-minutes",
+ "look": "line",
+ "fps": 30,
+ "gamma": 0.82,
+ "grain": 0.0,
+ "boil": false,
+ "gate_waivers": [
+  "environments"
+ ],
+ "promise": "A lapsed runner snoozes his way through one Tuesday morning, writing an earlier alarm on every new note, until the notes reach his running shoes before he does.",
+ "logline": "On one Lisbon morning a runner who has stopped running snoozes his wind-up clock again and again, pressing each new earlier-alarm note a hand nearer the door, until the alarm dies, the morning is gone, and the row of notes has walked all the way to the shoes he never lifted.",
+ "want": "five more minutes, and to stay the runner on the bib without being seen slow",
+ "need": "the one small honest act now: lift the shoe, start slow",
+ "lie": "an earlier alarm tomorrow will make me a runner again",
+ "thesis_line": {
+  "text": "Slow and late still counts.",
+  "t": 164.0,
+  "dur": 3.95,
+  "y": 330
+ },
+ "hook_type": "the literal habit in the first second: the alarm, the double slap",
+ "loop_or_bridge": {
+  "type": "mirror",
+  "note": "Shot 2: the flat right palm slaps the clock twice. s17: the same hand lays the clock face-down, slowly, once."
+ },
+ "total_seconds": 174.0,
+ "biggest_hit": 139.2,
+ "attempts": [
+  {
+   "t": 21.4,
+   "what": "his bare foot slides out onto the tile toward the shoes",
+   "fails_how": "the grey pool reaches his toes and the foot goes back under the blanket"
+  },
+  {
+   "t": 57.5,
+   "what": "a runner passes the shutter gap; he sits up, eyes on the shoes",
+   "fails_how": "Tomorrow-Me says the street will see how slow he is; he writes a note instead"
+  },
+  {
+   "t": 122.4,
+   "what": "kneeling at the door, his hand drifts to the shoe",
+   "fails_how": "the hand freezes three centimetres short as the pool rises round his knees and the ghost says he is slower now"
+  }
+ ],
+ "villain": {
+  "name": "Tomorrow-Me (snooze form)",
+  "design": "see film-notes.md: VILLAIN"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 10.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "Cold open. 6:40: the twin bells of the wind-up clock shudder; a cloud of soft circles with sleepy eyes pushes out of them and puffs into Tomorrow-Me. His flat right palm slaps the plate twice; his thumb rolls the knob ten minutes on; a crimson ripple runs over him under the blanket.",
+   "link": "start",
+   "light_source": "the bedside lamp (warm-white, kept low)",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "cosy, caught",
+   "emotion_intensity": 4,
+   "device_state": "three crossed-out notes on the wall above the bed",
+   "open_loop": "Will he get up this time?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 0.1,
+     "what": "the bells shudder"
+    },
+    {
+     "t": 0.6,
+     "what": "a cloud of soft circles pushes out of the bells"
+    },
+    {
+     "t": 1.6,
+     "what": "the cloud puffs into Tomorrow-Me"
+    },
+    {
+     "t": 3.8,
+     "what": "the first slap"
+    },
+    {
+     "t": 4.2,
+     "what": "the second slap"
+    },
+    {
+     "t": 6.8,
+     "what": "a crimson ripple over his body"
+    },
+    {
+     "t": 7.4,
+     "what": "his thumb rolls the knob"
+    },
+    {
+     "t": 8.7,
+     "what": "the grey pool by the door shrinks"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 0.05,
+     "what": "a sonic change: tick"
+    },
+    {
+     "t": 0.15,
+     "what": "a sonic change: phone_buzz"
+    },
+    {
+     "t": 3.8,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 4.2,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 6.8,
+     "what": "a sonic change: exhale"
+    },
+    {
+     "t": 7.4,
+     "what": "a sonic change: click"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_0_05",
+     "t": 0.05,
+     "sfx": "tick",
+     "gain": 0.35
+    },
+    {
+     "id": "phone_buzz_0_15",
+     "t": 0.15,
+     "sfx": "phone_buzz",
+     "gain": 0.5
+    },
+    {
+     "id": "thud_3_8",
+     "t": 3.8,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "thud_4_2",
+     "t": 4.2,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "exhale_6_8",
+     "t": 6.8,
+     "sfx": "exhale",
+     "gain": 0.4
+    },
+    {
+     "id": "click_7_4",
+     "t": 7.4,
+     "sfx": "click",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 0.3,
+     "dur": 3.2,
+     "text": "Tuesday. 6:40 a.m."
+    },
+    {
+     "t": 3.6,
+     "dur": 3.0,
+     "text": "Two slaps. Snooze.",
+     "y": 1010,
+     "x": 560
+    },
+    {
+     "t": 6.7,
+     "dur": 3.25,
+     "text": "Alarm moved: 6:50."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 1.0,
+     "dur": 2.6,
+     "text": "five more minutes."
+    }
+   ],
+   "music_role": "quiet",
+   "retention_role": "hook",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "wind-up clock (twin bells, winding key)",
+    "blanket",
+    "bedside lamp",
+    "notes x3"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 0.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "the bells shudder; the double rises out of them beside his face",
+     "transition_in": "cut"
+    },
+    {
+     "start": 3.5,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the flat palm, twice: the habit itself",
+     "transition_in": "cut"
+    },
+    {
+     "start": 6.6,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the ripple over his body: the reward",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "6:40",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s2",
+   "start": 10.0,
+   "end": 18.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "The title over the narrow Lisbon room: the camera pushes past the crossed-out notes and the bib to the running shoes by the door, a small shadow under them.",
+   "link": "therefore",
+   "light_source": "the bedside lamp",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "settled",
+   "emotion_intensity": 4,
+   "device_state": "three old notes: 6:30, 6:20, 6:15, each crossed out; the oldest half behind the lamp shade",
+   "open_loop": "Will he ever lift those shoes?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 10.0,
+     "what": "title card"
+    },
+    {
+     "t": 12.2,
+     "what": "the crossed-out notes"
+    },
+    {
+     "t": 13.4,
+     "what": "the bib, pinned straight"
+    },
+    {
+     "t": 14.8,
+     "what": "the shoes in a bow"
+    },
+    {
+     "t": 16.4,
+     "what": "the small shadow under them"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 10.0,
+     "what": "a sonic change: tick"
+    },
+    {
+     "t": 12.2,
+     "what": "a sonic change: paper_rustle"
+    },
+    {
+     "t": 14.8,
+     "what": "a sonic change: tick"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_10_0",
+     "t": 10.0,
+     "sfx": "tick",
+     "gain": 0.35
+    },
+    {
+     "id": "paper_rustle_12_2",
+     "t": 12.2,
+     "sfx": "paper_rustle",
+     "gain": 0.3
+    },
+    {
+     "id": "tick_14_8",
+     "t": 14.8,
+     "sfx": "tick",
+     "gain": 0.3
+    }
+   ],
+   "captions": [
+    {
+     "t": 12.15,
+     "dur": 2.55,
+     "text": "Old alarms, crossed out."
+    },
+    {
+     "t": 14.8,
+     "dur": 3.15,
+     "text": "His shoes, by the door."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "bib",
+    "notes x3",
+    "running shoes",
+    "roller shutter"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 10.0,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 10% toward the shoes",
+     "note": "the whole room under the title, then on to the shoes",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "6:50",
+    "day": "TUESDAY"
+   },
+   "title_overlay": {
+    "t": 10.0,
+    "dur": 2.0
+   }
+  },
+  {
+   "id": "s3",
+   "start": 18.0,
+   "end": 28.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "Attempt 1. A slate strip of dawn slides across the wall past the notes. His bare foot slides out onto the cold tile toward the shoes; a grey pool spreads from the shoes' shadow and reaches his toes; the foot goes back under the blanket.",
+   "link": "but",
+   "light_source": "the lamp; a slate strip of dawn through the shutter gap",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "dread",
+   "emotion_intensity": 3,
+   "device_state": "a strip of dawn slides along the wall past the notes",
+   "open_loop": "What does the shadow by the door want?",
+   "closes_loop": "Will he get up this time?",
+   "new_info_events": [
+    {
+     "t": 18.2,
+     "what": "the slate strip of dawn starts moving"
+    },
+    {
+     "t": 20.0,
+     "what": "the strip passes the notes"
+    },
+    {
+     "t": 21.4,
+     "what": "his foot touches the tile"
+    },
+    {
+     "t": 22.8,
+     "what": "the grey pool spreads from the shoes"
+    },
+    {
+     "t": 24.0,
+     "what": "the pool touches his toes"
+    },
+    {
+     "t": 24.8,
+     "what": "the foot goes back under"
+    },
+    {
+     "t": 25.9,
+     "what": "his brows drop"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 18.2,
+     "what": "a sonic change: whoosh"
+    },
+    {
+     "t": 21.4,
+     "what": "a sonic change: footstep"
+    },
+    {
+     "t": 23.0,
+     "what": "a sonic change: fear_drone"
+    },
+    {
+     "t": 24.8,
+     "what": "a sonic change: breath"
+    }
+   ],
+   "cues": [
+    {
+     "id": "whoosh_21_2",
+     "t": 18.2,
+     "sfx": "whoosh",
+     "gain": 0.3
+    },
+    {
+     "id": "footstep_24_4",
+     "t": 21.4,
+     "sfx": "footstep",
+     "gain": 0.35
+    },
+    {
+     "id": "fear_drone_26_0",
+     "t": 23.0,
+     "sfx": "fear_drone",
+     "gain": 0.3
+    },
+    {
+     "id": "breath_27_8",
+     "t": 24.8,
+     "sfx": "breath",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 18.3,
+     "dur": 2.85,
+     "text": "Dawn crosses the wall."
+    },
+    {
+     "t": 21.4,
+     "dur": 3.15,
+     "text": "One foot on the tile."
+    },
+    {
+     "t": 24.8,
+     "dur": 3.2,
+     "text": "The shadow reaches his toes."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "notes x3",
+    "running shoes",
+    "grey pool",
+    "blanket"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 18.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the dawn strip moving across the notes",
+     "transition_in": "cut"
+    },
+    {
+     "start": 21.2,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "static drift",
+     "note": "his foot on the tile; the pool coming",
+     "transition_in": "cut"
+    },
+    {
+     "start": 24.6,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his brows as the foot retreats",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "6:50",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s4",
+   "start": 28.0,
+   "end": 39.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "Instead he writes tomorrow's time on a fresh note, 6:00, and presses it on the wall one hand further toward the door, slow and smug. Tomorrow-Me drifts up from the bells, whispers, and thins back into circles. The pool shrinks back.",
+   "link": "therefore",
+   "light_source": "the lamp",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "smug",
+   "emotion_intensity": 5,
+   "device_state": "a fourth note, 6:00, pressed one hand nearer the door",
+   "open_loop": "Will the earlier alarm work?",
+   "closes_loop": "What does the shadow by the door want?",
+   "new_info_events": [
+    {
+     "t": 28.2,
+     "what": "pen on a fresh note"
+    },
+    {
+     "t": 29.6,
+     "what": "6:00 written"
+    },
+    {
+     "t": 31.6,
+     "what": "he presses it on the wall"
+    },
+    {
+     "t": 33.0,
+     "what": "four notes now"
+    },
+    {
+     "t": 35.0,
+     "what": "he sinks back"
+    },
+    {
+     "t": 36.6,
+     "what": "the pool shrinks back"
+    },
+    {
+     "t": 37.8,
+     "what": "Tomorrow-Me dissolves into the bells"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 28.2,
+     "what": "a sonic change: pencil"
+    },
+    {
+     "t": 31.6,
+     "what": "a sonic change: paper_slap"
+    },
+    {
+     "t": 35.0,
+     "what": "a sonic change: exhale"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pencil_31_2",
+     "t": 28.2,
+     "sfx": "pencil",
+     "gain": 0.4
+    },
+    {
+     "id": "paper_slap_34_6",
+     "t": 31.6,
+     "sfx": "paper_slap",
+     "gain": 0.4
+    },
+    {
+     "id": "exhale_38_0",
+     "t": 35.0,
+     "sfx": "exhale",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 28.3,
+     "dur": 3.05,
+     "text": "Tomorrow's alarm: 6:00."
+    },
+    {
+     "t": 31.6,
+     "dur": 3.15,
+     "text": "Each note, one hand closer."
+    },
+    {
+     "t": 35.0,
+     "dur": 4.0,
+     "text": "He settles back."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 35.6,
+     "dur": 2.6,
+     "text": "tomorrow you'll be early."
+    }
+   ],
+   "music_role": "beats",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "notepad",
+    "pen",
+    "notes x4"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 28.0,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "the pen writes 6:00",
+     "transition_in": "cut"
+    },
+    {
+     "start": 31.4,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "he leans to press it a hand further",
+     "transition_in": "cut"
+    },
+    {
+     "start": 34.8,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "his smug face; Tomorrow-Me fades in behind him, whispers, fades",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "6:50",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s5",
+   "start": 39.0,
+   "end": 51.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "6:50: the bells again; the cloud puffs into Tomorrow-Me, whispers, and is gone with the slaps. Two faster slaps. The ripple is shorter and the pool comes back wider across the tiles. Another note: 5:45, a hand further on.",
+   "link": "but",
+   "light_source": "the lamp; the dawn strip",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "routine",
+   "emotion_intensity": 4,
+   "device_state": "a fifth note, 5:45, another hand nearer the door",
+   "open_loop": "How far will the notes go?",
+   "closes_loop": "Will the earlier alarm work?",
+   "new_info_events": [
+    {
+     "t": 39.2,
+     "what": "the bells shudder"
+    },
+    {
+     "t": 40.0,
+     "what": "the cloud"
+    },
+    {
+     "t": 42.6,
+     "what": "two quick slaps"
+    },
+    {
+     "t": 44.0,
+     "what": "the pool wider"
+    },
+    {
+     "t": 45.9,
+     "what": "a shorter ripple"
+    },
+    {
+     "t": 48.5,
+     "what": "note five, a hand further"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 39.2,
+     "what": "a sonic change: phone_buzz"
+    },
+    {
+     "t": 42.6,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 42.9,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 46.0,
+     "what": "a sonic change: exhale"
+    },
+    {
+     "t": 48.5,
+     "what": "a sonic change: paper_slap"
+    }
+   ],
+   "cues": [
+    {
+     "id": "phone_buzz_42_2",
+     "t": 39.2,
+     "sfx": "phone_buzz",
+     "gain": 0.5
+    },
+    {
+     "id": "thud_45_6",
+     "t": 42.6,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "thud_45_9",
+     "t": 42.9,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "exhale_49_0",
+     "t": 46.0,
+     "sfx": "exhale",
+     "gain": 0.3
+    },
+    {
+     "id": "paper_slap_51_5",
+     "t": 48.5,
+     "sfx": "paper_slap",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 39.3,
+     "dur": 3.1,
+     "text": "6:50. Again."
+    },
+    {
+     "t": 42.5,
+     "dur": 3.2,
+     "text": "Two quicker slaps."
+    },
+    {
+     "t": 45.8,
+     "dur": 2.6,
+     "text": "The glow fades sooner."
+    },
+    {
+     "t": 48.5,
+     "dur": 2.5,
+     "text": "Note five: 5:45."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 39.8,
+     "dur": 2.6,
+     "text": "five more minutes."
+    }
+   ],
+   "music_role": "beats",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "wind-up clock",
+    "notes x5",
+    "grey pool"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 39.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the bells and his hand already rising",
+     "transition_in": "cut"
+    },
+    {
+     "start": 42.4,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "the pool wider across the tiles",
+     "transition_in": "cut"
+    },
+    {
+     "start": 45.8,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "a shorter ripple",
+     "transition_in": "cut"
+    },
+    {
+     "start": 48.4,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "static drift",
+     "note": "the fifth note: 5:45",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "6:50",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s6",
+   "start": 51.0,
+   "end": 63.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "Attempt 2. 7:00: slap, slap, neat as a ritual. Through the shutter gap a hooded runner passes. He sits up, eyes on the shoes. Tomorrow-Me seeps out of the bells at his shoulder (the street would see how slow he's got) and thins away as he picks up the pen. He writes a note instead, 5:30, and stretches to press it.",
+   "link": "but",
+   "light_source": "the lamp; the dawn strip; the street through the shutter gap",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "exposed",
+   "emotion_intensity": 3,
+   "device_state": "a sixth note, 5:30, at the edge of his reach",
+   "open_loop": "Will the runner outside move him?",
+   "closes_loop": "How far will the notes go?",
+   "new_info_events": [
+    {
+     "t": 51.2,
+     "what": "slap, slap"
+    },
+    {
+     "t": 54.4,
+     "what": "a hooded runner in the shutter gap"
+    },
+    {
+     "t": 56.0,
+     "what": "the runner gone"
+    },
+    {
+     "t": 59.8,
+     "what": "Tomorrow-Me thins away as he picks up the pen"
+    },
+    {
+     "t": 57.5,
+     "what": "he sits up, eyes on the shoes"
+    },
+    {
+     "t": 60.5,
+     "what": "pen instead of shoes"
+    },
+    {
+     "t": 62.0,
+     "what": "note six, 5:30"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 51.2,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 51.5,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 54.4,
+     "what": "a sonic change: footstep"
+    },
+    {
+     "t": 55.0,
+     "what": "a sonic change: footstep"
+    },
+    {
+     "t": 58.0,
+     "what": "a sonic change: fear_drone"
+    },
+    {
+     "t": 60.5,
+     "what": "a sonic change: pencil"
+    },
+    {
+     "t": 62.0,
+     "what": "a sonic change: paper_slap"
+    }
+   ],
+   "cues": [
+    {
+     "id": "thud_54_2",
+     "t": 51.2,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "thud_54_5",
+     "t": 51.5,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "footstep_57_4",
+     "t": 54.4,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "footstep_58_0",
+     "t": 55.0,
+     "sfx": "footstep",
+     "gain": 0.35
+    },
+    {
+     "id": "fear_drone_61_0",
+     "t": 58.0,
+     "sfx": "fear_drone",
+     "gain": 0.3
+    },
+    {
+     "id": "pencil_63_5",
+     "t": 60.5,
+     "sfx": "pencil",
+     "gain": 0.4
+    },
+    {
+     "id": "paper_slap_65_0",
+     "t": 62.0,
+     "sfx": "paper_slap",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 51.3,
+     "dur": 2.85,
+     "text": "7:00. Slap, slap."
+    },
+    {
+     "t": 54.4,
+     "dur": 3.0,
+     "text": "A runner passes outside."
+    },
+    {
+     "t": 57.5,
+     "dur": 2.8,
+     "text": "He sits up."
+    },
+    {
+     "t": 60.4,
+     "dur": 2.6,
+     "text": "He writes a note instead."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 58.0,
+     "dur": 2.6,
+     "text": "they'll see how slow."
+    }
+   ],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone",
+    "street_air"
+   ],
+   "props": [
+    "wind-up clock",
+    "notes x6",
+    "roller shutter",
+    "notepad",
+    "pen"
+   ],
+   "layers": [
+    "the room (1.0)",
+    "the street beyond the shutter (0.6)"
+   ],
+   "shots": [
+    {
+     "start": 51.0,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "slap, slap: neat",
+     "transition_in": "cut"
+    },
+    {
+     "start": 54.2,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "slow pan",
+     "note": "the shutter gap: the runner crosses (parallax layers)",
+     "transition_in": "cut"
+    },
+    {
+     "start": 57.4,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "he sits up; Tomorrow-Me seeps in at his shoulder",
+     "transition_in": "cut"
+    },
+    {
+     "start": 60.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his hand writes instead",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "7:00",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s7",
+   "start": 63.0,
+   "end": 75.0,
+   "act": 2,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "The false Day 1. He rolls the knob a full hour, 8:00, and writes the grandest promise yet: 4:30, big. He stretches half out of bed to press it near the doorframe. The biggest ripple he has ever felt; he sinks.",
+   "link": "therefore",
+   "light_source": "the lamp",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "false victory",
+   "emotion_intensity": 6,
+   "device_state": "the seventh note, 4:30, written big, at the far edge of his reach",
+   "open_loop": "Will the big promise hold?",
+   "closes_loop": "Will the runner outside move him?",
+   "new_info_events": [
+    {
+     "t": 63.2,
+     "what": "the knob rolls: 8:00"
+    },
+    {
+     "t": 66.4,
+     "what": "4:30 written big"
+    },
+    {
+     "t": 69.6,
+     "what": "the long stretch"
+    },
+    {
+     "t": 71.0,
+     "what": "seven notes in a row"
+    },
+    {
+     "t": 72.6,
+     "what": "the biggest ripple"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 63.2,
+     "what": "a sonic change: click"
+    },
+    {
+     "t": 66.4,
+     "what": "a sonic change: pencil"
+    },
+    {
+     "t": 69.6,
+     "what": "a sonic change: paper_slap"
+    },
+    {
+     "t": 72.6,
+     "what": "a sonic change: shimmer"
+    }
+   ],
+   "cues": [
+    {
+     "id": "click_66_2",
+     "t": 63.2,
+     "sfx": "click",
+     "gain": 0.4
+    },
+    {
+     "id": "pencil_69_4",
+     "t": 66.4,
+     "sfx": "pencil",
+     "gain": 0.4
+    },
+    {
+     "id": "paper_slap_72_6",
+     "t": 69.6,
+     "sfx": "paper_slap",
+     "gain": 0.45
+    },
+    {
+     "id": "shimmer_75_6",
+     "t": 72.6,
+     "sfx": "shimmer",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 63.3,
+     "dur": 2.85,
+     "text": "A full hour more.",
+     "y": 880
+    },
+    {
+     "t": 66.4,
+     "dur": 3.0,
+     "text": "Tomorrow: 4:30."
+    },
+    {
+     "t": 69.5,
+     "dur": 2.9,
+     "text": "The furthest note yet."
+    },
+    {
+     "t": 72.5,
+     "dur": 2.5,
+     "text": "He sinks deep."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 67.0,
+     "dur": 2.6,
+     "text": "go on. you've earned it."
+    }
+   ],
+   "music_role": "warm",
+   "retention_role": "dip-fix",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "wind-up clock",
+    "notepad",
+    "pen",
+    "notes x7"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 63.0,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "the knob rolls a full hour",
+     "transition_in": "cut"
+    },
+    {
+     "start": 66.2,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "4:30, big letters",
+     "transition_in": "cut"
+    },
+    {
+     "start": 69.4,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his long stretch; the row of seven notes",
+     "transition_in": "cut"
+    },
+    {
+     "start": 72.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the biggest ripple; he sinks, smiling",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "8:00",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s8",
+   "start": 75.0,
+   "end": 81.0,
+   "act": 2,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "The relapse. 8:00: the bells start, then the spring runs down mid-shudder. The cloud sags and comes apart; no ghost rises. Nothing is left to call him. He sleeps.",
+   "link": "but",
+   "light_source": "the lamp, dimming; the dawn strip",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "unaware",
+   "emotion_intensity": 3,
+   "device_state": "the clock's spring runs down mid-shudder",
+   "open_loop": "Who will wake him now?",
+   "closes_loop": "Will the big promise hold?",
+   "new_info_events": [
+    {
+     "t": 75.2,
+     "what": "the bells shudder weakly"
+    },
+    {
+     "t": 75.8,
+     "what": "relapse: the spring runs down; the alarm dies"
+    },
+    {
+     "t": 76.8,
+     "what": "the cloud sags"
+    },
+    {
+     "t": 78.2,
+     "what": "he sleeps"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 75.2,
+     "what": "a sonic change: phone_buzz"
+    },
+    {
+     "t": 75.8,
+     "what": "a sonic change: tick"
+    },
+    {
+     "t": 76.8,
+     "what": "a sonic change: exhale"
+    },
+    {
+     "t": 78.3,
+     "what": "a sonic change: breath"
+    }
+   ],
+   "cues": [
+    {
+     "id": "phone_buzz_75_2",
+     "t": 75.2,
+     "sfx": "phone_buzz",
+     "gain": 0.35
+    },
+    {
+     "id": "tick_75_8",
+     "t": 75.8,
+     "sfx": "tick",
+     "gain": 0.3
+    },
+    {
+     "id": "exhale_76_8",
+     "t": 76.8,
+     "sfx": "exhale",
+     "gain": 0.3
+    },
+    {
+     "id": "breath_78_3",
+     "t": 78.3,
+     "sfx": "breath",
+     "gain": 0.3
+    }
+   ],
+   "captions": [
+    {
+     "t": 75.4,
+     "dur": 2.5,
+     "text": "The spring runs out.",
+     "y": 1010,
+     "x": 560
+    },
+    {
+     "t": 78.3,
+     "dur": 2.6,
+     "text": "Nothing calls him."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "rock-bottom",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "wind-up clock",
+    "notes x7"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 75.0,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "a weak shudder, slowing",
+     "transition_in": "cut"
+    },
+    {
+     "start": 78.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "him asleep, the dead clock, the cloud coming apart",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "8:00",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s9",
+   "start": 81.0,
+   "end": 85.0,
+   "act": 2,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "Time passes. The light strip slides off the wall. In the shutter gap, runners' legs pass, then fewer, then van wheels. He sleeps through all of it.",
+   "link": "therefore",
+   "light_source": "the strip of dawn, leaving; daylight in the shutter gap",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "lost hours",
+   "emotion_intensity": 2,
+   "device_state": "the light strip leaves the wall; the notes go dark",
+   "open_loop": "How long will he sleep?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 81.2,
+     "what": "the strip slides off"
+    },
+    {
+     "t": 82.0,
+     "what": "the notes go dark"
+    },
+    {
+     "t": 82.2,
+     "what": "runners' legs"
+    },
+    {
+     "t": 83.4,
+     "what": "van wheels"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 81.2,
+     "what": "a sonic change: whoosh"
+    },
+    {
+     "t": 82.2,
+     "what": "a sonic change: footstep"
+    },
+    {
+     "t": 83.4,
+     "what": "a sonic change: street_air"
+    }
+   ],
+   "cues": [
+    {
+     "id": "whoosh_81_2",
+     "t": 81.2,
+     "sfx": "whoosh",
+     "gain": 0.3
+    },
+    {
+     "id": "footstep_82_2",
+     "t": 82.2,
+     "sfx": "footstep",
+     "gain": 0.3
+    },
+    {
+     "id": "street_air_83_4",
+     "t": 83.4,
+     "sfx": "street_air",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 81.3,
+     "dur": 3.6,
+     "text": "Runners. Then vans."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone",
+    "street_air"
+   ],
+   "props": [
+    "notes x7",
+    "roller shutter"
+   ],
+   "layers": [
+    "the room (1.0)",
+    "the street beyond the shutter (0.6)"
+   ],
+   "shots": [
+    {
+     "start": 81.0,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "time-lapse push 3%",
+     "note": "the strip slides off the wall; runners, then vans in the gap",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY"
+   }
+  },
+  {
+   "id": "s10",
+   "start": 85.0,
+   "end": 93.0,
+   "act": 2,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "He wakes ash-grey in white late-morning light. A double slap on the dead clock: no ripple. The grey pool has climbed the doorframe.",
+   "link": "therefore",
+   "light_source": "a hard white strip of late-morning light through the shutter",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "ash",
+   "emotion_intensity": 2,
+   "device_state": "the dead clock; the grey pool up the doorframe",
+   "open_loop": "What is left of the morning?",
+   "closes_loop": [
+    "Who will wake him now?",
+    "How long will he sleep?"
+   ],
+   "new_info_events": [
+    {
+     "t": 85.2,
+     "what": "his eyes open"
+    },
+    {
+     "t": 86.4,
+     "what": "white late light"
+    },
+    {
+     "t": 88.0,
+     "what": "slap, slap"
+    },
+    {
+     "t": 89.0,
+     "what": "no ripple"
+    },
+    {
+     "t": 90.5,
+     "what": "the pool up the doorframe"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 85.2,
+     "what": "a sonic change: breath"
+    },
+    {
+     "t": 88.0,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 88.4,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 90.5,
+     "what": "a sonic change: fear_drone"
+    }
+   ],
+   "cues": [
+    {
+     "id": "breath_85_2",
+     "t": 85.2,
+     "sfx": "breath",
+     "gain": 0.35
+    },
+    {
+     "id": "thud_88_0",
+     "t": 88.0,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "thud_88_4",
+     "t": 88.4,
+     "sfx": "thud",
+     "gain": 0.4
+    },
+    {
+     "id": "fear_drone_90_5",
+     "t": 90.5,
+     "sfx": "fear_drone",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 85.15,
+     "dur": 2.55,
+     "text": "Late morning."
+    },
+    {
+     "t": 87.85,
+     "dur": 2.5,
+     "text": "Slap, slap. Nothing."
+    },
+    {
+     "t": 90.45,
+     "dur": 2.5,
+     "text": "The shadow climbs the door."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "wind-up clock (dead)",
+    "notes x7",
+    "grey pool",
+    "running shoes"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 85.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "his eyes open",
+     "transition_in": "cut"
+    },
+    {
+     "start": 87.8,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "static drift",
+     "note": "slap, slap on the dead clock: nothing",
+     "transition_in": "cut"
+    },
+    {
+     "start": 90.4,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "the pool up the doorframe",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s11",
+   "start": 93.0,
+   "end": 99.0,
+   "act": 2,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "The stat card over the dimmed room: two white lines, 7 PROMISES / 0 KILOMETRES.",
+   "link": "therefore",
+   "light_source": "the room dimmed under the stat card",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "counted",
+   "emotion_intensity": 2,
+   "device_state": "seven notes, one run never started",
+   "open_loop": "Will he write an eighth?",
+   "closes_loop": "What is left of the morning?",
+   "new_info_events": [
+    {
+     "t": 93.2,
+     "what": "stat: 7 PROMISES"
+    },
+    {
+     "t": 94.6,
+     "what": "stat: = 0 KILOMETRES"
+    },
+    {
+     "t": 96.1,
+     "what": "his face"
+    },
+    {
+     "t": 97.6,
+     "what": "the room returns"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 93.2,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 95.0,
+     "what": "a sonic change: heartbeat"
+    }
+   ],
+   "cues": [
+    {
+     "id": "thud_105_2",
+     "t": 93.2,
+     "sfx": "thud",
+     "gain": 0.35
+    },
+    {
+     "id": "heartbeat_107_0",
+     "t": 95.0,
+     "sfx": "heartbeat",
+     "gain": 0.3
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "notes x7"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 93.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "slow push 2%",
+     "note": "the notes row, dimmed, under the card",
+     "transition_in": "cut"
+    },
+    {
+     "start": 96.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "his face; the card fades",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s12",
+   "start": 99.0,
+   "end": 109.0,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "Twice he reaches for the winding key and puts it back. Tomorrow-Me seeps up from the dead bells, whispers wind it, start tomorrow, and fades. Instead he writes the next note: 4:00.",
+   "link": "but",
+   "light_source": "the white strip",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "itchy",
+   "emotion_intensity": 2,
+   "device_state": "the winding key; a fresh note, 4:00",
+   "open_loop": "Can the habit still save the morning?",
+   "closes_loop": "Will he write an eighth?",
+   "new_info_events": [
+    {
+     "t": 99.2,
+     "what": "the key, first reach"
+    },
+    {
+     "t": 101.0,
+     "what": "the key, second reach"
+    },
+    {
+     "t": 102.6,
+     "what": "the key put back"
+    },
+    {
+     "t": 106.0,
+     "what": "note eight: 4:00"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 99.2,
+     "what": "a sonic change: click"
+    },
+    {
+     "t": 101.0,
+     "what": "a sonic change: click"
+    },
+    {
+     "t": 106.0,
+     "what": "a sonic change: pencil"
+    }
+   ],
+   "cues": [
+    {
+     "id": "click_111_2",
+     "t": 99.2,
+     "sfx": "click",
+     "gain": 0.35
+    },
+    {
+     "id": "click_113_0",
+     "t": 101.0,
+     "sfx": "click",
+     "gain": 0.35
+    },
+    {
+     "id": "pencil_118_0",
+     "t": 106.0,
+     "sfx": "pencil",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 99.3,
+     "dur": 3.1,
+     "text": "He reaches for the key."
+    },
+    {
+     "t": 102.5,
+     "dur": 3.3,
+     "text": "Twice. Puts it back."
+    },
+    {
+     "t": 105.9,
+     "dur": 3.1,
+     "text": "Note eight: 4:00."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 100.2,
+     "dur": 2.6,
+     "text": "wind it. start tomorrow."
+    }
+   ],
+   "music_role": "quiet",
+   "retention_role": "fight",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "winding key",
+    "wind-up clock",
+    "notepad",
+    "pen"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 99.0,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "his hand at the key",
+     "transition_in": "cut"
+    },
+    {
+     "start": 102.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "he puts it back; Tomorrow-Me fades off him",
+     "transition_in": "cut"
+    },
+    {
+     "start": 105.8,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "4:00 on a fresh note",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s13",
+   "start": 109.0,
+   "end": 119.0,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "He leans to press note eight a hand further: out of reach. To keep his own rule he has to get out of bed. He crosses the tiles, following the notes to the door.",
+   "link": "therefore",
+   "light_source": "the white strip",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "following",
+   "emotion_intensity": 2,
+   "device_state": "the notes row runs out at the doorframe",
+   "open_loop": "Where does note eight go?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 109.2,
+     "what": "the stretch falls short"
+    },
+    {
+     "t": 112.6,
+     "what": "feet on the tile"
+    },
+    {
+     "t": 114.0,
+     "what": "he stands"
+    },
+    {
+     "t": 115.9,
+     "what": "along the row"
+    },
+    {
+     "t": 117.5,
+     "what": "the doorframe"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 109.2,
+     "what": "a sonic change: breath"
+    },
+    {
+     "t": 112.6,
+     "what": "a sonic change: footstep"
+    },
+    {
+     "t": 114.0,
+     "what": "a sonic change: footstep"
+    },
+    {
+     "t": 116.0,
+     "what": "a sonic change: footstep"
+    }
+   ],
+   "cues": [
+    {
+     "id": "breath_121_2",
+     "t": 109.2,
+     "sfx": "breath",
+     "gain": 0.3
+    },
+    {
+     "id": "footstep_124_6",
+     "t": 112.6,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "footstep_126_0",
+     "t": 114.0,
+     "sfx": "footstep",
+     "gain": 0.35
+    },
+    {
+     "id": "footstep_128_0",
+     "t": 116.0,
+     "sfx": "footstep",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 109.3,
+     "dur": 3.1,
+     "text": "Too far to reach."
+    },
+    {
+     "t": 112.5,
+     "dur": 3.3,
+     "text": "He gets out of bed."
+    },
+    {
+     "t": 115.9,
+     "dur": 3.1,
+     "text": "He follows the notes."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "fight",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain",
+    "system"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "note eight",
+    "notes x7"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 109.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the stretch falls short",
+     "transition_in": "cut"
+    },
+    {
+     "start": 112.4,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "slow track",
+     "note": "he stands and crosses the room (parallax)",
+     "transition_in": "cut"
+    },
+    {
+     "start": 115.8,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "along the notes toward the door",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s14",
+   "start": 119.0,
+   "end": 128.0,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "Attempt 3. At the door he kneels. His free hand drifts toward the shoes and stops three centimetres short. Tomorrow-Me rises out of the grey pool, whispers you're slower now, and sinks back into it. The grey pool rises round his knees.",
+   "link": "but",
+   "light_source": "the white strip, falling short of the door corner",
+   "colour_temp": "cool",
+   "brightness": 1,
+   "emotion": "frozen",
+   "emotion_intensity": 1,
+   "device_state": "his hand three centimetres from the shoe",
+   "open_loop": "Will his hand close the gap?",
+   "closes_loop": "Can the habit still save the morning?",
+   "new_info_events": [
+    {
+     "t": 119.2,
+     "what": "he kneels"
+    },
+    {
+     "t": 120.8,
+     "what": "the pool at his knees"
+    },
+    {
+     "t": 122.4,
+     "what": "his hand drifts"
+    },
+    {
+     "t": 123.8,
+     "what": "it stops short"
+    },
+    {
+     "t": 125.5,
+     "what": "the pool rises"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 119.2,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 122.4,
+     "what": "a sonic change: fear_drone"
+    },
+    {
+     "t": 125.5,
+     "what": "a sonic change: heartbeat"
+    }
+   ],
+   "cues": [
+    {
+     "id": "thud_131_2",
+     "t": 119.2,
+     "sfx": "thud",
+     "gain": 0.3
+    },
+    {
+     "id": "fear_drone_134_4",
+     "t": 122.4,
+     "sfx": "fear_drone",
+     "gain": 0.35
+    },
+    {
+     "id": "heartbeat_137_5",
+     "t": 125.5,
+     "sfx": "heartbeat",
+     "gain": 0.3
+    }
+   ],
+   "captions": [
+    {
+     "t": 119.3,
+     "dur": 2.85,
+     "text": "He kneels by the shoes."
+    },
+    {
+     "t": 122.4,
+     "dur": 3.0,
+     "text": "His hand stops.",
+     "y": 1010
+    },
+    {
+     "t": 125.5,
+     "dur": 2.5,
+     "text": "Three centimetres short."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 125.6,
+     "dur": 2.3,
+     "text": "you're slower now."
+    }
+   ],
+   "music_role": "tired",
+   "retention_role": "fight",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "running shoes",
+    "note eight",
+    "grey pool"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 119.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "he kneels by the door",
+     "transition_in": "cut"
+    },
+    {
+     "start": 122.2,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "static drift",
+     "note": "the hand, three centimetres short",
+     "transition_in": "cut"
+    },
+    {
+     "start": 125.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his brows, the pool at his knees",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s15",
+   "start": 128.0,
+   "end": 137.0,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "The turn, without words: the white light reaches the row and his face; his view follows the notes, note by note, across the wall to the door, ending one hand above the shoes; the note in his hand has nowhere left to go. A held reaction, then one caption.",
+   "link": "but",
+   "light_source": "the white strip reaches the notes row",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "seeing",
+   "emotion_intensity": 5,
+   "device_state": "the notes row ends one hand above the shoes",
+   "open_loop": null,
+   "closes_loop": "Where does note eight go?",
+   "new_info_events": [
+    {
+     "t": 128.2,
+     "what": "the light reaches the row"
+    },
+    {
+     "t": 129.2,
+     "what": "the light on his face"
+    },
+    {
+     "t": 130.5,
+     "what": "his eyes follow the row"
+    },
+    {
+     "t": 132.6,
+     "what": "the row runs to the door"
+    },
+    {
+     "t": 134.4,
+     "what": "the last note above the shoes"
+    },
+    {
+     "t": 135.5,
+     "what": "his brows lift"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 128.2,
+     "what": "a sonic change: whoosh"
+    },
+    {
+     "t": 134.4,
+     "what": "a sonic change: paper_rustle"
+    },
+    {
+     "t": 135.5,
+     "what": "a sonic change: breath"
+    }
+   ],
+   "cues": [
+    {
+     "id": "whoosh_128_2",
+     "t": 128.2,
+     "sfx": "whoosh",
+     "gain": 0.3
+    },
+    {
+     "id": "paper_rustle_134_4",
+     "t": 134.4,
+     "sfx": "paper_rustle",
+     "gain": 0.35
+    },
+    {
+     "id": "breath_135_5",
+     "t": 135.5,
+     "sfx": "breath",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 135.6,
+     "dur": 3.3,
+     "text": "The notes made it. He didn't.",
+     "y": 880
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "turn",
+   "share_moment": true,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain",
+    "system"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "notes x7",
+    "note eight",
+    "running shoes"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 128.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the white light crosses his face; he looks up",
+     "transition_in": "cut"
+    },
+    {
+     "start": 130.4,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "pan along the row to the shoes",
+     "note": "his view: the note trail, note by note, to the shoes",
+     "transition_in": "cut"
+    },
+    {
+     "start": 135.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "slow push-in 3%",
+     "note": "the held reaction",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s15b",
+   "start": 137.0,
+   "end": 139.0,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "The held reaction, in silence: he looks from the last note down to the shoes. One heartbeat.",
+   "link": "therefore",
+   "light_source": "the white strip reaches the notes row",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "held breath",
+   "emotion_intensity": 5,
+   "device_state": "the row of notes ends above the shoes",
+   "open_loop": "Will he pick it up?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 137.1,
+     "what": "the silence"
+    },
+    {
+     "t": 138.0,
+     "what": "his eyes drop to the shoes"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 137.1,
+     "what": "a sonic change: silence"
+    }
+   ],
+   "cues": [
+    {
+     "id": "heartbeat_137_1",
+     "t": 137.1,
+     "sfx": "heartbeat",
+     "gain": 0.3
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "silent",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain",
+    "system"
+   ],
+   "ambience": [],
+   "props": [
+    "notes x7",
+    "note eight",
+    "running shoes"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 137.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "slow push-in 2%",
+     "note": "the same close, held: his eyes drop to the shoes",
+     "transition_in": "none"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s16",
+   "start": 139.0,
+   "end": 149.0,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "His fingers close on one shoe. The whole grey pool collapses into the small ordinary shadow it always was. No ghost comes.",
+   "link": "therefore",
+   "light_source": "the white strip on his hands",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "released",
+   "emotion_intensity": 9,
+   "device_state": "one shoe in his hand",
+   "open_loop": null,
+   "closes_loop": [
+    "Will his hand close the gap?",
+    "Will he ever lift those shoes?",
+    "Will he pick it up?"
+   ],
+   "new_info_events": [
+    {
+     "t": 139.2,
+     "what": "fingers close on the shoe"
+    },
+    {
+     "t": 140.8,
+     "what": "the shoe lifts"
+    },
+    {
+     "t": 142.4,
+     "what": "the pool collapses"
+    },
+    {
+     "t": 144.0,
+     "what": "the room is ordinary"
+    },
+    {
+     "t": 145.7,
+     "what": "his face"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 139.2,
+     "what": "a sonic change: click"
+    },
+    {
+     "t": 142.4,
+     "what": "a sonic change: riser"
+    },
+    {
+     "t": 145.7,
+     "what": "a sonic change: exhale"
+    },
+    {
+     "t": 139.2,
+     "what": "a sonic change: thud"
+    }
+   ],
+   "cues": [
+    {
+     "id": "click_149_2",
+     "t": 139.2,
+     "sfx": "click",
+     "gain": 0.35
+    },
+    {
+     "id": "riser_152_4",
+     "t": 142.4,
+     "sfx": "riser",
+     "gain": 0.35
+    },
+    {
+     "id": "exhale_155_7",
+     "t": 145.7,
+     "sfx": "exhale",
+     "gain": 0.4
+    },
+    {
+     "id": "thud_139_2",
+     "t": 139.2,
+     "sfx": "thud",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 139.3,
+     "dur": 2.9,
+     "text": "His fingers close.",
+     "y": 1010
+    },
+    {
+     "t": 142.3,
+     "dur": 3.2,
+     "text": "He lifts one shoe."
+    },
+    {
+     "t": 145.6,
+     "dur": 3.4,
+     "text": "The shadow shrinks back."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "running shoe",
+    "grey pool (collapsing)"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 139.0,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "fingers close on the shoe",
+     "transition_in": "cut"
+    },
+    {
+     "start": 142.2,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "the pool collapses to a small shadow",
+     "transition_in": "cut"
+    },
+    {
+     "start": 145.6,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "his face with the shoe",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "DEAD",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s17",
+   "start": 149.0,
+   "end": 158.0,
+   "act": 3,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "The mirror of the opening: the same flat right hand turns the clock face-down, slowly; the bells go quiet against the table and no ghost comes. He peels the last note off the wall (cyan as he peels: no new promise).",
+   "link": "therefore",
+   "light_source": "the white strip",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "quiet resolve",
+   "emotion_intensity": 7,
+   "device_state": "the clock face-down; the last note peeled",
+   "open_loop": "What will he do with the shoe?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 149.2,
+     "what": "the clock turned face-down"
+    },
+    {
+     "t": 150.8,
+     "what": "the bells muffled against the table"
+    },
+    {
+     "t": 152.4,
+     "what": "the last note peeled"
+    },
+    {
+     "t": 155.5,
+     "what": "the note crumpled"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 149.2,
+     "what": "a sonic change: thud"
+    },
+    {
+     "t": 152.4,
+     "what": "a sonic change: paper_tear"
+    },
+    {
+     "t": 155.5,
+     "what": "a sonic change: crumple"
+    }
+   ],
+   "cues": [
+    {
+     "id": "thud_159_2",
+     "t": 149.2,
+     "sfx": "thud",
+     "gain": 0.25
+    },
+    {
+     "id": "paper_tear_162_4",
+     "t": 152.4,
+     "sfx": "paper_tear",
+     "gain": 0.4
+    },
+    {
+     "id": "crumple_165_5",
+     "t": 155.5,
+     "sfx": "crumple",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 149.3,
+     "dur": 2.9,
+     "text": "He turns the clock over."
+    },
+    {
+     "t": 152.3,
+     "dur": 3.1,
+     "text": "He peels the last note."
+    },
+    {
+     "t": 155.5,
+     "dur": 2.5,
+     "text": "No new time."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain",
+    "system"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "wind-up clock",
+    "last note",
+    "running shoe"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 149.0,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the same hand lays the clock face-down",
+     "transition_in": "cut"
+    },
+    {
+     "start": 152.2,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "he peels the last note",
+     "transition_in": "cut"
+    },
+    {
+     "start": 155.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "the note crumples in his hand",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "OFF",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s18",
+   "start": 158.0,
+   "end": 168.0,
+   "act": 4,
+   "environment": "bedroom",
+   "location": "bedroom",
+   "beat": "He sits on the tile with the shoe in his lap and loosens the bow as gold light slides along the laces. The other shoe still by the door. The thesis.",
+   "link": "therefore",
+   "light_source": "gold morning light along the laces",
+   "colour_temp": "warm",
+   "brightness": 5,
+   "emotion": "warm",
+   "emotion_intensity": 8,
+   "device_state": "the shoe in his lap, the other still by the door",
+   "open_loop": null,
+   "closes_loop": "What will he do with the shoe?",
+   "new_info_events": [
+    {
+     "t": 158.2,
+     "what": "on the tile, the shoe in his lap"
+    },
+    {
+     "t": 161.3,
+     "what": "the bow loosens"
+    },
+    {
+     "t": 162.4,
+     "what": "gold light on the laces"
+    },
+    {
+     "t": 164.1,
+     "what": "the other shoe by the door"
+    },
+    {
+     "t": 164.4,
+     "what": "the thesis"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 158.2,
+     "what": "a sonic change: breath"
+    },
+    {
+     "t": 161.3,
+     "what": "a sonic change: paper_rustle"
+    },
+    {
+     "t": 162.4,
+     "what": "a sonic change: shimmer"
+    }
+   ],
+   "cues": [
+    {
+     "id": "breath_168_2",
+     "t": 158.2,
+     "sfx": "breath",
+     "gain": 0.3
+    },
+    {
+     "id": "paper_rustle_171_3",
+     "t": 161.3,
+     "sfx": "paper_rustle",
+     "gain": 0.25
+    },
+    {
+     "id": "shimmer_172_4",
+     "t": 162.4,
+     "sfx": "shimmer",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 158.3,
+     "dur": 2.9,
+     "text": "He sits with the shoe.",
+     "y": 1010
+    },
+    {
+     "t": 161.3,
+     "dur": 2.65,
+     "text": "He loosens the bow.",
+     "y": 1010
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "full",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain",
+    "first_light"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "running shoes",
+    "laces"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 158.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 2%",
+     "note": "sitting on the tile, shoe in lap",
+     "transition_in": "cut"
+    },
+    {
+     "start": 161.2,
+     "size": "insert",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "gold light slides along the laces as the bow loosens",
+     "transition_in": "cut"
+    },
+    {
+     "start": 164.0,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "slow pull-out",
+     "note": "the room: him on the floor, the other shoe by the door",
+     "transition_in": "cut"
+    }
+   ],
+   "hud": {
+    "label": "ALARM",
+    "value": "OFF",
+    "day": "TUESDAY, LATE"
+   }
+  },
+  {
+   "id": "s19",
+   "start": 168.0,
+   "end": 174.0,
+   "act": 4,
+   "environment": "endcard",
+   "location": "endcard",
+   "beat": "End card: the question, 'Tell us in the comments.', the SUBSCRIBE button lands and settles.",
+   "link": "therefore",
+   "light_source": "the lamp swinging above",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "open",
+   "emotion_intensity": 5,
+   "device_state": "the lamp",
+   "open_loop": null,
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 168.2,
+     "what": "end card: the question"
+    },
+    {
+     "t": 169.6,
+     "what": "tell us in the comments"
+    },
+    {
+     "t": 170.6,
+     "what": "the subscribe button"
+    },
+    {
+     "t": 172.2,
+     "what": "the tick"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 168.2,
+     "what": "a sonic change: tick"
+    },
+    {
+     "t": 170.6,
+     "what": "a sonic change: click"
+    },
+    {
+     "t": 172.2,
+     "what": "a sonic change: tick"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_178_2",
+     "t": 168.2,
+     "sfx": "tick",
+     "gain": 0.4
+    },
+    {
+     "id": "click_180_6",
+     "t": 170.6,
+     "sfx": "click",
+     "gain": 0.45
+    },
+    {
+     "id": "tick_182_2",
+     "t": 172.2,
+     "sfx": "tick",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 168.3,
+     "dur": 5.6,
+     "text": "What's your shoe",
+     "y": 380,
+     "size": 72
+    },
+    {
+     "t": 168.3,
+     "dur": 5.6,
+     "text": "by the door?",
+     "y": 480,
+     "size": 72
+    },
+    {
+     "t": 169.6,
+     "dur": 4.3,
+     "text": "Tell us in the comments.",
+     "y": 620
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "mirror",
+   "share_moment": false,
+   "comment_moment": true,
+   "accent_allowed": [
+    "villain",
+    "first_light"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 168.0,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "slow push-in 2%",
+     "note": "end card",
+     "transition_in": "cut"
+    }
+   ]
+  }
+ ],
+ "stop_c_fixes": "1-4 applied 2026-11-23",
+ "sound_fixes": "applied 2026-11-24",
+ "review_fixes": "applied 2026-11-24"
+}
