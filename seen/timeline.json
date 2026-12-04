@@ -3,5 +3,2302 @@
  "film_id": "seen",
  "look": "line",
  "fps": 30,
- "scenes": []
+ "gamma": 0.82,
+ "grain": 0.0,
+ "boil": false,
+ "silent_film": true,
+ "promise": "A young man reads meaning into one unanswered message for a whole day, until he sees his own unanswered message from the other side.",
+ "logline": "He texts Sam at 8:01 and it is seen at 8:02. All day he reads Sam's silence as a verdict on his worth, while leaving his own sister on Seen, until his own excuse, typed to her, shows him the double standard and he walks to Sam's cafe to talk.",
+ "want": "a reply, without looking like he is waiting",
+ "need": "to say it out loud, face to face",
+ "lie": "their silence is a message about me; my silence is just a busy day",
+ "thesis_line": {
+  "text": "Seen tells you it was opened, not what silence means.",
+  "t": 172.0,
+  "dur": 5.5,
+  "y": 230
+ },
+ "hook_type": "the device in second one: Sent 8:01, Seen 8:02, then nothing",
+ "loop_or_bridge": {
+  "type": "mirror",
+  "note": "Opening: his phone lights with a sent message and he watches it. End: his phone lights with a new notification and he does not."
+ },
+ "total_seconds": 178.0,
+ "biggest_hit": 121.0,
+ "attempts": [
+  {
+   "t": 35.0,
+   "what": "his hand lifts toward the cafe door with Sam inside",
+   "fails_how": "the hand stops short; he walks on and checks the phone instead"
+  },
+  {
+   "t": 70.0,
+   "what": "he types the honest message: 'did I do something?'",
+   "fails_how": "he deletes it and sends a casual line built to hide that he is waiting"
+  },
+  {
+   "t": 119.0,
+   "what": "he turns the phone face down to stop checking",
+   "fails_how": "it lasts two seconds; he turns it back over (and finds Maya at the top)"
+  }
+ ],
+ "cast": {
+  "hero": "TeeHero (five-more-minutes)",
+  "villain": "Tomorrow-Me as the black double (five-more-minutes), silent: reflections and red text only",
+  "sam": "a new stick figure, their own colour (to design at the style frames)",
+  "maya": "seen only as messages and her phone in the split"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 9.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "his bedroom, morning",
+   "beat": "8:01. In bed, he sends Sam a simple message: 'coffee later?'. Delivered. Seen 8:02. A small smile. He looks again; nothing. The screen locks: in the black glass, Tomorrow-Me's reflection, smirking.",
+   "link": "start",
+   "light_source": "the window, pale morning",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "hopeful, light",
+   "emotion_intensity": 4,
+   "device_state": "his message to Sam, 'Seen 8:02', no reply",
+   "open_loop": "Will Sam reply?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 0.0,
+     "what": "insert: his thumb sends 'coffee later?'"
+    },
+    {
+     "t": 0.6,
+     "what": "Delivered"
+    },
+    {
+     "t": 1.2,
+     "what": "Seen 8:02"
+    },
+    {
+     "t": 3.0,
+     "what": "medium: his small smile"
+    },
+    {
+     "t": 5.0,
+     "what": "he looks again: nothing"
+    },
+    {
+     "t": 6.6,
+     "what": "the screen locks: the double's reflection"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 0.2,
+     "what": "send"
+    },
+    {
+     "t": 1.2,
+     "what": "the seen pop"
+    },
+    {
+     "t": 6.6,
+     "what": "the lock click"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_0_2",
+     "t": 0.2,
+     "sfx": "tick",
+     "gain": 0.7
+    },
+    {
+     "id": "click_1_2",
+     "t": 1.2,
+     "sfx": "click",
+     "gain": 0.6
+    },
+    {
+     "id": "click_6_6",
+     "t": 6.6,
+     "sfx": "click",
+     "gain": 0.5
+    }
+   ],
+   "captions": [
+    {
+     "t": 0.3,
+     "dur": 3.4,
+     "text": "Sent 8:01. Seen 8:02."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 6.7,
+     "dur": 2.3,
+     "text": "they've seen it.",
+     "voice": false
+    }
+   ],
+   "music_role": "quiet",
+   "retention_role": "hook",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "birdsong"
+   ],
+   "props": [
+    "phone",
+    "bed",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 0.0,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "push-in 3%",
+     "note": "the send, Delivered, Seen"
+    },
+    {
+     "start": 3.0,
+     "size": "medium",
+     "angle": "eye level, side on",
+     "move": "push-in 3%",
+     "note": "him in bed, the phone at his chest"
+    },
+    {
+     "start": 6.4,
+     "size": "close",
+     "angle": "over the phone",
+     "move": "hold",
+     "note": "the locked black screen: his face and, behind it, the double"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "0",
+    "day": "HOME, 8:02"
+   }
+  },
+  {
+   "id": "s2",
+   "start": 9.0,
+   "end": 18.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "his bedroom, morning",
+   "beat": "He dresses between checks (1, 2, 3). The group chat buzzes: 'Jo: who's in friday?'. He reads it, smiles, pockets the phone: later. (Clue one: his own replies wait.)",
+   "link": "therefore",
+   "light_source": "the window, pale morning",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "busy, light",
+   "emotion_intensity": 4,
+   "device_state": "Seen 8:02 at each check",
+   "open_loop": "Will he answer the group chat?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 9.0,
+     "what": "wide: his room, the bed, the window"
+    },
+    {
+     "t": 10.5,
+     "what": "check one"
+    },
+    {
+     "t": 12.4,
+     "what": "check two"
+    },
+    {
+     "t": 13.8,
+     "what": "the group chat buzzes"
+    },
+    {
+     "t": 15.2,
+     "what": "he reads Jo's question and pockets it"
+    },
+    {
+     "t": 16.6,
+     "what": "check three"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 10.5,
+     "what": "check"
+    },
+    {
+     "t": 13.8,
+     "what": "the group chat buzz"
+    },
+    {
+     "t": 16.6,
+     "what": "check"
+    }
+   ],
+   "cues": [
+    {
+     "id": "click_10_5",
+     "t": 10.5,
+     "sfx": "click",
+     "gain": 0.4
+    },
+    {
+     "id": "click_12_4",
+     "t": 12.4,
+     "sfx": "click",
+     "gain": 0.4
+    },
+    {
+     "id": "phone_buzz_13_8",
+     "t": 13.8,
+     "sfx": "phone_buzz",
+     "gain": 0.5
+    },
+    {
+     "id": "click_16_6",
+     "t": 16.6,
+     "sfx": "click",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 14.2,
+     "dur": 3.2,
+     "text": "Group chat. Later."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "birdsong"
+   ],
+   "props": [
+    "phone",
+    "jacket",
+    "bed"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 9.0,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "slow pan right",
+     "note": "the room: bed, window, the door"
+    },
+    {
+     "start": 13.6,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "hold",
+     "note": "Jo: who's in friday? Read. Pocketed."
+    },
+    {
+     "start": 15.4,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "he pockets the phone, looks at it again"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "3",
+    "day": "HOME, 8:14"
+   }
+  },
+  {
+   "id": "s3",
+   "start": 18.0,
+   "end": 30.0,
+   "act": 1,
+   "environment": "bus",
+   "location": "the morning bus",
+   "beat": "On the bus, rapid checks (4 to 9). Under Sam's name: 'online'. Online, and not typing. He stares at the word.",
+   "link": "but",
+   "light_source": "the bus windows, grey day",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "puzzled",
+   "emotion_intensity": 3,
+   "device_state": "Seen 8:02, Sam online",
+   "open_loop": "Why is Sam online and not answering?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 18.0,
+     "what": "wide: the bus, the street sliding past"
+    },
+    {
+     "t": 19.6,
+     "what": "check four"
+    },
+    {
+     "t": 21.0,
+     "what": "check five"
+    },
+    {
+     "t": 22.4,
+     "what": "insert: 'online' under Sam's name"
+    },
+    {
+     "t": 24.4,
+     "what": "close: he stares"
+    },
+    {
+     "t": 26.2,
+     "what": "checks six to nine, faster"
+    },
+    {
+     "t": 28.4,
+     "what": "the bus brakes; he looks up late"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 18.0,
+     "what": "the bus"
+    },
+    {
+     "t": 22.4,
+     "what": "the online dot"
+    },
+    {
+     "t": 26.2,
+     "what": "the check rhythm"
+    },
+    {
+     "t": 28.4,
+     "what": "the brakes"
+    }
+   ],
+   "cues": [
+    {
+     "id": "click_19_6",
+     "t": 19.6,
+     "sfx": "click",
+     "gain": 0.4
+    },
+    {
+     "id": "click_21_0",
+     "t": 21.0,
+     "sfx": "click",
+     "gain": 0.4
+    },
+    {
+     "id": "tick_22_4",
+     "t": 22.4,
+     "sfx": "tick",
+     "gain": 0.5
+    },
+    {
+     "id": "click_26_2",
+     "t": 26.2,
+     "sfx": "click",
+     "gain": 0.35
+    },
+    {
+     "id": "click_26_8",
+     "t": 26.8,
+     "sfx": "click",
+     "gain": 0.35
+    },
+    {
+     "id": "click_27_4",
+     "t": 27.4,
+     "sfx": "click",
+     "gain": 0.35
+    },
+    {
+     "id": "whoosh_28_4",
+     "t": 28.4,
+     "sfx": "whoosh",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 22.8,
+     "dur": 3.0,
+     "text": "Online. Not typing."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "street_air"
+   ],
+   "props": [
+    "phone",
+    "bus seat",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 18.0,
+     "size": "wide",
+     "angle": "side on, the bus interior",
+     "move": "drift right",
+     "note": "him in a seat, the window, other riders"
+    },
+    {
+     "start": 22.4,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "push-in 4%",
+     "note": "'online' under Sam's name, Seen 8:02 above"
+    },
+    {
+     "start": 24.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his face in the screen light"
+    },
+    {
+     "start": 26.0,
+     "size": "medium",
+     "angle": "side on",
+     "move": "hold",
+     "note": "thumb taps faster, the street blurs"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "9",
+    "day": "BUS, 8:40"
+   }
+  },
+  {
+   "id": "s4",
+   "start": 30.0,
+   "end": 40.0,
+   "act": 1,
+   "environment": "cafe",
+   "location": "the corner cafe, from the street",
+   "beat": "He walks past the corner cafe. Through the window: Sam behind the counter, back turned, wiping it. He slows; his hand lifts toward the door handle; stops. He walks on, phone out. (Clue two; attempt one.)",
+   "link": "therefore",
+   "light_source": "the cafe's window light (neutral)",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "drawn, then pulls back",
+   "emotion_intensity": 4,
+   "device_state": "Seen 8:02 in his hand while Sam is ten metres away",
+   "open_loop": "Will he go in?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 30.0,
+     "what": "wide: the street, the cafe window"
+    },
+    {
+     "t": 31.2,
+     "what": "Sam inside, back turned"
+    },
+    {
+     "t": 33.6,
+     "what": "he slows"
+    },
+    {
+     "t": 35.0,
+     "what": "his hand lifts toward the handle"
+    },
+    {
+     "t": 36.8,
+     "what": "the hand stops; he walks on"
+    },
+    {
+     "t": 38.4,
+     "what": "phone out: check ten"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 30.0,
+     "what": "street"
+    },
+    {
+     "t": 35.0,
+     "what": "a held breath"
+    },
+    {
+     "t": 38.4,
+     "what": "check"
+    }
+   ],
+   "cues": [
+    {
+     "id": "footstep_30_0",
+     "t": 30.0,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "footstep_30_6",
+     "t": 30.6,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "breath_35_0",
+     "t": 35.0,
+     "sfx": "breath",
+     "gain": 0.35
+    },
+    {
+     "id": "footstep_37_0",
+     "t": 37.0,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "click_38_4",
+     "t": 38.4,
+     "sfx": "click",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 31.4,
+     "dur": 3.0,
+     "text": "Sam works here."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "street_air"
+   ],
+   "props": [
+    "cafe door",
+    "window",
+    "phone"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 30.0,
+     "size": "wide",
+     "angle": "street level",
+     "move": "track left with him",
+     "note": "him walking, the cafe window, Sam inside"
+    },
+    {
+     "start": 34.6,
+     "size": "close",
+     "angle": "the door",
+     "move": "hold",
+     "note": "his hand rising toward the handle, stopping"
+    },
+    {
+     "start": 37.0,
+     "size": "medium",
+     "angle": "street level",
+     "move": "track left",
+     "note": "he walks on, phone out"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "10",
+    "day": "STREET, 8:52"
+   }
+  },
+  {
+   "id": "s5",
+   "start": 40.0,
+   "end": 50.0,
+   "act": 2,
+   "environment": "office",
+   "location": "his desk at work",
+   "beat": "At his desk he decides Sam is busy. He drops the phone in the drawer and shuts it. Screen on, coffee, work.",
+   "link": "therefore",
+   "light_source": "the desk lamp (neutral) and the monitor",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "resolved, relieved",
+   "emotion_intensity": 5,
+   "device_state": "the phone shut in the drawer",
+   "open_loop": "How long can he leave it?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 40.0,
+     "what": "wide: the office, his desk"
+    },
+    {
+     "t": 41.6,
+     "what": "phone into the drawer"
+    },
+    {
+     "t": 43.0,
+     "what": "the drawer shuts"
+    },
+    {
+     "t": 44.6,
+     "what": "he types at the monitor"
+    },
+    {
+     "t": 47.0,
+     "what": "a sip of coffee"
+    },
+    {
+     "t": 48.6,
+     "what": "he works, easy"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 41.6,
+     "what": "the drawer"
+    },
+    {
+     "t": 43.0,
+     "what": "the drawer shut"
+    },
+    {
+     "t": 47.0,
+     "what": "the mug set down"
+    },
+    {
+     "t": 49.4,
+     "what": "a colleague's laugh off screen"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_rustle_41_6",
+     "t": 41.6,
+     "sfx": "paper_rustle",
+     "gain": 0.4
+    },
+    {
+     "id": "thud_43_0",
+     "t": 43.0,
+     "sfx": "thud",
+     "gain": 0.45
+    },
+    {
+     "id": "click_44_6",
+     "t": 44.6,
+     "sfx": "click",
+     "gain": 0.25
+    },
+    {
+     "id": "click_45_2",
+     "t": 45.2,
+     "sfx": "click",
+     "gain": 0.25
+    },
+    {
+     "id": "tick_47_0",
+     "t": 47.0,
+     "sfx": "tick",
+     "gain": 0.3
+    },
+    {
+     "id": "chatter_49_4",
+     "t": 49.4,
+     "sfx": "chatter",
+     "gain": 0.3
+    }
+   ],
+   "captions": [
+    {
+     "t": 43.4,
+     "dur": 3.0,
+     "text": "Phone in the drawer."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "dip-fix",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "desk",
+    "drawer",
+    "monitor",
+    "mug"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 40.0,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "the office, his desk by a window"
+    },
+    {
+     "start": 41.4,
+     "size": "insert",
+     "angle": "the drawer",
+     "move": "hold",
+     "note": "the phone dropped in, the drawer shut"
+    },
+    {
+     "start": 44.4,
+     "size": "medium",
+     "angle": "side on",
+     "move": "push-in 3%",
+     "note": "he works, at ease"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "10",
+    "day": "OFFICE, 9:11"
+   }
+  },
+  {
+   "id": "s6",
+   "start": 50.0,
+   "end": 58.0,
+   "act": 2,
+   "environment": "office",
+   "location": "his desk at work",
+   "beat": "Eleven minutes. His eyes drift to the drawer. The relapse: the drawer slides open; the phone; Seen 8:02.",
+   "link": "but",
+   "light_source": "the desk lamp and the monitor",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "itchy, then caught again",
+   "emotion_intensity": 3,
+   "device_state": "Seen 8:02 in the open drawer",
+   "open_loop": "What is Sam doing instead?",
+   "closes_loop": "How long can he leave it?",
+   "new_info_events": [
+    {
+     "t": 50.0,
+     "what": "close: his eyes drift down"
+    },
+    {
+     "t": 52.0,
+     "what": "insert: the drawer"
+    },
+    {
+     "t": 53.4,
+     "what": "relapse: the drawer slides open after eleven minutes"
+    },
+    {
+     "t": 55.0,
+     "what": "the phone: Seen 8:02"
+    },
+    {
+     "t": 56.6,
+     "what": "check eleven"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 53.4,
+     "what": "the drawer"
+    },
+    {
+     "t": 56.6,
+     "what": "check"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_rustle_53_4",
+     "t": 53.4,
+     "sfx": "paper_rustle",
+     "gain": 0.5
+    },
+    {
+     "id": "click_56_6",
+     "t": 56.6,
+     "sfx": "click",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 51.0,
+     "dur": 3.0,
+     "text": "Eleven minutes."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "drawer",
+    "phone"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 50.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his eyes slide to the drawer"
+    },
+    {
+     "start": 52.0,
+     "size": "insert",
+     "angle": "the drawer",
+     "move": "push-in 4%",
+     "note": "his hand, the drawer sliding open"
+    },
+    {
+     "start": 55.0,
+     "size": "medium",
+     "angle": "side on",
+     "move": "hold",
+     "note": "the phone back in his hand"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "11",
+    "day": "OFFICE, 9:22"
+   }
+  },
+  {
+   "id": "s7",
+   "start": 58.0,
+   "end": 70.0,
+   "act": 2,
+   "environment": "office",
+   "location": "his desk at work",
+   "beat": "Sam's profile: a new photo, a table, three cups, three hands. He zooms in. Tomorrow-Me behind his chair, a hand on his shoulder: 'online. just not for you.'",
+   "link": "therefore",
+   "light_source": "the phone, close to his face",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "stung",
+   "emotion_intensity": 3,
+   "device_state": "Seen 8:02; Sam's new photo",
+   "open_loop": "What is he going to do about it?",
+   "closes_loop": "What is Sam doing instead?",
+   "new_info_events": [
+    {
+     "t": 58.0,
+     "what": "insert: Sam's new photo, three cups"
+    },
+    {
+     "t": 60.2,
+     "what": "he zooms in"
+    },
+    {
+     "t": 62.0,
+     "what": "medium: the double appears behind him"
+    },
+    {
+     "t": 63.0,
+     "what": "the double's hand on his shoulder"
+    },
+    {
+     "t": 66.6,
+     "what": "checks twelve to fifteen"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 58.0,
+     "what": "the photo"
+    },
+    {
+     "t": 62.0,
+     "what": "the double"
+    },
+    {
+     "t": 66.6,
+     "what": "check"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_58_0",
+     "t": 58.0,
+     "sfx": "tick",
+     "gain": 0.45
+    },
+    {
+     "id": "whoosh_60_2",
+     "t": 60.2,
+     "sfx": "whoosh",
+     "gain": 0.3
+    },
+    {
+     "id": "riser_62_0",
+     "t": 62.0,
+     "sfx": "riser",
+     "gain": 0.3
+    },
+    {
+     "id": "click_66_6",
+     "t": 66.6,
+     "sfx": "click",
+     "gain": 0.35
+    },
+    {
+     "id": "click_67_2",
+     "t": 67.2,
+     "sfx": "click",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 58.4,
+     "dur": 3.0,
+     "text": "A new photo. Three cups."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 63.2,
+     "dur": 2.8,
+     "text": "online. just not for you.",
+     "voice": false
+    }
+   ],
+   "music_role": "tired",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone",
+    "desk chair"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 58.0,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "push-in 6%",
+     "note": "the photo: three cups, three hands"
+    },
+    {
+     "start": 62.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "him at the desk; the double behind the chair"
+    },
+    {
+     "start": 66.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "hold",
+     "note": "his face, the screen light"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "15",
+    "day": "OFFICE, 10:05"
+   }
+  },
+  {
+   "id": "s8",
+   "start": 70.0,
+   "end": 86.0,
+   "act": 2,
+   "environment": "office",
+   "location": "his desk at work",
+   "beat": "Attempt two: he types the honest one, 'did I do something?', and deletes it. 'are we ok?' Deleted. 'lol whatever' Deleted. The double: 'don't look like you care.' Draft four, built to look effortless: 'btw no rush on coffee :)'. Send.",
+   "link": "therefore",
+   "light_source": "the phone, close to his face",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "careful, hiding it",
+   "emotion_intensity": 3,
+   "device_state": "the drafts under Seen 8:02",
+   "open_loop": "Will the casual message work?",
+   "closes_loop": "What is he going to do about it?",
+   "new_info_events": [
+    {
+     "t": 70.0,
+     "what": "insert: 'did I do something?' typed"
+    },
+    {
+     "t": 72.2,
+     "what": "deleted"
+    },
+    {
+     "t": 73.4,
+     "what": "'are we ok?'"
+    },
+    {
+     "t": 75.0,
+     "what": "deleted"
+    },
+    {
+     "t": 76.0,
+     "what": "close: the double at his ear"
+    },
+    {
+     "t": 79.4,
+     "what": "'lol whatever', deleted"
+    },
+    {
+     "t": 81.0,
+     "what": "draft four: 'btw no rush on coffee :)'"
+    },
+    {
+     "t": 84.0,
+     "what": "sent"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 72.2,
+     "what": "the delete"
+    },
+    {
+     "t": 75.0,
+     "what": "the delete"
+    },
+    {
+     "t": 79.4,
+     "what": "the delete"
+    },
+    {
+     "t": 84.0,
+     "what": "the send"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pencil_70_2",
+     "t": 70.2,
+     "sfx": "pencil",
+     "gain": 0.3
+    },
+    {
+     "id": "paper_tear_72_2",
+     "t": 72.2,
+     "sfx": "paper_tear",
+     "gain": 0.35
+    },
+    {
+     "id": "paper_tear_75_0",
+     "t": 75.0,
+     "sfx": "paper_tear",
+     "gain": 0.35
+    },
+    {
+     "id": "paper_tear_79_4",
+     "t": 79.4,
+     "sfx": "paper_tear",
+     "gain": 0.35
+    },
+    {
+     "id": "whoosh_84_0",
+     "t": 84.0,
+     "sfx": "whoosh",
+     "gain": 0.5
+    }
+   ],
+   "captions": [
+    {
+     "t": 81.2,
+     "dur": 3.0,
+     "text": "Draft four. Casual."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 76.2,
+     "dur": 2.6,
+     "text": "don't look like you care.",
+     "voice": false
+    }
+   ],
+   "music_role": "beats",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 70.0,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "hold",
+     "note": "the drafts typed and deleted"
+    },
+    {
+     "start": 76.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his face; the double at his ear"
+    },
+    {
+     "start": 79.2,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "push-in 3%",
+     "note": "draft four, the thumb on send"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "16",
+    "day": "OFFICE, 10:31"
+   }
+  },
+  {
+   "id": "s9",
+   "start": 86.0,
+   "end": 94.0,
+   "act": 2,
+   "environment": "office",
+   "location": "his desk at work",
+   "beat": "Delivered. Seen 10:32. Nothing. He sits back. The screen dims.",
+   "link": "but",
+   "light_source": "the phone, then the monitor",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "deflated",
+   "emotion_intensity": 2,
+   "device_state": "two messages, both Seen, no reply",
+   "open_loop": "What does he do now?",
+   "closes_loop": "Will the casual message work?",
+   "new_info_events": [
+    {
+     "t": 86.0,
+     "what": "insert: Delivered"
+    },
+    {
+     "t": 86.9,
+     "what": "Seen 10:32"
+    },
+    {
+     "t": 88.6,
+     "what": "medium: he sits back"
+    },
+    {
+     "t": 91.0,
+     "what": "the screen dims"
+    },
+    {
+     "t": 92.6,
+     "what": "check seventeen"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 86.9,
+     "what": "the seen pop"
+    },
+    {
+     "t": 92.6,
+     "what": "check"
+    }
+   ],
+   "cues": [
+    {
+     "id": "click_86_9",
+     "t": 86.9,
+     "sfx": "click",
+     "gain": 0.55
+    },
+    {
+     "id": "click_92_6",
+     "t": 92.6,
+     "sfx": "click",
+     "gain": 0.35
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone",
+    "desk"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 86.0,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "hold",
+     "note": "Delivered, then Seen 10:32"
+    },
+    {
+     "start": 88.4,
+     "size": "medium",
+     "angle": "side on",
+     "move": "pull-out 3%",
+     "note": "he sits back from the desk"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "17",
+    "day": "OFFICE, 10:32"
+   }
+  },
+  {
+   "id": "s10",
+   "start": 94.0,
+   "end": 106.0,
+   "act": 2,
+   "environment": "office",
+   "location": "his desk at work, afternoon",
+   "beat": "Loop three. His sister: 'maya: sunday lunch at mum's? 1 or 2?'. He opens it, reads it, types 'y', stops, and puts the phone face down: later. His eyes go back to the window. Her message sits Seen.",
+   "link": "therefore",
+   "light_source": "the window, flat afternoon",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "elsewhere",
+   "emotion_intensity": 3,
+   "device_state": "Maya's question, read; Sam's thread still Seen 8:02",
+   "open_loop": "Will he answer Maya?",
+   "closes_loop": "What does he do now?",
+   "new_info_events": [
+    {
+     "t": 94.0,
+     "what": "insert: Maya's message arrives"
+    },
+    {
+     "t": 95.6,
+     "what": "he opens it"
+    },
+    {
+     "t": 97.4,
+     "what": "he types 'y' and stops"
+    },
+    {
+     "t": 99.0,
+     "what": "phone face down"
+    },
+    {
+     "t": 101.0,
+     "what": "medium: his eyes on the window"
+    },
+    {
+     "t": 104.0,
+     "what": "he turns it back over: Sam's thread"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 94.0,
+     "what": "the message buzz"
+    },
+    {
+     "t": 99.0,
+     "what": "phone down"
+    },
+    {
+     "t": 104.0,
+     "what": "check"
+    }
+   ],
+   "cues": [
+    {
+     "id": "phone_buzz_94_0",
+     "t": 94.0,
+     "sfx": "phone_buzz",
+     "gain": 0.5
+    },
+    {
+     "id": "thud_99_0",
+     "t": 99.0,
+     "sfx": "thud",
+     "gain": 0.3
+    },
+    {
+     "id": "click_104_0",
+     "t": 104.0,
+     "sfx": "click",
+     "gain": 0.35
+    }
+   ],
+   "captions": [
+    {
+     "t": 99.4,
+     "dur": 3.0,
+     "text": "He'll answer her later."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone",
+    "desk"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 94.0,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "hold",
+     "note": "maya: sunday lunch at mum's? 1 or 2?"
+    },
+    {
+     "start": 99.0,
+     "size": "medium",
+     "angle": "side on",
+     "move": "push-in 3%",
+     "note": "the phone face down, his eyes elsewhere"
+    },
+    {
+     "start": 103.6,
+     "size": "close",
+     "angle": "eye level",
+     "move": "hold",
+     "note": "his face as he turns it over"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "24",
+    "day": "OFFICE, 15:10"
+   }
+  },
+  {
+   "id": "s11",
+   "start": 106.0,
+   "end": 113.0,
+   "act": 2,
+   "environment": "bus",
+   "location": "the bus home, dusk",
+   "beat": "The bus home. Checks 25 to 31 against the dark window. A banner slides down: maya: ? He swipes it away. In the glass, the double's reflection beside his.",
+   "link": "therefore",
+   "light_source": "the bus strip lights, dusk outside",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "worn",
+   "emotion_intensity": 2,
+   "device_state": "Seen 8:02 at every stop",
+   "open_loop": "Will he ever stop checking?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 106.0,
+     "what": "wide: the bus at dusk"
+    },
+    {
+     "t": 107.6,
+     "what": "checks 25 to 31"
+    },
+    {
+     "t": 108.8,
+     "what": "banner: maya: ? swiped away"
+    },
+    {
+     "t": 110.4,
+     "what": "the double in the window glass"
+    },
+    {
+     "t": 111.6,
+     "what": "he rests his head on the glass"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 106.0,
+     "what": "the bus"
+    },
+    {
+     "t": 109.6,
+     "what": "the double's reflection"
+    }
+   ],
+   "cues": [
+    {
+     "id": "whoosh_106_0",
+     "t": 106.0,
+     "sfx": "whoosh",
+     "gain": 0.3
+    },
+    {
+     "id": "click_107_6",
+     "t": 107.6,
+     "sfx": "click",
+     "gain": 0.3
+    },
+    {
+     "id": "click_108_2",
+     "t": 108.2,
+     "sfx": "click",
+     "gain": 0.3
+    },
+    {
+     "id": "click_108_8",
+     "t": 108.8,
+     "sfx": "click",
+     "gain": 0.3
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "street_air"
+   ],
+   "props": [
+    "phone",
+    "bus window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 106.0,
+     "size": "wide",
+     "angle": "side on, the bus interior",
+     "move": "drift left",
+     "note": "him by the dark window"
+    },
+    {
+     "start": 109.4,
+     "size": "close",
+     "angle": "the window glass",
+     "move": "push-in 3%",
+     "note": "his reflection and the double's"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "31",
+    "day": "BUS, 18:40"
+   }
+  },
+  {
+   "id": "s12",
+   "start": 113.0,
+   "end": 119.0,
+   "act": 2,
+   "environment": "kitchen",
+   "location": "his kitchen, night",
+   "beat": "Dinner going cold. The phone face up beside the plate: Seen 8:02. The stat card.",
+   "link": "therefore",
+   "light_source": "the cooker hood light (neutral)",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "flat",
+   "emotion_intensity": 2,
+   "device_state": "Seen 8:02 next to a cold plate",
+   "open_loop": "What is all this checking costing him?",
+   "closes_loop": "Will he ever stop checking?",
+   "new_info_events": [
+    {
+     "t": 113.0,
+     "what": "wide: the kitchen, one plate"
+    },
+    {
+     "t": 114.6,
+     "what": "stat: 54 CHECKS / 0 WORDS SAID"
+    },
+    {
+     "t": 117.4,
+     "what": "the phone glows again"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 113.0,
+     "what": "the kitchen hum"
+    },
+    {
+     "t": 114.6,
+     "what": "the stat card"
+    }
+   ],
+   "cues": [
+    {
+     "id": "heartbeat_114_6",
+     "t": 114.6,
+     "sfx": "heartbeat",
+     "gain": 0.35
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone",
+    "plate",
+    "table"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 113.0,
+     "size": "wide",
+     "angle": "eye level",
+     "move": "push-in 4%",
+     "note": "him at the table, the plate, the phone"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "54",
+    "day": "KITCHEN, 21:47"
+   }
+  },
+  {
+   "id": "s13",
+   "start": 119.0,
+   "end": 121.0,
+   "act": 2,
+   "environment": "kitchen",
+   "location": "his kitchen, night",
+   "beat": "Attempt three: he turns the phone face down. Silence. Two seconds.",
+   "link": "therefore",
+   "light_source": "the cooker hood light",
+   "colour_temp": "cool",
+   "brightness": 1,
+   "emotion": "empty",
+   "emotion_intensity": 1,
+   "device_state": "the phone face down",
+   "open_loop": "What will he do in the silence?",
+   "closes_loop": "What is all this checking costing him?",
+   "new_info_events": [
+    {
+     "t": 119.0,
+     "what": "close: the phone turned face down"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 119.0,
+     "what": "silence"
+    }
+   ],
+   "cues": [],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "silent",
+   "retention_role": "rock-bottom",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [],
+   "props": [
+    "phone",
+    "table"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 119.0,
+     "size": "close",
+     "angle": "the table",
+     "move": "push-in 3%",
+     "note": "his hand on the face-down phone"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "54",
+    "day": "KITCHEN, 21:48"
+   }
+  },
+  {
+   "id": "s14",
+   "start": 121.0,
+   "end": 136.0,
+   "act": 3,
+   "environment": "kitchen",
+   "location": "his kitchen, night",
+   "beat": "He turns it back over. Top of the list: maya, unanswered. He opens it and types 'sorry!! saw it, got busy'. The cursor blinks after 'got busy'. He stops. The screen splits: his phone (Sam, Seen 10:32, no reply) and Maya's phone in her own hand, in her kitchen, his name big in the header (Seen 15:10, no reply). The same layout twice; both Seen stamps appear on the same frame.",
+   "link": "but",
+   "light_source": "the two phones",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "caught by his own words",
+   "emotion_intensity": 7,
+   "device_state": "his own Seen under Maya's message",
+   "open_loop": null,
+   "closes_loop": [
+    "Why is Sam online and not answering?",
+    "What will he do in the silence?"
+   ],
+   "new_info_events": [
+    {
+     "t": 121.0,
+     "what": "the phone turned back over: maya at the top"
+    },
+    {
+     "t": 122.6,
+     "what": "he opens Maya's thread"
+    },
+    {
+     "t": 124.0,
+     "what": "he types 'sorry!! saw it, got busy'"
+    },
+    {
+     "t": 126.6,
+     "what": "the cursor blinks after 'got busy'"
+    },
+    {
+     "t": 128.6,
+     "what": "split: his phone and Maya's, the same Seen"
+    },
+    {
+     "t": 133.0,
+     "what": "close: he looks from one to the other"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 121.0,
+     "what": "the turn-over"
+    },
+    {
+     "t": 128.6,
+     "what": "the split"
+    }
+   ],
+   "cues": [
+    {
+     "id": "thud_121_0",
+     "t": 121.0,
+     "sfx": "thud",
+     "gain": 0.9
+    },
+    {
+     "id": "pencil_124_0",
+     "t": 124.0,
+     "sfx": "pencil",
+     "gain": 0.3
+    },
+    {
+     "id": "shimmer_128_6",
+     "t": 128.6,
+     "sfx": "shimmer",
+     "gain": 0.6
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "turn",
+   "share_moment": true,
+   "comment_moment": true,
+   "accent_allowed": [
+    "system"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone",
+    "Maya's phone"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 121.0,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "hold",
+     "note": "maya at the top of the list; the typed excuse"
+    },
+    {
+     "start": 126.4,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 4%",
+     "note": "his eyes on 'got busy'"
+    },
+    {
+     "start": 128.6,
+     "size": "wide",
+     "angle": "split screen",
+     "move": "hold",
+     "note": "left: his phone, Sam, Seen 10:32; right: Maya's phone in her hand, his name in the header, Seen 15:10"
+    },
+    {
+     "start": 133.0,
+     "size": "close",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "his face, between the two"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "54",
+    "day": "KITCHEN, 21:49"
+   }
+  },
+  {
+   "id": "s15",
+   "start": 136.0,
+   "end": 146.0,
+   "act": 3,
+   "environment": "kitchen",
+   "location": "his kitchen, night",
+   "beat": "He deletes 'got busy' and sends Maya a plain yes: '1pm. see you sunday'. She answers in a second: a thumbs-up. He answers Jo too. Then Sam's thread: Seen 10:32. Still no reply. He does not type.",
+   "link": "therefore",
+   "light_source": "the phone, the cooker light",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "quieter",
+   "emotion_intensity": 5,
+   "device_state": "Sam's thread, still Seen, read differently",
+   "open_loop": "Will he talk to Sam?",
+   "closes_loop": [
+    "Will he answer Maya?",
+    "Will he answer the group chat?"
+   ],
+   "new_info_events": [
+    {
+     "t": 136.0,
+     "what": "insert: 'got busy' deleted"
+    },
+    {
+     "t": 137.6,
+     "what": "'1pm. see you sunday' sent"
+    },
+    {
+     "t": 139.0,
+     "what": "Maya's thumbs-up"
+    },
+    {
+     "t": 140.4,
+     "what": "he answers Jo"
+    },
+    {
+     "t": 142.2,
+     "what": "Sam's thread: Seen 10:32"
+    },
+    {
+     "t": 144.4,
+     "what": "he locks the phone: no reflection"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 137.6,
+     "what": "the send"
+    },
+    {
+     "t": 139.0,
+     "what": "the reply"
+    },
+    {
+     "t": 144.4,
+     "what": "the lock"
+    }
+   ],
+   "cues": [
+    {
+     "id": "whoosh_137_6",
+     "t": 137.6,
+     "sfx": "whoosh",
+     "gain": 0.45
+    },
+    {
+     "id": "tick_139_0",
+     "t": 139.0,
+     "sfx": "tick",
+     "gain": 0.5
+    },
+    {
+     "id": "whoosh_140_4",
+     "t": 140.4,
+     "sfx": "whoosh",
+     "gain": 0.35
+    },
+    {
+     "id": "click_144_4",
+     "t": 144.4,
+     "sfx": "click",
+     "gain": 0.5
+    }
+   ],
+   "captions": [
+    {
+     "t": 142.4,
+     "dur": 3.0,
+     "text": "Seen 10:32. Still no reply."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "dip-fix",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "system"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 136.0,
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "hold",
+     "note": "the delete, the plain yes, her thumbs-up"
+    },
+    {
+     "start": 142.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "push-in 3%",
+     "note": "him with the phone; it locks; the black glass shows only him"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "54",
+    "day": "KITCHEN, 21:52"
+   }
+  },
+  {
+   "id": "s16",
+   "start": 146.0,
+   "end": 154.0,
+   "act": 4,
+   "environment": "street",
+   "location": "his street to the corner cafe, night",
+   "beat": "Jacket on. The phone goes in his pocket. He walks. Ahead, the cafe window, gold, still lit.",
+   "link": "therefore",
+   "light_source": "the cafe window ahead (gold)",
+   "colour_temp": "warm",
+   "brightness": 5,
+   "emotion": "steady",
+   "emotion_intensity": 5,
+   "device_state": "the phone in his pocket",
+   "open_loop": "Is the cafe still open?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 146.0,
+     "what": "medium: phone into the pocket"
+    },
+    {
+     "t": 148.0,
+     "what": "wide: the street, the gold window ahead"
+    },
+    {
+     "t": 151.0,
+     "what": "he walks on"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 146.0,
+     "what": "the street"
+    },
+    {
+     "t": 148.0,
+     "what": "footsteps"
+    }
+   ],
+   "cues": [
+    {
+     "id": "footstep_148_0",
+     "t": 148.0,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "footstep_148_6",
+     "t": 148.6,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "footstep_149_2",
+     "t": 149.2,
+     "sfx": "footstep",
+     "gain": 0.4
+    },
+    {
+     "id": "footstep_149_8",
+     "t": 149.8,
+     "sfx": "footstep",
+     "gain": 0.4
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "first_light"
+   ],
+   "ambience": [
+    "street_air"
+   ],
+   "props": [
+    "jacket",
+    "cafe window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 146.0,
+     "size": "medium",
+     "angle": "eye level",
+     "move": "hold",
+     "note": "the phone into the jacket pocket"
+    },
+    {
+     "start": 148.0,
+     "size": "wide",
+     "angle": "street level",
+     "move": "track left with him",
+     "note": "the street, the gold window ahead"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "54",
+    "day": "STREET, 21:56"
+   }
+  },
+  {
+   "id": "s17",
+   "start": 154.0,
+   "end": 166.0,
+   "act": 4,
+   "environment": "cafe",
+   "location": "the corner cafe at closing",
+   "beat": "The same door. His hand rises to the same handle, and this time pushes. Inside, Sam stacking chairs, looks up. He lifts a hand. Sam lifts one back, slowly. He points at the two cups on the counter: a question.",
+   "link": "therefore",
+   "light_source": "the cafe's gold lamps",
+   "colour_temp": "warm",
+   "brightness": 6,
+   "emotion": "exposed, trying",
+   "emotion_intensity": 6,
+   "device_state": "the door he walked past this morning",
+   "open_loop": null,
+   "closes_loop": [
+    "Will he go in?",
+    "Is the cafe still open?",
+    "Will he talk to Sam?",
+    "Will Sam reply?"
+   ],
+   "new_info_events": [
+    {
+     "t": 154.0,
+     "what": "close: his hand on the same handle"
+    },
+    {
+     "t": 155.6,
+     "what": "the door opens"
+    },
+    {
+     "t": 157.6,
+     "what": "wide: Sam stacking chairs looks up"
+    },
+    {
+     "t": 160.0,
+     "what": "he lifts a hand; Sam lifts one back"
+    },
+    {
+     "t": 163.0,
+     "what": "he points at two cups"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 155.6,
+     "what": "the door bell"
+    },
+    {
+     "t": 160.0,
+     "what": "room"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_155_6",
+     "t": 155.6,
+     "sfx": "tick",
+     "gain": 0.8
+    },
+    {
+     "id": "footstep_157_6",
+     "t": 157.6,
+     "sfx": "footstep",
+     "gain": 0.3
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "full",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "first_light"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "cafe door",
+    "chairs",
+    "cups",
+    "counter"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 154.0,
+     "size": "close",
+     "angle": "the door",
+     "move": "hold",
+     "note": "his hand on the handle, pushing"
+    },
+    {
+     "start": 157.4,
+     "size": "wide",
+     "angle": "inside, eye level",
+     "move": "push-in 3%",
+     "note": "Sam with a chair, him in the doorway"
+    },
+    {
+     "start": 161.6,
+     "size": "medium",
+     "angle": "two-shot",
+     "move": "push-in 3%",
+     "note": "two hands lifted; the cups"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "54",
+    "day": "CAFE, 22:01"
+   }
+  },
+  {
+   "id": "s18",
+   "start": 166.0,
+   "end": 178.0,
+   "act": 4,
+   "environment": "cafe",
+   "location": "the corner cafe at closing",
+   "beat": "They sit across a small table with two cups. A small, unsure start. On the table his phone lights up with a new notification. He glances at it, and does not reach. He looks back at Sam.",
+   "link": "therefore",
+   "light_source": "the cafe's gold lamps",
+   "colour_temp": "warm",
+   "brightness": 6,
+   "emotion": "present",
+   "emotion_intensity": 5,
+   "device_state": "his phone lights up on the table; he leaves it",
+   "open_loop": null,
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 166.0,
+     "what": "medium: two cups, two people"
+    },
+    {
+     "t": 168.4,
+     "what": "the phone lights up on the table"
+    },
+    {
+     "t": 169.6,
+     "what": "he glances"
+    },
+    {
+     "t": 171.0,
+     "what": "he looks back at Sam"
+    },
+    {
+     "t": 172.0,
+     "what": "the thesis"
+    },
+    {
+     "t": 174.6,
+     "what": "Sam turns a cup slowly; neither speaks yet"
+    },
+    {
+     "t": 176.6,
+     "what": "the phone screen goes dark on its own"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 168.4,
+     "what": "the notification"
+    }
+   ],
+   "cues": [
+    {
+     "id": "tick_168_4",
+     "t": 168.4,
+     "sfx": "tick",
+     "gain": 0.6
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "full",
+   "retention_role": "mirror",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "first_light"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "phone",
+    "cups",
+    "table"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 166.0,
+     "size": "medium",
+     "angle": "two-shot, side on",
+     "move": "push-in 3%",
+     "note": "the two of them, the table"
+    },
+    {
+     "start": 168.2,
+     "size": "insert",
+     "angle": "the table",
+     "move": "hold",
+     "note": "the phone lights up beside his cup; his hand stays"
+    },
+    {
+     "start": 170.8,
+     "size": "wide",
+     "angle": "inside, eye level",
+     "move": "pull-out 6%",
+     "note": "the two of them in the gold cafe, the phone still lit"
+    }
+   ],
+   "hud": {
+    "label": "CHECKS",
+    "value": "54",
+    "day": "CAFE, 22:05"
+   }
+  }
+ ]
 }

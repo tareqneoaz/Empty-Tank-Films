@@ -103,6 +103,8 @@ def mix(folder, scratch=False):
                 loop = np.tile(x, k)[: int(d * SR)] * _ramp(int(d * SR), int(0.15 * SR))
                 amb.place(loop, s["start"], 0.35)
         for v in s.get("villain_lines", []):
+            if tl.get("silent_film") or v.get("voice") is False:     # a silent film: his lines are text only
+                continue
             y = villain_voice(v["text"], fit=v["dur"])
             if y is None:
                 continue
