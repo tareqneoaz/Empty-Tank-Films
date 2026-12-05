@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: batch 3 (s16-s19, 140-180 s) built, waiting at the batch 3 STOP. Next: sound (step 6), then the final render. Director picked **B, no HUD, no villain figure**.
+Status: sound done (qa --audio clean). Next: final render + qa on the mp4 (step 7). Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -142,3 +142,9 @@ under a bent umbrella. s19: his hands come down off the pipe to rest on the desk
 qa --scenes s16-s19: 0 FAIL. Rubric (clarity/acting/staging/continuity): s16 4/4/4/4, s17 4/4/4/4, s18 4/4/4/4,
 s19 4/4/4/4. Weakest: 141.4 s belt carried up (his head hides the patch), 152.6 s the stop at the latch (a held
 pose; the silence carries it), 165.8 s the neighbour in the window (small at phone size).
+
+## Sound (step 6)
+Mix: integrated -15.0 LUFS, true peak -1.6 dBTP, phone scenes within 0.6 dB, 18/20 planned changes audible; 0 FAIL.
+Sync pass, picture to sound: the three thank-you notes now land in the lid on their paper slap (were 0.3 s early),
+aimed at their own slot on the open lid (s7, s10 read as hand-to-face before; s10 holds the kit lower); s19 gets a
+real drop on its 168.4 s drip (the sound had no picture), then the last drop swells gold and falls on 173.6 s.

@@ -122,6 +122,12 @@ def ev(f, key):
     raise KeyError(f"{f.scene['id']}: no event starting '{key}'")
 
 
+def cue_t(f, sfx, k=0):
+    """Scene time of the k-th cue of this sound in this scene (so picture lands on the sound, from timeline.json)."""
+    ts = [c["t"] for c in f.scene["cues"] if c["sfx"] == sfx]
+    return ts[k] - f.scene["start"]
+
+
 def G(f, key):
     """A beat's time in film time."""
     return ev(f, key) + f.scene["start"]
@@ -277,6 +283,11 @@ class Kit:
             return (self.x, self.y - (self.H + 26) * s)
         if name == "lid":
             return (self.x + self.W * 0.42 * s, self.y - self.H * s)
+        if name.startswith("note"):                            # the k-th note's place on the open lid
+            k = int(name[4:])
+            x0, y0 = self.x - self.W / 2 * s, self.y - self.H * s
+            lh = self.H * 0.95 * self.open * s
+            return (x0 + 36 * s + k * 50 * s, y0 - lh + 30 * s)
         raise KeyError(name)
 
     def box(self):
@@ -933,7 +944,7 @@ def s3(f):
                 if note - 1.2 <= t < note + 0.3:                 # the note, carried from their chest into the lid
                     k = MAILER.skeleton(np_, t)
                     chest = (k["sh"][0] - 36, k["sh"][1] + 50)
-                    nh = aim(MAILER, np_, t, lerp(chest, kit.grip("lid"), win(t, note - 1.0, note - 0.3)))
+                    nh = aim(MAILER, np_, t, lerp(chest, kit.grip("lid"), win(t, note - 0.9, note)))         # lands on its paper slap
                     ntouch["hand_near"] = nh
             kit.draw(f.c, tools, notes)
             f.character(MAILER, np_, touch=ntouch)
@@ -1101,7 +1112,7 @@ def s7(f):
                 if note - 1.2 <= t < note + 0.3:                 # the napkin, from their chest into the lid
                     k = OWNER.skeleton(op, t)
                     chest = (k["sh"][0] - 36, k["sh"][1] + 50)
-                    nh = aim(OWNER, op, t, lerp(chest, hk.grip("lid"), win(t, note - 1.0, note - 0.3)))
+                    nh = aim(OWNER, op, t, lerp(chest, hk.grip("note1"), win(t, note - 0.9, note)))         # lands on its paper slap
                     otouch["hand_near"] = nh
             f.character(OWNER, op, touch=otouch)
             if thumb_at is not None:                             # the thumb, up
@@ -1207,7 +1218,7 @@ def s10(f):
         hp = stand_pose(1080, t, blend(FIRM, GLOW, win(t, click, click + 0.5)), look=(1, 0.3))
         htouch = {}
         if note - 0.8 <= t < go + 1.0:                             # he holds the kit up for the note
-            hand, kit = held_kit(HERO, hp, t)
+            hand, kit = held_kit(HERO, hp, t, dy=90)                  # low, so the lid is clear of their face
             htouch["hand_near"] = hand
         kit.draw(f.c, tools, notes)
         if works <= t < gives:
@@ -1227,7 +1238,7 @@ def s10(f):
         if note - 1.2 <= t < note + 0.3:                           # the note, from their chest into the lid
             k = TRAVELLER.skeleton(tp, t)
             chest = (k["sh"][0] + 36, k["sh"][1] + 50)
-            nh = aim(TRAVELLER, tp, t, lerp(chest, kit.grip("lid"), win(t, note - 1.0, note - 0.3)))
+            nh = aim(TRAVELLER, tp, t, lerp(chest, kit.grip("note2"), win(t, note - 0.9, note)))         # lands on its paper slap
             ttouch["hand_near"] = nh
         f.character(TRAVELLER, tp, touch=ttouch)
         if nh is not None and t < note:
@@ -1563,6 +1574,12 @@ def s19(f):
         Kit(CRACK[0], DESK[1], open_=1.0).draw(f.c, [], 0, wet=0.6)
         if t < lastd - ev(f, "the final image"):
             pass
+        first = cue_t(f, "drip")                                 # one drip into the tray, then the last one swells and falls
+        if t < first:
+            drop(f.c, CRACK[0], CRACK[1] + 20 + (DESK[1] - 50 - CRACK[1] - 20) * win(t, first - 0.4, first), 7,
+                 P(C.LINE_LIGHT_GREY))
+        elif t < lastd - 0.8:
+            drop(f.c, CRACK[0], CRACK[1] + 22, 3 + 5 * win(t, first + 0.5, lastd - 0.8), P(C.FIRST_LIGHT))
         if lastd - 0.8 <= t < lastd:
             yy = CRACK[1] + 20 + (DESK[1] - 50 - CRACK[1] - 20) * win(t, lastd - 0.8, lastd)
             drop(f.c, CRACK[0], yy, 8, P(C.FIRST_LIGHT))                                   # gold, into the tray
