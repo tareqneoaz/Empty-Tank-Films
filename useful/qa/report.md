@@ -3,7 +3,7 @@
 | # | Check | Result | Time | Scene | Reason |
 |---|---|---|---|---|---|
 | 0 | 0 TIMELINE | PASS |  |  | timeline.json is valid |
-| 1 | 1 CONTACT | PASS |  |  | 5741 contact frames checked, 0 misses over 2 px |
+| 1 | 1 CONTACT | PASS |  |  | 5704 contact frames checked, 0 misses over 2 px |
 | 2 | 2 CAPTION SAFETY | PASS |  |  | no caption over a face, hand, villain, HUD, letterbox or other text; villain lines on screen |
 | 3 | 3 BLACK/FROZEN | PASS |  |  | no unplanned black or frozen frames |
 | 4 | 4 COLOUR RULE | PASS |  |  | sunrise gold only in Act IV |
@@ -30,7 +30,7 @@
 | 17 | 17 LOOP/BRIDGE | PASS |  |  | mirror ending repeats the opening action ('drip') in the last scene |
 | 18 | 18 AUDIO PATTERN INTERRUPTS | PASS |  |  | a planned sonic change at least every 6.5 s |
 | 18 | 18 AUDIO PATTERN INTERRUPTS | PASS |  |  | 18/20 planned changes are audible as a 3 dB+ jump |
-| 19 | 19 SHOT VARIETY | PASS |  |  | 65 shots: wide 16, medium 18, close 22, insert 9 |
+| 19 | 19 SHOT VARIETY | PASS |  |  | 65 shots: wide 15, medium 19, close 22, insert 9 |
 | 20 | 20 SILHOUETTE | PASS |  |  | no lost limbs, no covered faces |
 | 21 | 21 STORY CHAIN | PASS |  |  | every beat links with therefore/but; device planted 14x before the turn; 3 attempts fail differently |
 | 22 | 22 COLOUR SCRIPT | PASS |  |  | light follows the emotion; no warmth before the turn (plot: qa/emotion_curve.png) |
