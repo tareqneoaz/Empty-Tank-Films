@@ -790,17 +790,26 @@ COUNTER_OUT = (940, 640, 350, 120)
 SAM_FRONT_X = 1180
 
 
-def cafe_front(f, t):
+def door_front_handle(open_):
+    """The street door's handle as the door swings in on its right hinge (the panel narrows toward the hinge)."""
+    return (HANDLE[0] + 104 * open_, HANDLE[1])
+
+
+def cafe_front(f, t, night=0.0, door_open=0.0):
+    """The cafe from the street. night 1 = the same front at 22:00 (Act IV): dark street, the window gold."""
     c = f.c
+    lamp = C.SUNRISE if night > 0.5 else C.LAMP_LIGHT
     c.drawColor(world.col(C.LINE_BG))
-    pool_of_light(c, (1000, 560), 760, C.LAMP_LIGHT, 0.20)
+    if night:
+        c.drawRect(R(-1400, -800, 4800, 1660), P(C.LINE_SKY_NIGHT, night))
+    pool_of_light(c, (1000, 560), 760, lamp, 0.20)
     floor(c, C.LINE_FILL, C.LINE_PROP)
     lined(c, R(690, 260, 660, 600), r=6)                        # the facade
     x, y, w, h = CAFE_WIN
-    c.drawRect(R(x, y, w, h), P(C.mix(C.LINE_FILL, C.LAMP_LIGHT, 0.10)))
+    c.drawRect(R(x, y, w, h), P(C.mix(C.LINE_FILL, lamp, 0.10 + 0.25 * night)))
     c.save()
     c.clipRect(R(x, y, w, h))
-    world.bulb(c, x + 240, y + 40, 260, 0.7, C.LAMP_LIGHT)
+    world.bulb(c, x + 240, y + 40, 260, 0.7, lamp)
     cx, cy, cw, ch = COUNTER_OUT
     for k in range(3):
         lined(c, R(cx + 40 + k * 70, cy - 46, 40, 46), r=6, fill=C.LINE_PROP)
@@ -814,9 +823,14 @@ def cafe_front(f, t):
     c.drawLine(x, y + h / 2, x + w, y + h / 2, P(C.LINE_INK, 0.3, stroke=2))
     world.text(c, "CAFE", x + 30, y + h - 24, 40, h=C.LINE_INK, a=0.8)                # lettering on the glass
     dx, dy, dw, dh = DOOR
-    lined(c, R(dx, dy, dw, dh), r=4, fill=C.mix(C.LINE_FILL, C.LAMP_LIGHT, 0.06))
-    c.drawRect(R(dx + 20, dy + 30, dw - 40, 180), P(C.LINE_INK, 0.6, stroke=2))
-    c.drawRoundRect(R(HANDLE[0] - 6, HANDLE[1] - 30, 12, 60), 6, 6, P(C.LINE_LIGHT_GREY))
+    if door_open > 0:                                           # the doorway behind the door: the warm room
+        c.drawRect(R(dx, dy, dw, dh), P(C.mix(C.LINE_FILL, lamp, 0.35)))
+    left = dx + 104 * door_open
+    lined(c, R(left, dy, dx + dw - left, dh), r=4, fill=C.mix(C.LINE_FILL, lamp, 0.06))
+    if dx + dw - left > 70:
+        c.drawRect(R(left + 20 * (1 - door_open), dy + 30, max(10, dx + dw - left - 40), 180), P(C.LINE_INK, 0.6, stroke=2))
+    hx, hy = door_front_handle(door_open)
+    c.drawRoundRect(R(hx - 6, hy - 30, 12, 60), 6, 6, P(C.LINE_LIGHT_GREY))
 
 
 OFFICE_HIP = (840, 700)
@@ -1714,14 +1728,31 @@ def s15(f):
     t = f.time()
     if i == 0:
         s1t, rep, jo, sam = ev(f, "'1pm"), ev(f, "Maya's reply"), ev(f, "he answers Jo"), ev(f, "Sam's thread")
-        if t < jo:
-            draft = "sorry!! saw it, got busy"[:max(0, 24 - int(t * 24))] if t < 1.0 else (
-                typed("1pm. see you sunday", t, 0.9, 14) if t < s1t else "")
+        if t < jo:                                          # the excuse held down to nothing; the plain yes; send
+            plain = "1pm. see you sunday"
+            draft = "sorry!! saw it, got busy"[:max(0, 24 - int(t * 60))] if t < 0.45 else (
+                typed(plain, t, 0.5, 20) if t < s1t else "")
             msgs = [("sunday lunch at mum's?", False, 1.0), ("1 or 2?", False, 1.0), ("?", False, 1.0),
                     ("1pm. see you sunday", True, win(t, s1t, s1t + 0.2)), ("yay. see u x", False, win(t, rep, rep + 0.2))]
-            thread(f, u, "maya", msgs, draft=draft, cursor=t < s1t, sent=1.0 - win(t, s1t, s1t + 0.4) if t >= s1t else 0)
-        elif t < sam:
-            thread(f, u, "friday crew", [("who's in friday?", False, 1.0), ("in. see you fri", True, win(t, jo + 0.1, jo + 0.3))])
+            thread(f, u, "maya", msgs, draft=draft, cursor=t < s1t, sent=1.0 - win(t, s1t, s1t + 0.4) if t >= s1t else 0,
+                   keys=t < s1t + 0.3)
+            end = 0.5 + len(plain) / 20
+            if t < 0.45:
+                thumb(f, u, BACKSPACE, s=11.5)
+            elif t < end:
+                thumb(f, u, *typing_target(t, 0.5, 20, int((t - 0.5) * 20)), s=11.5)
+            elif t < s1t + 0.1:
+                go = win(t, end, s1t - 0.05)
+                thumb(f, u, lerp(key_of(len(plain)), SEND_BTN, go), touching=go >= 1, s=11.5)
+            else:                                           # her answer lands; his thumb rests
+                back = win(t, s1t + 0.1, s1t + 0.5)
+                thumb(f, u, lerp(SEND_BTN, THUMB_REST, back), touching=back >= 1, s=11.5)
+        elif t < sam:                                       # Jo answered too: one press on send
+            thread(f, u, "friday crew", [("who's in friday?", False, 1.0), ("in. see you fri", True, win(t, jo + 0.1, jo + 0.3))],
+                   draft="in. see you fri" if t < jo + 0.1 else "", sent=1.0 - win(t, jo + 0.1, jo + 0.5) if t >= jo + 0.1 else 0)
+            press = jo - 0.05 <= t < jo + 0.15
+            thumb(f, u, SEND_BTN if press else lerp(SEND_BTN, THUMB_REST, win(t, jo + 0.15, jo + 0.5)),
+                  touching=press or t >= jo + 0.5, s=11.5)
         else:
             thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                    stamp_txt="Seen 10:32")
@@ -1749,14 +1780,41 @@ def s16(f):
     with f.layer(1.0):
         night_street(f, t)
         p = stand_pose(x, t, OPEN if t > w0 else QUIET, walk=0.0 if t < w0 else 1.0)
-        if t < w0:
-            up = 1.0 - win(t, 0.3, 1.2)
-            if up > 0.05:
-                ph = held_phone(f, HERO, p, t, up)
+        if t < w0:                                          # down, and into the jacket pocket: it goes, it stays
+            up = 1.0 - win(t, 0.2, 0.8)
+            pk = pocket(HERO, p, t)
+            if t < 0.95:
+                ph = held_phone(f, HERO, p, t, up, lit=1.0 - win(t, 0.2, 0.6), from_pt=(pk[0] + 4, pk[1] - 10 + 12 * win(t, 0.8, 0.95)))
                 f.character(HERO, p, touch={"hand_near": ph.grip()})
             else:
-                f.character(HERO, p, touch={"hand_near": pocket(HERO, p, t)})
+                f.character(HERO, p, touch={"hand_near": pk} if t < 1.15 else {})
         else:
+            f.character(HERO, p)
+    hud(f)
+
+
+def street_door(f, t, u, t_open):
+    """... his hand rises the same way, a smaller tremble, and this time it closes on the handle and pushes. The door
+    swings in; he steps into the warm doorway."""
+    opened = win(t, t_open - 0.5, t_open + 0.3)
+    cam(f, HANDLE[0] - 54, 600, 2.6, u, 0.0)
+    with f.layer(1.0):
+        cafe_front(f, t + 20.0, night=1.0, door_open=opened)
+        x = 650 + 60 * win(t, t_open - 0.3, t_open + 0.5)          # he follows the door in
+        lift, grip = 0.2, 1.0
+        reach = win(t, lift, grip)
+        tremble = 1.5 * math.sin(t * 31) * win(t, 0.6, 0.9) * (1 - win(t, 0.9, 1.0))
+        p = stand_pose(x, t, blend(NERVY, X(brow=0.1, lid=0.1, mouth=0.05), win(t, grip, grip + 0.8)),
+                       look=(1, -0.1 + 0.3 * reach))
+        hx, hy = door_front_handle(opened)
+        on = (hx - 6 - rig.HAND, hy)
+        if t >= grip:
+            f.character(HERO, p, touch={"hand_near": on})
+        else:
+            k = HERO.skeleton(p, t)
+            rest = (k["sh"][0] + 22, k["hip"][1] + 6)
+            hand = lerp(rest, within_reach(HERO, p, t, on), ease_in_out(reach))
+            p.hand_near = (hand[0], hand[1] + tremble)
             f.character(HERO, p)
     hud(f)
 
@@ -1774,6 +1832,9 @@ def s17(f):
         hx = 250 + 105 * opened
     else:
         hx = 420 + 460 * win(t, walk_in, walk_in + 2.0) + 60 * win(t, t_open + 0.4, t_open + 1.4)
+    if i == 0:                                              # the same door, the same frame as the morning (s4) ...
+        street_door(f, t, u, t_open)
+        return
     cam(f, {0: 400, 1: 920, 2: 860}[i], {0: 600, 1: 560, 2: 540}[i], {0: 2.4, 1: 1.15, 2: 1.55}[i], u, push_of(f, i))
     with f.layer(1.0):
         cafe_room(f, opened)
@@ -1810,21 +1871,35 @@ def s18(f):
     if i == 3:
         f.c.drawColor(world.col(C.LINE_BG))
         return
-    cam(f, {0: 1060, 1: 960, 2: 1150}[i], {0: 520, 1: 640, 2: 470}[i], {0: 1.9, 1: 3.0, 2: 3.0}[i], u, push_of(f, i))
+    cam(f, {0: 1060, 1: 960, 2: 1180}[i], {0: 520, 1: 640, 2: 450}[i], {0: 1.9, 1: 3.0, 2: 3.4}[i], u, push_of(f, i))
     with f.layer(1.0):
         cafe_room(f, 0.0)
-        sp = stand_pose(SAM_X, t, NEUTRAL, facing=-1, lean=0.12, look=(-1, 0.1))
+        blink_s = 1.0 if (t % 3.1) < 0.12 else 0.0              # Sam: only a blink. Nothing to read.
+        sp = stand_pose(SAM_X, t, blend(NEUTRAL, X(lid=0.9), blink_s), facing=-1, lean=0.12, look=(-1, 0.1))
         f.character(SAM, sp, touch={"hand_near": counter_top(1150), "hand_far": counter_top(1190)})
         cafe_counter(f)
         breath = ev(f, "he breathes in")
-        hp = stand_pose(900, t, blend(QUIET, OPEN, win(t, breath - 0.5, breath)), lean=0.14, look=(1, 0.1))
+        inhale = win(t, breath - 0.9, breath)                    # the breath in: his shoulders rise
+        hp = stand_pose(900, t, blend(QUIET, OPEN, win(t, breath - 0.5, breath)), lean=0.14 - 0.08 * inhale, look=(1, 0.1))
+        hp.hip = (hp.hip[0], hp.hip[1] + 2 * inhale)              # the chest lifts, the knees soften: the breath in
         glow = ev(f, "his pocket glows")
-        f.character(HERO, hp, touch={"hand_near": counter_top(1030), "hand_far": counter_top(1006)})
-        if t >= glow:
+        twitch = glow + 0.95 <= t < glow + 1.25                 # the first buzz: his near hand lifts a hair, and settles
+        touch = {"hand_far": counter_top(1006)}
+        if twitch:
+            hp.hand_near = (counter_top(1030)[0] + 2, counter_top(1030)[1] - 5 * math.sin(math.pi * (t - glow - 0.95) / 0.3))
+        else:
+            touch["hand_near"] = counter_top(1030)
+        with dim_layer(f.c, 0.5 if i == 2 else 1.0):             # over his shoulder: he is the dark shape in front
+            f.character(HERO, hp, touch=touch)
+        if t >= glow and i != 2:                             # a notification through the jacket pocket: buzz, buzz, then a glow
+            k = HERO.skeleton(hp, t)
             px, py = pocket(HERO, hp, t)
-            a = 0.6 + 0.4 * math.sin((t - glow) * 3)
-            f.c.drawCircle(px, py, 34, P(C.SCREEN_GLOW, 0.35 * a, blur=14))
-            f.c.drawCircle(px, py, 10, P(C.SCREEN_GLOW, 0.8 * a, blur=4))
+            ph_ = (t - glow) % 2.4
+            a = max(0.55, max(math.exp(-((ph_ - c0) / 0.12) ** 2) for c0 in (0.15, 0.55)))
+            sc = k["s"]
+            f.c.drawCircle(px, py - 6 * sc, 70 * sc, P(C.SCREEN_GLOW, 0.30 * a, blur=26 * sc))
+            f.c.drawRoundRect(R(px - 20 * sc, py - 10 * sc, 40 * sc, 6 * sc), 3, 3, P(C.SCREEN_GLOW, 0.95 * a, blur=2))
+            f.c.drawCircle(px, py - 6 * sc, 22 * sc, P(C.LINE_LIGHT_GREY, 0.35 * a, blur=8 * sc))
     hud(f)
 
 

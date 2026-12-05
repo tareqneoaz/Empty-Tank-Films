@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **batch 2 (s5-s14) built 2026-12-05**; next: batch 3 (s15-s18) after the director's batch 2 stop. Direction A, "one day, five places", picked at STOP A.
+Status: **batch 3 (s15-s18) built 2026-12-05; all 18 scenes animated**; next: sound (step 6) after the director's batch 3 stop. Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -78,3 +78,14 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
 - Weak three fixed (director: "Fix all three"): the banner tap comes late (the message reads 1.2 s clear) with the
   arm straight and level off the words; the same level arm swipes Maya's '?' on the bus; the photo zoom is 1.22x
   and slides the three cups to the middle so all three hands stay whole. qa s5-s14 clean.
+
+## Batch 3 (s15-s18), director 2026-12-05: "Fix all three and proceed to batch 3"
+- s15: the thumb holds delete ('got busy' goes), types '1pm. see you sunday' at 20 cps, presses send; Jo's reply sent
+  the same way. s16: the phone goes into the jacket pocket, its light fades through the cloth; the street, the gold window.
+- s17: the same handle close as s4, at night; the hand rises with a small tremble, grips, pushes; he follows the door in.
+  The wave and Sam's slow wave back in the wide.
+- s18: the over-the-shoulder close (him dimmed), Sam blinks; the pocket buzzes twice per 2.4 s (glow + slit); one finger
+  twitches at the glow and settles flat; he breathes in (lean, not a rise). Cut to the thesis.
+- qa --scenes s1-s18 clean (contact 5,621 frames); film exposure 0.179, darkest shot 0.102 (s12).
+- Weak three (open): 133.5 the Seen caption plays over a wide, Sam's thread itself is not on screen; 149.0 his wave is a
+  bent arm by his head (reads as a scratch) and the door edge line crosses his body; 156.2 the pocket glow is small.
