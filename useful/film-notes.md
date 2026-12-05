@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: final with intro + end card rendered (186 s), qa on the mp4 0 FAIL; waiting at the step 7 STOP. Director picked **B, no HUD, no villain figure**.
+Status: review fixes (s9, s11, s17) re-rendered, qa on the mp4 0 FAIL (186 s); publish pack done (publish/). Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -166,3 +166,11 @@ Intro: the title USEFUL rides over the first 2 s of the stairwell (10.0-12.0 s),
 five-more-minutes). End card s20 (180-186 s, retention role mirror): the cloth-wrapped pipe over the open empty kit
 with its three notes, gold; one drop falls into the kit (the opening drip, mirrored); "What's your dripping pipe?",
 "Tell us in the comments.", the SUBSCRIBE button lands and settles. Film now 186 s. qa on the mp4: 0 FAIL.
+
+## Publish pack (step 8)
+Title E1 "Everyone's Handyman Can't Fix His Own Pipe" (42, 12/12); trio E1 / A1 / D2. Thumbnails in thumbnails.py:
+A IT'LL HOLD (freeze-frame), B 3 THANK-YOUS (evidence; weakest: no face), C WRONG FLOOR (cutaway, MAIN). check_package
+0 FAIL on all three, board checked by eye (fixed: A's free arm pointed at nothing, B's lid read as a frame until the
+hinge and his hand went in, C's taped mailbox was drawn twice). Headline font is a stand-in off Windows: re-run there.
+publish/text.md: description, 19 tags (433/500), pinned comment, end screen 3:00.5-3:06 on the end card only.
+vidIQ ran out of credits after two keyword calls: the numbers are from those two calls and the concept pack.
