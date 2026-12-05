@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: sound done (qa --audio clean). Next: final render + qa on the mp4 (step 7). Director picked **B, no HUD, no villain figure**.
+Status: final rendered, qa on the mp4 0 FAIL, fresh-eyes review done; waiting at the step 7 STOP (director watches on phone). Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -148,3 +148,15 @@ Mix: integrated -15.0 LUFS, true peak -1.6 dBTP, phone scenes within 0.6 dB, 18/
 Sync pass, picture to sound: the three thank-you notes now land in the lid on their paper slap (were 0.3 s early),
 aimed at their own slot on the open lid (s7, s10 read as hand-to-face before; s10 holds the kit lower); s19 gets a
 real drop on its 168.4 s drip (the sound had no picture), then the last drop swells gold and falls on 173.6 s.
+
+## Final (step 7)
+Pre-render qa caught the 11:40 caption at 2.0 s (needs 2.5): the latch close was reframed (1170, 610, 2.2) so the
+caption keeps 2.6 s clear of hands. First mp4 qa: s19 wide frozen 2.0 s under the thesis; fixed with a slow breath
+and the swelling last drop. Second mp4 qa: 0 FAIL (all checks, 5741 contact frames, 12318 hand positions).
+Fresh-eyes review (subagent, style frames + 36 mp4 frames only), my triage:
+- real: 1:18.8 s9 sitting legs fold over each other (read as a knot); 1:48.8 the soaked page is translucent (reads
+  as a ghost rectangle, not paper); 2:33.8 the turn-back-and-kneel wide is tiny and close to 2:26.2.
+- by design: no HUD / no villain figure (direction B); handwritten captions vs mono villain/thesis/stat; the café's
+  blue shop glass; the kit insert repeating (it is the device, emptying).
+- not a defect: 0:33.8 caption was its last fade-out frame.
+docs/method.md and docs/film-list.md do not exist in this repo, so nothing was added there.

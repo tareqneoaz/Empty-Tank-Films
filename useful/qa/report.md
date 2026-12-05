@@ -5,7 +5,7 @@
 | 0 | 0 TIMELINE | PASS |  |  | timeline.json is valid |
 | 1 | 1 CONTACT | PASS |  |  | 5741 contact frames checked, 0 misses over 2 px |
 | 2 | 2 CAPTION SAFETY | PASS |  |  | no caption over a face, hand, villain, HUD, letterbox or other text; villain lines on screen |
-| 3 | 3 BLACK/FROZEN | FAIL | 2:52.00 | s19 | picture frozen for 2.0 s |
+| 3 | 3 BLACK/FROZEN | PASS |  |  | no unplanned black or frozen frames |
 | 4 | 4 COLOUR RULE | PASS |  |  | sunrise gold only in Act IV |
 | 5 | 5 DURATION | PASS |  |  | mp4 is 180.000 s, timeline says 180.000 s |
 | 6 | 6 LOUDNESS | PASS |  |  | integrated -15.0 LUFS (target -16..-14) |
