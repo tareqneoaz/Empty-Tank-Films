@@ -2683,27 +2683,20 @@
     {
      "t": 180.6,
      "dur": 5.2,
-     "text": "What's your",
-     "y": 350,
-     "size": 96
-    },
-    {
-     "t": 180.6,
-     "dur": 5.2,
-     "text": "dripping pipe?",
-     "y": 470,
+     "text": "What's your dripping pipe?",
+     "y": 420,
      "size": 96
     },
     {
      "t": 181.9,
      "dur": 3.9,
      "text": "Tell us in the comments.",
-     "y": 600
+     "y": 580
     }
    ],
    "villain_lines": [],
    "music_role": "full",
-   "retention_role": "cta",
+   "retention_role": "mirror",
    "share_moment": false,
    "comment_moment": true,
    "accent_allowed": [],

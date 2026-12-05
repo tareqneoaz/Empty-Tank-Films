@@ -557,6 +557,18 @@
    "sfx": "drip",
    "t": 173.6,
    "err_ms": 0.0
+  },
+  {
+   "id": "drip_180_5",
+   "sfx": "drip",
+   "t": 180.5,
+   "err_ms": 0.0
+  },
+  {
+   "id": "click_182_9",
+   "sfx": "click",
+   "t": 182.9,
+   "err_ms": 0.0
   }
  ],
  "villain_lines": [],
@@ -565,59 +577,59 @@
  "clipping": false,
  "scenes_phone_lufs": {
   "s1": {
-   "phone_lufs": -19.45,
+   "phone_lufs": -19.44,
    "silent_planned": false
   },
   "s2": {
-   "phone_lufs": -19.52,
-   "silent_planned": false
-  },
-  "s3": {
-   "phone_lufs": -19.81,
-   "silent_planned": false
-  },
-  "s4": {
-   "phone_lufs": -19.41,
-   "silent_planned": false
-  },
-  "s5": {
-   "phone_lufs": -19.47,
-   "silent_planned": false
-  },
-  "s6": {
-   "phone_lufs": -20.01,
-   "silent_planned": false
-  },
-  "s7": {
-   "phone_lufs": -19.63,
-   "silent_planned": false
-  },
-  "s8": {
-   "phone_lufs": -19.4,
-   "silent_planned": false
-  },
-  "s9": {
-   "phone_lufs": -19.4,
-   "silent_planned": false
-  },
-  "s10": {
    "phone_lufs": -19.51,
    "silent_planned": false
   },
+  "s3": {
+   "phone_lufs": -19.8,
+   "silent_planned": false
+  },
+  "s4": {
+   "phone_lufs": -19.39,
+   "silent_planned": false
+  },
+  "s5": {
+   "phone_lufs": -19.46,
+   "silent_planned": false
+  },
+  "s6": {
+   "phone_lufs": -20.0,
+   "silent_planned": false
+  },
+  "s7": {
+   "phone_lufs": -19.62,
+   "silent_planned": false
+  },
+  "s8": {
+   "phone_lufs": -19.39,
+   "silent_planned": false
+  },
+  "s9": {
+   "phone_lufs": -19.39,
+   "silent_planned": false
+  },
+  "s10": {
+   "phone_lufs": -19.5,
+   "silent_planned": false
+  },
   "s11": {
-   "phone_lufs": -19.4,
+   "phone_lufs": -19.39,
    "silent_planned": false
   },
   "s12": {
-   "phone_lufs": -19.4,
+   "phone_lufs": -19.39,
    "silent_planned": false
   },
   "s13": {
-   "phone_lufs": -19.42,
+   "phone_lufs": -19.41,
    "silent_planned": false
   },
   "s14": {
-   "phone_lufs": -38.98,
+   "phone_lufs": -38.94,
    "silent_planned": true
   },
   "s15": {
@@ -625,19 +637,23 @@
    "silent_planned": false
   },
   "s16": {
-   "phone_lufs": -19.42,
-   "silent_planned": false
-  },
-  "s17": {
-   "phone_lufs": -19.4,
-   "silent_planned": false
-  },
-  "s18": {
    "phone_lufs": -19.41,
    "silent_planned": false
   },
-  "s19": {
+  "s17": {
+   "phone_lufs": -19.39,
+   "silent_planned": false
+  },
+  "s18": {
    "phone_lufs": -19.4,
+   "silent_planned": false
+  },
+  "s19": {
+   "phone_lufs": -19.39,
+   "silent_planned": false
+  },
+  "s20": {
+   "phone_lufs": -19.39,
    "silent_planned": false
   }
  }

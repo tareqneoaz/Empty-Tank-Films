@@ -348,9 +348,9 @@ scenes = [
        (181.9, "tell us in the comments"), (182.9, "the subscribe button")],
       [(180.5, "the drop lands in the kit"), (182.9, "the button")],
       [cue(180.5, "drip", 0.7), cue(182.9, "click", 0.45)],
-      captions=[(180.6, 5.2, "What's your", dict(y=350, size=96)), (180.6, 5.2, "dripping pipe?", dict(y=470, size=96)),
-                (181.9, 3.9, "Tell us in the comments.", dict(y=600))],
-      music="full", role="cta", props=["pipe", "cloth", "toolkit"], ambience=["birdsong", "room_tone"], comment=True,
+      captions=[(180.6, 5.2, "What's your dripping pipe?", dict(y=420, size=96)),
+                (181.9, 3.9, "Tell us in the comments.", dict(y=580))],
+      music="full", role="mirror", props=["pipe", "cloth", "toolkit"], ambience=["birdsong", "room_tone"], comment=True,
       shots=[sh(180.0, "wide", "the patched pipe over the open kit", "slow push-in 3%", "end card")]),
 ]
 scenes[1]["title_overlay"] = dict(t=10.0, dur=2.0)          # the intro: the title rides over the stairs, the film never stops
