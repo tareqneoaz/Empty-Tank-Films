@@ -297,8 +297,7 @@ class Kit:
                 ny = y0 - lh + 10 * s
                 if lh > 40 * s:
                     c.drawRect(R(nx, ny, 44 * s, min(36 * s, lh - 18 * s)), P(C.FMM_NOTE))
-                    c.drawLine(nx + 6 * s, ny + 14 * s, nx + 36 * s, ny + 14 * s, P(C.LINE_HAND_INK, stroke=2.2 * s))
-                    c.drawLine(nx + 6 * s, ny + 24 * s, nx + 28 * s, ny + 24 * s, P(C.LINE_HAND_INK, stroke=2.2 * s))
+                    world.text(c, NOTE_TEXT[k], nx + 22 * s, ny + 22 * s, 8.5 * s, h=C.LINE_HAND_INK, align="center")
             for tool in tools:                                 # the tops of the tools standing in the tray
                 if tool == "tape":
                     c.drawCircle(x0 + 38 * s, y0 + 2 * s, 16 * s, P(C.LINE_SMUDGE))
@@ -394,11 +393,12 @@ def water_state(f):
     stream = win(T, 64.0, 67.0) * 0.5 + win(T, 79.0, 98.0) * 0.5
     burst = G(f, "the pipe bursts")
     spray = win(T, burst, burst + 0.3) * (1 - win(T, G(f, "the spray drops"), G(f, "the spray drops") + 1.2))
+    spray *= 1 - 0.7 * win(T, G(f, "his belt cinched"), G(f, "his belt cinched") + 0.4)      # choked to a few leaks
     shut = G(f, "the valve turns all the way")
     if T >= burst:
         stream = 0.0 if T > G(f, "the spray drops") else stream
     drip_rate = 1.0 if T < shut else max(0.0, 1.0 - (T - shut) / 3.0)
-    blister = win(T, G(f, "the plaster blisters"), G(f, "the plaster blisters") + 3.0)
+    blister = win(T, G(f, "the plaster blisters"), G(f, "the plaster blisters") + 3.0) * (T < burst)   # it goes with the burst
     lamp = 1.0 - win(T, G(f, "the lamp flickers"), G(f, "the lamp flickers") + 0.6)
     return dict(desk=clamp(desk), floor=clamp(floor), stream=stream, spray=spray, drip=drip_rate, blister=blister,
                 lamp=lamp, T=T)
@@ -427,6 +427,16 @@ def pool_of_light(c, centre, radius, col, a):
     g = skia.GradientShader.MakeRadial(skia.Point(*centre), radius, [world.col(col, a), world.col(col, a * 0.35),
                                                                       world.col(col, 0.0)], [0.0, 0.45, 1.0])
     c.drawRect(R(-1400, -800, 4800, 2800), skia.Paint(AntiAlias=True, Shader=g))
+
+
+def drop(c, x, y, r, paint):
+    """A water drop: a teardrop, point up."""
+    path = skia.Path()
+    path.moveTo(x, y - r * 2.2)
+    path.quadTo(x + r * 1.1, y - r * 0.4, x + r, y)
+    path.arcTo(R(x - r, y - r, 2 * r, 2 * r), 0, 180, False)
+    path.quadTo(x - r * 1.1, y - r * 0.4, x, y - r * 2.2)
+    c.drawPath(path, paint)
 
 
 def drop_y(t, period, top, bottom, phase=0.0):
@@ -474,14 +484,17 @@ def flat(f, papers="spread", mug=False, door_open=0.0, drip=True):
     lined(c, R(424, PIPE_Y - 22, 16, 44), r=3)                        # where it comes out of the wall
     c.drawLine(RISER_X, PIPE_Y, RISER_X, FLOOR, P(C.LINE_INK, stroke=22))
     c.drawLine(RISER_X, PIPE_Y, RISER_X, FLOOR, P(C.LINE_PROP, stroke=16))
-    c.drawRoundRect(R(JOINT[0] - 16, PIPE_Y - 16, 32, 32), 4, 4, P(C.LINE_INK, stroke=3))      # the joint
-    c.drawLine(CRACK[0] - 18, PIPE_Y - 2, CRACK[0] + 6, PIPE_Y + 6, P(C.STICK_CONTOUR, stroke=3))  # the crack
-    if w["blister"] > 0:                                       # the plaster blistering round the pipe
-        bx, by, br = CRACK[0] + 30, PIPE_Y - 40, 24 * w["blister"]
-        c.drawOval(R(bx - br * 1.4, by - br * 0.7, br * 2.8, br * 1.4), P(C.LINE_GRIME, 0.45))
-        for k in range(3):
-            a = math.radians(-30 + 60 * k)
-            c.drawLine(bx, by, bx + br * 1.6 * math.cos(a), by - br * 0.9 * math.sin(a) - br * 0.4, P(C.LINE_INK, 0.7, stroke=1.6))
+    faults(c, T, fixed=w["drip"] <= 0)
+    if w["blister"] > 0:                                       # the plaster swelling round the pipe: a pale bulge, split
+        bx, by, br = CRACK[0] + 30, PIPE_Y - 44, 40 * w["blister"]
+        c.drawOval(R(bx - br * 1.5, by - br * 0.8, br * 3.0, br * 1.6), P(C.LINE_LIGHT_GREY, 0.30))
+        c.drawOval(R(bx - br * 1.5, by - br * 0.8, br * 3.0, br * 1.6), P(C.LINE_INK, stroke=2.5))
+        for k in range(4):
+            a = math.radians(-50 + 35 * k)
+            c.drawLine(bx, by, bx + br * 1.3 * math.cos(a), by - br * 0.7 * math.sin(a), P(C.STICK_CONTOUR, stroke=2.5))
+        for k in range(3):                                     # flakes dropping off it
+            fy = by + br * 0.8 + ((T * 70 + k * 37) % 110)
+            c.drawRect(R(bx - 20 + k * 18, fy, 7, 4), P(C.LINE_LIGHT_GREY, 0.7 * w["blister"]))
     vx, vy = VALVE                                             # the valve wheel (rusted)
     c.drawCircle(vx, vy, 34, P(C.LINE_GRIME))
     c.drawCircle(vx, vy, 34, P(C.LINE_INK, stroke=4))
@@ -516,6 +529,10 @@ def flat(f, papers="spread", mug=False, door_open=0.0, drip=True):
         c.drawOval(R(CRACK[0] - width / 2, FLOOR - 6, width, 22), P(C.LINE_SKY_DAWN, 0.55 if not gold else 0.4))
         c.drawLine(CRACK[0] - width / 2, FLOOR + 4, CRACK[0] + width / 2, FLOOR + 4,
                    P(C.FIRST_LIGHT if gold else C.LINE_SKY_DAY, 0.5, stroke=2))
+    vp = win(T, 20.0, 64.0)                                    # the puddle under the dripping valve
+    if vp > 0:
+        pw = 60 + 340 * vp
+        c.drawOval(R(VALVE[0] - pw / 2, FLOOR - 5, pw, 16), P(C.LINE_SKY_DAWN, 0.55))
     if w["stream"] > 0:
         c.drawLine(CRACK[0], PIPE_Y + 10, CRACK[0] + 4, y - 4, P(C.LINE_SKY_DAY, 0.6, stroke=2 + 5 * w["stream"]))
         for k in range(5):                                     # water running down it, and the splash on the desk
@@ -524,17 +541,49 @@ def flat(f, papers="spread", mug=False, door_open=0.0, drip=True):
         sp = 10 + 6 * math.sin(T * 17)
         c.drawLine(CRACK[0] - sp, y - 6, CRACK[0] + sp, y - 6, P(C.LINE_SKY_DAY, 0.7, stroke=2))
     if w["spray"] > 0:
-        for k in range(18):
-            a = math.radians(60 + k * 4 + 6 * math.sin(T * 20 + k))
-            L = 180 + 140 * ((T * 7 + k * 0.37) % 1.0)
-            c.drawLine(CRACK[0], CRACK[1], CRACK[0] + L * math.cos(a) * (1 if k % 2 else -1) * 0.6,
-                       CRACK[1] + L * math.sin(a), P(C.LINE_SKY_DAY, 0.7 * w["spray"], stroke=3))
+        pool_of_light(c, (CRACK[0], CRACK[1] + 120), 360, C.LINE_SKY_DAY, 0.20 * w["spray"])   # the mist
+        for k in range(max(5, int(30 * w["spray"]))):          # fewer jets as it chokes
+            a = math.radians(30 + k * 4 + 6 * math.sin(T * 20 + k))
+            L = 220 + 220 * ((T * 7 + k * 0.37) % 1.0)
+            c.drawLine(CRACK[0], CRACK[1], CRACK[0] + L * math.cos(a) * (1 if k % 2 else -1) * 0.7,
+                       CRACK[1] + L * math.sin(a), P(C.LINE_SKY_DAY if k % 3 else C.LINE_LIGHT_GREY, 0.75 * w["spray"],
+                                                     stroke=5 if k % 3 else 3))
     elif drip and w["drip"] > 0 and w["stream"] < 0.3:
         bottom = y - 4
         yy, u = drop_y(T, 1.4, CRACK[1], bottom)
         if u < 0.97:
-            c.drawCircle(CRACK[0], yy, 6, P(C.LINE_LIGHT_GREY, w["drip"]))
+            drop(c, CRACK[0], yy, 9, P(C.LINE_LIGHT_GREY, w["drip"]))
     return w
+
+
+def faults(c, T, fixed=False):
+    """The three faults, each one plainly broken: a gash with a bead of water, a weeping joint with its stain down
+    the wall, a rusted valve that drips at the stem."""
+    ink = P(C.STICK_CONTOUR, stroke=4)
+    cx = CRACK[0]                                              # the crack: a jagged split across the pipe's belly
+    pts = [(cx - 30, PIPE_Y - 6), (cx - 18, PIPE_Y + 2), (cx - 8, PIPE_Y - 3), (cx + 4, PIPE_Y + 6), (cx + 14, PIPE_Y + 1)]
+    for a, b in zip(pts, pts[1:]):
+        c.drawLine(a[0], a[1], b[0], b[1], ink)
+    if not fixed:
+        c.drawOval(R(cx - 6, PIPE_Y + 6, 12, 14 + 3 * math.sin(T * 3)), P(C.LINE_LIGHT_GREY, 0.9))   # the bead, swelling
+    jx = JOINT[0]                                              # the joint: a collar, weeping at the seam
+    c.drawRoundRect(R(jx - 16, PIPE_Y - 16, 32, 32), 4, 4, P(C.LINE_INK, stroke=3))
+    stain = skia.Path()                                        # the stain down the wall: a tapering streak
+    stain.moveTo(jx - 12, PIPE_Y + 16); stain.lineTo(jx + 12, PIPE_Y + 16)
+    stain.quadTo(jx + 6, PIPE_Y + 60, jx + 2, PIPE_Y + 96); stain.quadTo(jx - 8, PIPE_Y + 60, jx - 12, PIPE_Y + 16)
+    c.drawPath(stain, P(C.LINE_GRIME, 0.55))
+    c.drawLine(jx - 16, PIPE_Y, jx + 16, PIPE_Y, P(C.STICK_CONTOUR, stroke=2.5))        # the seam, gaping
+    if not fixed:
+        for k in range(3):
+            yy = PIPE_Y + 20 + ((T * 30 + k * 22) % 60)
+            c.drawCircle(jx - 6 + k * 6, yy, 3.5, P(C.LINE_LIGHT_GREY, 0.8))
+    vx, vy = VALVE                                             # the valve: rust flecks round the stem, a drip under it
+    for k in range(7):
+        a = math.radians(k * 51 + 10)
+        c.drawCircle(vx + 44 * math.cos(a), vy + 44 * math.sin(a), 4 + (k % 3), P(C.LINE_GRIME, 0.95))
+    if not fixed:
+        yy = vy + 40 + ((T * 50) % 50)
+        c.drawCircle(vx, yy, 4, P(C.LINE_LIGHT_GREY, 0.8))
 
 
 def valve_turn(f):
@@ -664,10 +713,12 @@ def s1(f):
         if t < t0 + 0.7:
             kit_insert(f, tools, notes, push=0.02, hilite=name, u=win(t, t0, t0 + 0.7))
         else:
-            cam(f, fault[0], fault[1] - 20, 3.4, win(t, t0 + 0.7, t0 + 1.4), 0.04)
+            cam(f, fault[0], fault[1] + 10, 3.4, win(t, t0 + 0.7, t0 + 1.4), 0.04)
             with f.layer(1.0):
                 flat(f)
-                ghost_tool(f.c, name, fault)
+                pool_of_light(f.c, (fault[0], fault[1] + 10), 240, C.LINE_SKY_DAY, 0.22)   # the fault, lit
+                faults(f.c, TT(f))
+                ghost_tool(f.c, name, fault, a=0.85 * win(t, t0 + 0.7, t0 + 0.9) * (1 - 0.6 * win(t, t0 + 1.0, t0 + 1.3)))
         return
     cam(f, *{0: (820, 470, 2.4), 1: (880, 520, 1.5), 3: (1000, 540, 1.0)}[i], u, push_of(f, i))
     bolt = ev(f, "he snaps the kit shut")
@@ -708,18 +759,18 @@ def s1(f):
             top = hd[1] - math.sqrt(C.HEAD_R ** 2 - dx ** 2)
             if t < hitt:
                 yy = CRACK[1] + (top - 8 - CRACK[1]) * win(t, -0.05, hitt)
-                f.c.drawCircle(CRACK[0], yy, 9, P(C.LINE_LIGHT_GREY))
+                drop(f.c, CRACK[0], yy, 11, P(C.LINE_LIGHT_GREY))
             else:
                 for k in (-1, 1):
                     f.c.drawCircle(CRACK[0] + k * 22 * win(t, hitt, hitt + 0.3), top - 4, 5, P(C.LINE_LIGHT_GREY))
         elif t >= up:
             yy, uu = drop_y(t, 1.4, CRACK[1], DESK[1] - 4)
-            f.c.drawCircle(CRACK[0], yy, 6, P(C.LINE_LIGHT_GREY))
+            drop(f.c, CRACK[0], yy, 9, P(C.LINE_LIGHT_GREY))
 
 
-def ghost_tool(c, name, at):
-    """The match-cut: the tool's outline from the insert, landing on its fault in pale line."""
-    p = P(C.LINE_LIGHT_GREY, 0.85, stroke=4)
+def ghost_tool(c, name, at, a=0.85):
+    """The match-cut: the tool's outline from the insert, landing on its fault in pale line, then thinning away."""
+    p = P(C.LINE_LIGHT_GREY, a, stroke=3)
     x, y = at
     if name == "tape":
         c.drawCircle(x, y, 34, p)
@@ -759,7 +810,11 @@ def s3(f):
     tools, notes = kit_state(f)
     kneel, roll, holds = ev(f, "he kneels"), ev(f, "the whole roll"), ev(f, "it holds")
     nod, note = ev(f, "the neighbour's nod"), ev(f, "a 'thank you!' note")
-    cam(f, *{0: (1060, 600, 1.6), 1: (1000, 712, 4.0), 2: (1060, 520, 1.9)}[i], u, push_of(f, i))
+    if i == 3:                                                   # the close: the kit held open, the note going in
+        hk = held_kit(HERO, kneel_pose(920, t, GLOW, lean=0.3, look=(1, 0.3)), t)[1]
+        cam(f, hk.x + 40, hk.y - Kit.H, 3.0, u, push_of(f, i))
+    else:
+        cam(f, *{0: (1060, 600, 1.6), 1: (1000, 712, 4.0), 2: (1060, 520, 1.9)}[i], u, push_of(f, i))
     with f.layer(1.0):
         lobby(f)
         fixed = t >= holds
@@ -889,7 +944,11 @@ def s7(f):
     tools, notes = kit_state(f)
     climb, clamp_t, tight = ev(f, "he climbs"), ev(f, "the brass clamp"), ev(f, "cranked tight")
     thumbs, note = ev(f, "the owner's thumbs"), ev(f, "a napkin note")
-    cam(f, *{0: (900, 520, 1.0), 1: (BRACKET[0], BRACKET[1] + 20, 3.2), 2: (1150, 520, 1.6)}[i], u, push_of(f, i))
+    if i == 3:                                                   # the close: the kit held open, the napkin going in
+        hk = held_kit(HERO, stand_pose(1130, t, GLOW, look=(1, 0.1)), t)[1]
+        cam(f, hk.x + 50, hk.y - Kit.H, 2.8, u, push_of(f, i))
+    else:
+        cam(f, *{0: (900, 520, 1.0), 1: (BRACKET[0], BRACKET[1] + 20, 3.2), 2: (1150, 520, 1.6)}[i], u, push_of(f, i))
     with f.layer(1.0):
         street(f)
         cafe_sign(f.c, TT(f), t >= tight)
@@ -939,12 +998,22 @@ def s8(f):
     if i == 2:
         kit_insert(f, tools, notes, push=push_of(f, i), u=u, hilite="clamp")
         return
-    cam(f, *{0: (1400, FLOOR - 40, 3.4), 1: (1150, 560, 1.8)}[i], u, push_of(f, i))
+    cam(f, *{0: (VALVE[0] + 40, FLOOR - 70, 3.0), 1: (1150, 560, 1.8)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="aside")
-        x = 1420 - 150 * win(t, 0.0, 1.6)
+        x = 1440 - 170 * win(t, 0.0, 1.6)
         p = stand_pose(x, t, blend(NEUTRAL, STUNG, win(t, shake, shake + 0.5)), walk=1.0 if t < 1.6 else 0.0,
                        facing=-1, look=(-1, 0.6))
+        if i == 0:                                               # the squelch: rings and flicks round the shoe
+            for foot in (p.foot_near, p.foot_far):
+                if abs(foot[0] - VALVE[0]) < 200:
+                    for k in range(2):
+                        r = 20 + 50 * ((t * 1.6 + k * 0.5) % 1.0)
+                        f.c.drawOval(R(foot[0] - r, FLOOR - r * 0.18, 2 * r, r * 0.36),
+                                     P(C.LINE_LIGHT_GREY, 0.7 * (1 - (r - 20) / 50), stroke=2.5))
+                    for k in (-1, 1):
+                        f.c.drawCircle(foot[0] + k * (18 + 10 * math.sin(t * 7)), FLOOR - 16 - 8 * abs(math.sin(t * 7)), 3.5,
+                                       P(C.LINE_LIGHT_GREY, 0.8))
         k = HERO.skeleton(p, t)
         jig = 14 * math.sin(t * 18) * (shake <= t < shake + 1.2)
         hold = (k["sh"][0] - 60, k["sh"][1] + 40 + jig)
@@ -959,30 +1028,27 @@ def s9(f):
     t = f.time()
     tools, notes = kit_state(f)
     wipe, thump, takes = ev(f, "he wipes the note"), ev(f, "a rattle and a thump"), ev(f, "he takes the kit")
-    if i == 1:                                              # the lid close: the two notes; the drop lands on one
-        kit_insert(f, tools, notes, push=push_of(f, i), u=u)
-        dl = ev(f, "a drop lands")
-        if t < dl + 0.4:
-            yy = 120 + 200 * win(t, dl - 0.6, dl)
-            f.c.drawCircle(860, yy, 16, P(C.LINE_LIGHT_GREY))
-        else:
-            f.c.drawOval(R(830, 300, 70, 26), P(C.LINE_SKY_DAWN, 0.7 * (1 - win(t, wipe, wipe + 0.6))))
-        return
-    cam(f, *{0: (760, 640, 1.8), 2: (760, 600, 3.0), 3: (CRACK[0] + 30, PIPE_Y - 30, 3.0), 4: (900, 560, 1.6)}[i], u,
-        push_of(f, i))
+    dl, blis = ev(f, "a drop lands"), ev(f, "the plaster blisters")
+    cam(f, *{0: (760, 640, 1.8), 1: (735, 700, 3.0), 2: (790, 560, 1.9), 3: (900, 560, 1.6)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="aside")
         anchor_voice(f)
         for k in range(3):                                   # towels on the floor
             f.c.drawRoundRect(R(560 + k * 140, FLOOR - 10, 110, 14), 6, 6, P(C.LINE_CLOTH))
         if t < takes - 0.4:
-            p = sit_floor_pose(640, t, blend(QUIET, PULLED, win(t, thump, thump + 0.3)),
-                               look=(1, 0.8) if t < thump else (1, -0.1))
+            look = (1, 0.8) if t < blis else ((0.4, -1.0) if t < thump else (1, -0.1))
+            p = sit_floor_pose(640, t, blend(blend(QUIET, PULLED, win(t, blis, blis + 0.3)), PULLED, win(t, thump, thump + 0.3)),
+                               look=look)
             kit = Kit(770, FLOOR - 40, open_=1.0, scale=0.8)
             kit.draw(f.c, tools, notes)
+            nx, ny = kit.x - Kit.W * 0.4 * 0.8 + 14 * 0.8 + 18, kit.y - Kit.H * 0.8 - Kit.H * 0.8 * 0.95 + 26
+            if dl - 0.6 <= t < dl:                               # a drop falls onto the first note
+                drop(f.c, nx, ny - 160 * (1 - win(t, dl - 0.6, dl)), 6, P(C.LINE_LIGHT_GREY))
+            elif dl <= t < wipe + 0.6:                           # the wet spot, until he wipes it
+                f.c.drawOval(R(nx - 12, ny - 4, 24, 10), P(C.LINE_SKY_DAWN, 0.8 * (1 - win(t, wipe, wipe + 0.6))))
             touch = {"hand_far": (kit.x - 60, kit.y - 10)}
             if wipe <= t < wipe + 1.2:
-                touch["hand_near"] = (kit.x - 40 + 20 * math.sin(t * 10), kit.y - Kit.H * 0.8 - 40)
+                touch["hand_near"] = (nx + 12 * math.sin(t * 10), ny + 8)          # wiping the note, not the pipe
             f.character(HERO, p, touch=touch)
         else:
             x = 760 + 500 * win(t, takes, 14.0)
@@ -1000,7 +1066,7 @@ def s10(f):
     works, click, gives, note, go = (ev(f, "the wrench in the latch"), ev(f, "click: it locks"),
                                      ev(f, "he gives them the wrench"), ev(f, "a note: LIFESAVER"),
                                      ev(f, "they go, with the wrench"))
-    cam(f, *{0: (960, 540, 1.0), 1: (NB_LATCH[0], NB_LATCH[1], 3.6), 2: (1080, 520, 1.7), 3: (960, 540, 1.0)}[i], u,
+    cam(f, *{0: (960, 540, 1.0), 1: (NB_LATCH[0], NB_LATCH[1], 3.6), 2: (1150, 600, 2.2), 3: (960, 540, 1.0)}[i], u,
         push_of(f, i))
     with f.layer(1.0):
         hallway(f)
@@ -1145,29 +1211,16 @@ def s15(f):
     tools, notes = kit_state(f)
     grips, valve, lifts, swings, floats = (ev(f, "he grips the pipe"), ev(f, "the valve: out of reach"),
                                            ev(f, "his free hand lifts"), ev(f, "the lid swings"), ev(f, "the three notes"))
-    if i == 4:
-        kit_insert(f, [], 3, push=push_of(f, i), u=u, lift=-0.6 * win(t, lifts, lifts + 0.4) + 0.6 * win(t, swings, swings + 0.3))
-        return
-    if i == 5:                                               # the notes on the water, drifting away
-        f.c.drawColor(world.col(C.LINE_BG))
-        cam(f, 900, FLOOR, 2.4, u, 0.0)
-        with f.layer(1.0):
-            flat(f, papers="ruined")
-            for k in range(3):
-                dx = 120 * k + 160 * win(t, floats - 2, floats + 3)
-                f.c.save()
-                f.c.rotate(10 * k + 20 * win(t, floats - 2, floats + 3), 700 + dx, FLOOR)
-                f.c.drawRect(R(700 + dx, FLOOR - 10, 60, 18), P(C.FMM_NOTE, 0.85))
-                f.c.restore()
+    if i == 3:                                               # the kit, top down: it lifts too easily, the lid swings,
+        kit_insert(f, [], 3, push=push_of(f, i), u=u,           # the three notes peel off and float out of frame
+                   lift=-0.6 * win(t, lifts, lifts + 0.4) + 0.6 * win(t, swings, swings + 0.3),
+                   notes_drift=win(t, swings + 0.3, floats + 1.2))
         return
     shake = 8 * math.exp(-3 * t) if t < 2 else 0.0
-    cam(f, *{0: (960, 520, 1.0), 1: (DOOR[0] + 80, FLOOR - 30, 3.0), 2: (900, 450, 1.8), 3: (1100, 560, 1.7),
-             6: (880, 380, 2.8)}[i], u, push_of(f, i), shake=shake)
+    cam(f, *{0: (960, 520, 1.0), 1: (CRACK[0] + 20, 440, 3.0), 2: (1060, 560, 1.4), 4: (880, 380, 2.8)}[i], u,
+        push_of(f, i), shake=shake)
     with f.layer(1.0):
         flat(f, papers="ruined")
-        if i == 1 and t < ev(f, "the shadow under") + 1.0:      # the neighbour's shadow under the door, leaving
-            sx = DOOR[0] + 40 + 80 * win(t, ev(f, "the shadow under"), ev(f, "the shadow under") + 1.0)
-            f.c.drawRect(R(sx, FLOOR - 4, 60, 6), P(C.STICK_CONTOUR))
         if t < grips - 0.6:
             p = stand_pose(800 + 70 * win(t, 0.3, grips - 0.6), t, SHOCK, walk=1.0 if 0.3 < t < grips - 0.6 else 0.0, facing=-1,
                            look=(-0.6, -1.0))
@@ -1201,24 +1254,48 @@ def s15(f):
         f.character(HERO, p, touch=touch)
 
 
+def patch(c, wrap=1.0, belt=1.0, strap_from=None):
+    """The repair with nothing: a cloth wound round the crack, his belt cinched over it, the buckle catching the light."""
+    if wrap > 0:
+        w = 84 * wrap
+        c.drawRoundRect(R(CRACK[0] - w / 2, PIPE_Y - 19, w, 38), 8, 8, P(C.LINE_CLOTH))
+        for k in range(int(4 * wrap)):                         # the turns of cloth
+            x = CRACK[0] - w / 2 + 12 + k * 20
+            c.drawLine(x, PIPE_Y - 19, x + 10, PIPE_Y + 19, P(C.LINE_INK, 0.45, stroke=2))
+    if strap_from is not None and belt < 1:                    # the belt on its way from his waist to the pipe
+        end = lerp(strap_from, (CRACK[0], PIPE_Y), belt)
+        c.drawLine(strap_from[0], strap_from[1], end[0], end[1], P(C.LINE_HAIR, stroke=9))
+    elif belt >= 1:
+        c.drawRect(R(CRACK[0] - 7, PIPE_Y - 22, 14, 44), P(C.LINE_HAIR))
+        c.drawRect(R(CRACK[0] - 9, PIPE_Y + 8, 18, 12), P(C.LINE_LIGHT_GREY, stroke=2.5))   # the buckle
+
+
+BESIDE = CRACK[0] + 64                   # where he stands to work on the crack: beside it, his head clear of it
+
+
 def s16(f):
     """Cloth round the crack, his belt cinched over it, he lets go: it holds; the kit slid under as a catch-tray."""
     i, ts, u = shot(f)
     t = f.time()
     belt, lets, slides = ev(f, "his belt cinched"), ev(f, "he lets go"), ev(f, "he slides the kit")
-    cam(f, *{0: (CRACK[0], CRACK[1] + 20, 3.4), 1: (880, 480, 1.7), 2: (960, 540, 1.0)}[i], u, push_of(f, i))
+    cam(f, *{0: (CRACK[0] + 50, CRACK[1] + 50, 2.8), 1: (880, 480, 1.7), 2: (960, 540, 1.0)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
-        f.c.drawRoundRect(R(CRACK[0] - 40, PIPE_Y - 18, 80, 36), 8, 8, P(C.LINE_CLOTH))          # the cloth
-        if t >= belt:
-            f.c.drawRect(R(CRACK[0] - 6, PIPE_Y - 20, 12, 40), P(C.LINE_HAIR))                  # the belt over it
         kx = 1180 - 330 * win(t, slides, slides + 0.8)
         Kit(kx, FLOOR, open_=1.0).draw(f.c, [], 0, wet=win(t, slides + 1.0, 8.0))
-        p = tiptoe(stand_pose(CRACK[0] + 30, t, blend(STRAIN, CLEAR, win(t, lets, lets + 0.6)), facing=-1, lean=-0.05,
-                              look=(-0.3, -1.0)))
+        p = tiptoe(stand_pose(BESIDE, t, blend(STRAIN, CLEAR, win(t, lets, lets + 0.6)), facing=-1, lean=-0.05,
+                              look=(-0.8, -0.8)), 20)
+        hip = HERO.skeleton(p, t)["hip"]
+        strap = win(t, belt - 0.8, belt)                         # the belt pulled off and up to the pipe
+        patch(f.c, wrap=win(t, 0.0, 1.2), belt=strap, strap_from=(hip[0], hip[1] - 10))
         if t < lets:
-            touch = {"hand_near": aim(HERO, p, t, (CRACK[0] - 22, CRACK[1])),
-                     "hand_far": aim(HERO, p, t, (CRACK[0] + 22, CRACK[1]), side="hand_far")}
+            wind = 8 * math.sin(t * 9) * (t < 1.2)               # winding the cloth round
+            if belt - 0.8 <= t < belt:                           # the near hand carries the belt end up
+                near = lerp((hip[0] - 20, hip[1] - 10), (CRACK[0] - 4, PIPE_Y + 18), strap)
+            else:
+                near = (CRACK[0] - 24, CRACK[1] + wind)
+            touch = {"hand_near": aim(HERO, p, t, near),
+                     "hand_far": aim(HERO, p, t, (CRACK[0] + 24, CRACK[1] - wind), side="hand_far")}
             f.character(HERO, p, touch=touch)
         else:
             p = low_kneel_pose(kx + 150, t, CLEAR, facing=-1, lean=0.8, look=(-1, 0.8))
@@ -1234,12 +1311,11 @@ def s17(f):
     t = f.time()
     turns, rises, stops, back, strain, gives = (ev(f, "he stands and turns"), ev(f, "his hand rises"), ev(f, "he stops"),
                                                 ev(f, "he turns back"), ev(f, "raw hands"), ev(f, "it gives a little"))
-    cam(f, *{0: (1300, 520, 1.7), 1: (LATCH[0] - 40, LATCH[1], 3.2), 2: (1100, 540, 1.1), 3: (VALVE[0] - 40, VALVE[1] - 20, 3.2)}[i],
+    cam(f, *{0: (1300, 520, 1.7), 1: (LATCH[0] - 100, 560, 2.2), 2: (1100, 540, 1.1), 3: (VALVE[0] - 40, VALVE[1] - 20, 3.2)}[i],
         u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
-        f.c.drawRoundRect(R(CRACK[0] - 40, PIPE_Y - 18, 80, 36), 8, 8, P(C.LINE_CLOTH))
-        f.c.drawRect(R(CRACK[0] - 6, PIPE_Y - 20, 12, 40), P(C.LINE_HAIR))
+        patch(f.c)
         Kit(850, FLOOR, open_=1.0).draw(f.c, [], 0, wet=0.5)
         if t < back:
             x = 1180 + 220 * win(t, turns, rises)
@@ -1268,24 +1344,11 @@ def s18(f):
     i, ts, u = shot(f)
     t = f.time()
     home, last, passes = ev(f, "the valve turns all"), ev(f, "the last drop"), ev(f, "the umbrella neighbour passes")
-    if i == 2:                                               # the kit: the last drop lands, gold on the water
-        f.c.drawColor(world.col(C.LINE_BG))
-        cam(f, 850, FLOOR - 50, 3.6, u, 0.0)
-        with f.layer(1.0):
-            flat(f, papers="ruined", drip=False)
-            Kit(850, FLOOR, open_=1.0).draw(f.c, [], 0, wet=0.6)
-            yy = PIPE_Y + (FLOOR - 60 - PIPE_Y) * win(t, last - 0.6, last)
-            if t < last:
-                f.c.drawCircle(CRACK[0] + 10, yy, 7, P(C.LINE_LIGHT_GREY))
-            else:
-                r = 30 * win(t, last, last + 0.8)
-                f.c.drawOval(R(850 - r * 2, FLOOR - 56, r * 4, r), P(C.FIRST_LIGHT, 0.7 * (1 - win(t, last + 0.8, last + 1.6)), stroke=2))
-        return
-    cam(f, *{0: (960, 540, 1.0), 1: (VALVE[0] - 40, VALVE[1] - 20, 3.0), 3: (760, 520, 1.5)}[i], u, push_of(f, i))
+    cam(f, *{0: (960, 540, 1.0), 1: (VALVE[0] - 40, VALVE[1] - 20, 3.0), 2: (RISER_X - 60, 500, 2.6),
+             3: (980, 540, 1.4)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
-        f.c.drawRoundRect(R(CRACK[0] - 40, PIPE_Y - 18, 80, 36), 8, 8, P(C.LINE_CLOTH))
-        f.c.drawRect(R(CRACK[0] - 6, PIPE_Y - 20, 12, 40), P(C.LINE_HAIR))
+        patch(f.c)
         Kit(850, FLOOR, open_=1.0).draw(f.c, [], 0, wet=0.6)
         if t >= passes - 0.5:                                    # the umbrella neighbour outside the window, managing
             ux = WIN[0] - 40 + 320 * win(t, passes - 0.5, passes + 3.0)
@@ -1298,13 +1361,23 @@ def s18(f):
             arc.lineTo(ux + 80, WIN[1] + 100)
             f.c.drawPath(arc, P(C.STICK_CONTOUR, 0.7, stroke=6))
             f.c.restore()
-        p = low_kneel_pose(VALVE[0] - 110, t, blend(STRAIN, QUIET, win(t, home + 1.0, home + 2.0)), lean=0.3,
-                       look=(1, 0.4) if t < passes else (-1, -0.3))
+        up = home + 2.6                                          # across the cut he is up, standing by the riser
+        if t < up:
+            p = low_kneel_pose(VALVE[0] - 110, t, blend(STRAIN, QUIET, win(t, home + 1.0, home + 2.0)), lean=0.3,
+                               look=(1, 0.4))
+        else:
+            p = stand_pose(RISER_X - 120, t, QUIET, look=(1, -0.2) if t < passes else (-1, -0.3))
         ang = math.radians(90 * valve_turn(f))
         rim = (VALVE[0] - 30 * math.cos(ang) , VALVE[1] - 30 * math.sin(ang) + 20 * (1 - math.cos(ang)) - 10)
-        touch = {"hand_near": (VALVE[0] - 30, VALVE[1] - 10)} if t < home + 1.8 else {}
+        if t < up:                                               # his hand stays on the wheel; then flat on the pipe: dry
+            touch = {"hand_near": (VALVE[0] - 30, VALVE[1] - 10)}
+        else:
+            touch = {"hand_near": aim(HERO, p, t, (RISER_X - 12, 510)),        # both palms flat on it: dry
+                     "hand_far": aim(HERO, p, t, (RISER_X - 12, 570), side="hand_far")}
+        if last - 0.5 <= t < last + 0.1:                         # the last drop, off the valve stem
+            drop(f.c, VALVE[0], VALVE[1] + 44 + 90 * win(t, last - 0.5, last + 0.1), 6, P(C.LINE_LIGHT_GREY))
         f.character(HERO, p, touch=touch)
-        pool_of_light(f.c, (VALVE[0] - 40, VALVE[1] - 10), 200, C.FIRST_LIGHT, 0.25 * win(t, 0.0, home + 0.5))
+        pool_of_light(f.c, (VALVE[0] - 40, VALVE[1] - 60), 240, C.FIRST_LIGHT, 0.25 * win(t, 0.0, home + 0.5))
 
 
 def s19(f):
@@ -1312,11 +1385,10 @@ def s19(f):
     i, ts, u = shot(f)
     t = f.time()
     lastd = ev(f, "a last drop lands")
-    cam(f, *{0: (CRACK[0], 520, 2.2), 1: (960, 540, 1.1)}[i], u, push_of(f, i))
+    cam(f, *{0: (CRACK[0] + 50, 520, 2.2), 1: (960, 540, 1.1)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined", drip=False)
-        f.c.drawRoundRect(R(CRACK[0] - 40, PIPE_Y - 18, 80, 36), 8, 8, P(C.LINE_CLOTH))
-        f.c.drawRect(R(CRACK[0] - 6, PIPE_Y - 20, 12, 40), P(C.LINE_HAIR))
+        patch(f.c)
         Kit(CRACK[0] + 10, FLOOR, open_=1.0).draw(f.c, [], 0, wet=0.6)
         if t < lastd - ev(f, "the final image"):
             pass
@@ -1324,8 +1396,8 @@ def s19(f):
             yy = PIPE_Y + 20 + (FLOOR - 60 - PIPE_Y) * win(t, lastd - 0.8, lastd)
             f.c.drawCircle(CRACK[0] + 10, yy, 7, P(C.LINE_LIGHT_GREY))
         ease = win(t, ev(f, "his hands ease"), ev(f, "his hands ease") + 1.0)
-        p = tiptoe(stand_pose(CRACK[0] + 30, t, blend(CLEAR, QUIET, win(t, 0.0, 3.0)), facing=-1, lean=-0.05,
-                              look=(-0.3, -1.0)))
+        p = tiptoe(stand_pose(BESIDE, t, blend(CLEAR, QUIET, win(t, 0.0, 3.0)), facing=-1, lean=-0.05,
+                              look=(-0.8, -0.8)), 20)
         touch = {"hand_near": aim(HERO, p, t, (CRACK[0] - 18, CRACK[1] - 2)),
                  "hand_far": aim(HERO, p, t, (CRACK[0] + 18, CRACK[1] - 2), side="hand_far")}
         if ease > 0.5:

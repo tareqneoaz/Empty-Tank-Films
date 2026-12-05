@@ -478,7 +478,14 @@
      "size": "medium",
      "angle": "the two of them",
      "move": "push-in 3%",
-     "note": "the nod; the note on the lid"
+     "note": "the nod"
+    },
+    {
+     "start": 22.0,
+     "size": "close",
+     "angle": "the kit held open, their hand",
+     "move": "push-in 3%",
+     "note": "the note goes in the lid"
     }
    ]
   },
@@ -1024,7 +1031,14 @@
      "size": "medium",
      "angle": "him and the owner",
      "move": "push-in 3%",
-     "note": "thumbs-up, the napkin on the lid"
+     "note": "thumbs-up"
+    },
+    {
+     "start": 60.8,
+     "size": "close",
+     "angle": "the kit held open, the owner's hand",
+     "move": "push-in 3%",
+     "note": "the napkin goes in the lid"
     }
    ]
   },
@@ -1128,9 +1142,9 @@
     {
      "start": 64.0,
      "size": "insert",
-     "angle": "his shoe on the floorboards",
+     "angle": "his shoe in the puddle under the valve",
      "move": "hold",
-     "note": "the squelch"
+     "note": "the squelch: it splashes"
     },
     {
      "start": 65.6,
@@ -1303,24 +1317,17 @@
     },
     {
      "start": 74.0,
-     "size": "insert",
-     "angle": "the lid",
-     "move": "push-in 3%",
-     "note": "thank you! / THANKS!!; the drop lands"
-    },
-    {
-     "start": 77.0,
      "size": "close",
-     "angle": "his face",
+     "angle": "his face over the lid on his knees",
      "move": "push-in 3%",
-     "note": "wiping the note"
+     "note": "thank you! / THANKS!!; the drop lands; he wipes the note"
     },
     {
      "start": 79.2,
-     "size": "close",
-     "angle": "the wall round the pipe",
+     "size": "medium",
+     "angle": "low, past him up to the pipe",
      "move": "push-in 4%",
-     "note": "the blister swelling"
+     "note": "he looks up: the blister swelling"
     },
     {
      "start": 82.0,
@@ -1435,7 +1442,8 @@
     {
      "t": 92.8,
      "dur": 3.2,
-     "text": "The wrench was for the valve."
+     "text": "The wrench was for the valve.",
+     "y": 960
     }
    ],
    "villain_lines": [],
@@ -1474,8 +1482,8 @@
     },
     {
      "start": 92.0,
-     "size": "medium",
-     "angle": "the two of them",
+     "size": "close",
+     "angle": "their hands between them",
      "move": "push-in 3%",
      "note": "the wrench handed over; the note"
     },
@@ -1924,7 +1932,7 @@
    "act": 3,
    "environment": "room",
    "location": "his flat, 5:41 a.m.",
-   "beat": "The pipe bursts. Spray soaks his blue-grey sweater; under the door the neighbour's shadow leaves. He drops the kit and grips the pipe bare-handed. His other hand stretches for the valve: out of reach while he holds the pipe. By reflex that free hand goes for the kit and lifts it: it weighs nothing. The lid swings open and the three thank-you notes peel off into the water and float away across the floor. He watches them go, then looks at his own hands on the pipe.",
+   "beat": "The pipe bursts. Spray soaks his blue-grey sweater. He drops the kit and grips the pipe bare-handed. His other hand stretches for the valve: out of reach while he holds the pipe. By reflex that free hand goes for the kit and lifts it: it weighs nothing. The lid swings open and the three thank-you notes peel off into the water and float away across the floor. He watches them go, then looks at his own hands on the pipe.",
    "link": "but",
    "light_source": "grey dawn at the window, in the spray",
    "colour_temp": "cool",
@@ -1950,7 +1958,7 @@
     },
     {
      "t": 125.6,
-     "what": "the shadow under the door leaves"
+     "what": "he drops the kit and lunges for the pipe"
     },
     {
      "t": 127.0,
@@ -1970,7 +1978,7 @@
     },
     {
      "t": 135.0,
-     "what": "the three notes float away across the floor"
+     "what": "the three notes float out of the lid and away"
     },
     {
      "t": 137.6,
@@ -2066,42 +2074,28 @@
      "size": "wide",
      "angle": "the room",
      "move": "shake",
-     "note": "the burst"
-    },
-    {
-     "start": 125.0,
-     "size": "close",
-     "angle": "under the door",
-     "move": "hold",
-     "note": "the shadow leaves"
+     "note": "the burst; he lunges for the pipe"
     },
     {
      "start": 126.6,
-     "size": "medium",
-     "angle": "him at the pipe",
+     "size": "close",
+     "angle": "his face in the spray",
      "move": "push-in 3%",
      "note": "bare hands on the pipe"
     },
     {
      "start": 129.0,
-     "size": "close",
-     "angle": "the valve",
+     "size": "medium",
+     "angle": "him at the pipe, the valve below",
      "move": "hold",
-     "note": "won't turn"
+     "note": "his free hand falls short of the valve"
     },
     {
      "start": 131.0,
      "size": "insert",
      "angle": "the kit in his hand",
      "move": "push-in 4%",
-     "note": "it lifts too easily; the lid swings"
-    },
-    {
-     "start": 133.0,
-     "size": "insert",
-     "angle": "the floor",
-     "move": "drift",
-     "note": "three notes floating away"
+     "note": "it lifts too easily; the lid swings; the notes peel off and float away"
     },
     {
      "start": 136.4,
@@ -2363,7 +2357,7 @@
     {
      "start": 151.0,
      "size": "close",
-     "angle": "his hand by the latch",
+     "angle": "his face, his hand by the latch",
      "move": "hold",
      "note": "it stops"
     },
@@ -2390,14 +2384,14 @@
    "act": 4,
    "environment": "room",
    "location": "his flat, 6:10 a.m.",
-   "beat": "First light. Gold across the floor reaches his hands as the valve turns all the way. The drip slows. The last drop falls into the empty kit. Outside the window the umbrella neighbour walks by under the bent umbrella, managing. The door stays closed.",
+   "beat": "First light. Gold across the floor reaches his hands as the valve turns all the way. The drip slows. The last drop falls from the valve; he rests his hand flat on the pipe: dry. Outside the window the umbrella neighbour walks by under the bent umbrella, managing. The door stays closed.",
    "link": "therefore",
    "light_source": "first light through the window (gold)",
    "colour_temp": "warm",
    "brightness": 6,
    "emotion": "quiet, done",
    "emotion_intensity": 6,
-   "device_state": "the valve shut; the kit catching the last drop",
+   "device_state": "the valve shut; his hand on the dry pipe",
    "open_loop": null,
    "closes_loop": [
     "Will the valve turn?",
@@ -2418,7 +2412,7 @@
     },
     {
      "t": 162.4,
-     "what": "the last drop falls into the kit"
+     "what": "the last drop from the valve; his hand flat on the dry pipe"
     },
     {
      "t": 164.6,
@@ -2463,7 +2457,8 @@
     {
      "t": 162.0,
      "dur": 3.4,
-     "text": "6:10 a.m. Fixed at home: 1."
+     "text": "6:10 a.m. Fixed at home: 1.",
+     "y": 960
     }
    ],
    "villain_lines": [],
@@ -2503,10 +2498,10 @@
     },
     {
      "start": 162.0,
-     "size": "insert",
-     "angle": "the kit",
+     "size": "close",
+     "angle": "his hand on the riser above the valve",
      "move": "hold",
-     "note": "the last drop"
+     "note": "the last drop; the pipe dry under his hand"
     },
     {
      "start": 164.0,
