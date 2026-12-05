@@ -1202,7 +1202,7 @@ def s10(f):
     works, click, gives, note, go = (ev(f, "the wrench in the latch"), ev(f, "click: it locks"),
                                      ev(f, "he gives them the wrench"), ev(f, "a note: LIFESAVER"),
                                      ev(f, "they go, with the wrench"))
-    cam(f, *{0: (960, 540, 1.0), 1: (1170, 580, 2.4), 2: (1150, 600, 2.2), 3: (960, 540, 1.0)}[i], u,
+    cam(f, *{0: (960, 540, 1.0), 1: (1170, 610, 2.2), 2: (1150, 600, 2.2), 3: (960, 540, 1.0)}[i], u,
         push_of(f, i))
     with f.layer(1.0):
         hallway(f)
