@@ -513,8 +513,10 @@ def input_bar(c, x, w, draft, cursor_on, sent_flash=0.0):
     c.drawRoundRect(R(x + 28, y, w - 150, 84), 42, 42, P(C.LINE_INK, 0.6, stroke=2))
     tw = 0
     if draft:
-        world.text(c, draft, x + 60, y + 56, 38)
-        tw = skia.Font(world.FONT, 38).measureText(draft)
+        room = w - 150 - 70                                  # a long draft shrinks to fit the box: every word reads
+        size = min(38.0, 38.0 * room / max(1.0, skia.Font(world.FONT, 38).measureText(draft)))
+        world.text(c, draft, x + 60, y + 56, size)
+        tw = skia.Font(world.FONT, size).measureText(draft)
     if cursor_on:
         c.drawRect(R(x + 62 + tw, y + 22, 4, 44), P(C.LINE_TEXT))
     bx = x + w - 72
@@ -525,6 +527,37 @@ def input_bar(c, x, w, draft, cursor_on, sent_flash=0.0):
     pth.lineTo(bx - 14, y + 58)
     pth.close()
     c.drawPath(pth, P(C.LINE_TEXT))
+
+
+KEY_Y = (1013, 1093, 1173)                  # keyboard rows (the second and third run off the bottom of frame)
+
+
+def keyboard(c, x, w):
+    """A plain keyboard under the input bar while he types (keys only, no letters: the draft is what we read)."""
+    c.drawRect(R(x, 962, w, 300), P(C.mix(C.LINE_FILL_COOL, C.LINE_BG, 0.3)))
+    for row, (n, inset) in enumerate(((10, 0), (9, 32), (7, 96))):
+        kw = (w - 24 - 2 * inset) / n
+        for k in range(n):
+            lined(c, R(x + 12 + inset + k * kw + 4, KEY_Y[row] - 33, kw - 8, 66), r=10,
+                  fill=C.mix(C.LINE_PROP, C.LINE_FILL_COOL, 0.4), width=1.5)
+
+
+def key_of(n):
+    """Where the thumb lands for the n-th letter: keys on the right half (where his right thumb reaches)."""
+    return (1076 + ((n * 53) % 5) * 50, KEY_Y[0] if (n * 29) % 3 else KEY_Y[1] - 20)
+
+
+BACKSPACE = (1252, KEY_Y[1] - 12)          # delete: the right end of the second row (in frame)
+
+
+def typing_target(t, a, cps, n):
+    """The thumb while typing: down on the n-th key for part of each stroke, lifted between strokes."""
+    ph = ((t - a) * cps) % 1.0
+    kx, ky = key_of(n)
+    if ph < 0.5:
+        return (kx, ky), True
+    lift = math.sin(math.pi * (ph - 0.5) / 0.5)
+    return (kx + 14 * lift, ky - 26 * lift), False
 
 
 def banner(c, x, w, who, text, slide):
@@ -538,7 +571,7 @@ def banner(c, x, w, who, text, slide):
 
 
 def thread(f, u, name, msgs, status=None, stamp_txt=None, stamp_a=1.0, draft="", cursor=False, sent=0.0,
-           ban=None, push=0.04):
+           ban=None, push=0.04, keys=False):
     """msgs: [(text, mine, alpha)]. The last mine bubble carries the stamp under it."""
     c = f.c
     c.save()
@@ -552,6 +585,8 @@ def thread(f, u, name, msgs, status=None, stamp_txt=None, stamp_a=1.0, draft="",
     if stamp_txt and stamp_a > 0:
         stamp(c, x, yy - 20, w, stamp_txt, stamp_a)
     input_bar(c, x, w, draft, cursor, sent)
+    if keys:
+        keyboard(c, x, w)
     if ban:
         banner(c, x, w, *ban)
     c.restore()
@@ -561,7 +596,7 @@ SEND_BTN = (SCR[0] + 22 + SCR[2] - 44 - 72, 902)      # the send button's centre
 THUMB_REST = (1252, 1072)                            # his thumb resting on the glass, low right
 
 
-def thumb(f, u, target, touching=True, push=0.04, jacket=None):
+def thumb(f, u, target, touching=True, push=0.04, jacket=None, s=10.5):
     """His thumb in a phone insert: the real rig, drawn huge (scale 10) with the shoulder, head and body off the
     right edge of frame, so only the forearm and the round hand come in and press the glass. The camera repeats
     phone_frame's push-in so the hand and the screen move together. Touches go through f.character (qa CONTACT)."""
@@ -570,13 +605,13 @@ def thumb(f, u, target, touching=True, push=0.04, jacket=None):
     t = f.time()
     if jacket is not None:
         HERO.jacket = jacket
-    s = 10.5
     p = Pose(hip=(0, 0), facing=-1, lean=0.0, expr=NEUTRAL, look=(-1, 0.0), scale=s)
     k = HERO.skeleton(p, t)
     sh, head = k["sh"], k["head"]
     edge = 960 + 980 / z                                 # the right edge of frame, in this world
     sx = max(2600.0, edge + 40 + C.HEAD_R * s + (sh[0] - head[0]))      # the head stays wholly off the right edge
-    want = (sx + 6 * math.sin(t * 1.3), 1000 + 4 * math.sin(t * 0.9))   # the shoulder: off frame, right
+    sy = 1000 if s <= 10.5 else 500 + 0.5 * target[1]   # a bigger reach: the shoulder rides with the hand's height
+    want = (sx + 6 * math.sin(t * 1.3), sy + 4 * math.sin(t * 0.9))     # the shoulder: off frame, right
     p.hip = (want[0] - sh[0], want[1] - sh[1])
     p.hand_far = (want[0] + 300, want[1] + 900)
     with f.layer(1.0):
@@ -790,7 +825,7 @@ KEYS = (1010, 100)
 DRAWER_OUT = 70
 
 
-def office(f, drawer_open=0.0, phone_in_drawer=False, dusk=0.0):
+def office(f, drawer_open=0.0, phone_in_drawer=False, dusk=0.0, swivel=False):
     c = f.c
     c.drawColor(world.col(C.LINE_BG))
     sky = C.mix(C.LINE_OFFICE_SKY, C.LINE_SKY_DAY, 0.4 * (1 - dusk))
@@ -818,8 +853,9 @@ def office(f, drawer_open=0.0, phone_in_drawer=False, dusk=0.0):
     lined(c, R(KEYS[0], y - 10, KEYS[1], 10), r=3, fill=C.LINE_PROP)    # keyboard
     lined(c, R(MUG[0] - 18, MUG[1], 36, 30), r=6, fill=C.LINE_PROP)
     lined(c, R(OFFICE_HIP[0] - 70, OFFICE_HIP[1] + 6, 120, 20), r=6, fill=C.LINE_FILL_COOL)   # chair
-    lined(c, R(OFFICE_HIP[0] - 86, OFFICE_HIP[1] - 170, 22, 190), r=8, fill=C.LINE_FILL_COOL)
-    Jacket((OFFICE_HIP[0] - 75, OFFICE_HIP[1] - 168)).draw(c)                # his jacket on the chair back
+    bx = OFFICE_HIP[0] + (64 if swivel else -86)                # the chair back (it swivels with him)
+    lined(c, R(bx, OFFICE_HIP[1] - 170, 22, 190), r=8, fill=C.LINE_FILL_COOL)
+    Jacket((bx + 11, OFFICE_HIP[1] - 168)).draw(c)                          # his jacket on the chair back
     c.drawLine(OFFICE_HIP[0] - 10, OFFICE_HIP[1] + 26, OFFICE_HIP[0] - 10, FLOOR, P(C.LINE_INK, stroke=5))
     f.solid("desk", (x, y, w, h))
     f.solid("drawer unit", (dx, dy, dw, dh) if drawer_open < 0.1 else (dx, dy + 90, dw, dh - 90))
@@ -1103,62 +1139,140 @@ def desk_hero(f, t, expr, phone_up=0.0, typing=False, drawer_hand=None, phone_ly
     return f.character(HERO, p, touch=touch), p
 
 
+def handle_at(opened):
+    return (DRAWER_HANDLE[0] - DRAWER_OUT * opened - 5 - rig.HAND, DRAWER_HANDLE[1])
+
+
+DROP = (912, 672)                   # inside the pulled-out drawer, under the desk top
+SLOT = (858, 668)                   # just in front of the desk's edge, at drawer height: the way in and out
+
+
+def drum(t, at, rate=6.0):
+    """Fingers drumming on the desk: down (touching) half of each beat, lifted the other half."""
+    down = (t * rate) % 1.0 < 0.5
+    return (at, True) if down else ((at[0], at[1] - 9), False)
+
+
 def s5(f):
-    """Phone into the drawer; the drawer shuts; he works, easy."""
+    """He pulls the drawer, drops the phone in, shuts it with a push; sits back a beat; works, easy."""
     i, ts, u = shot(f)
     t = f.time()
     t_in, t_shut = ev(f, "phone into the drawer"), ev(f, "the drawer shuts")
-    opened = win(t, t_in - 0.6, t_in - 0.2) * (1 - win(t, t_shut - 0.4, t_shut))
+    opened = win(t, 0.25, 0.7) * (1 - win(t, t_shut - 0.4, t_shut))
     zoom = {0: 1.2, 1: 1.7, 2: 1.8}[i]
     cx, cy = {0: (900, 560), 1: (900, 560), 2: (960, 560)}[i]
     cam(f, cx, cy, zoom, u, push_of(f, i), shake=5 * math.exp(-8 * max(0, t - t_shut)) if t > t_shut else 0)
     with f.layer(1.0):
         office(f, opened, phone_in_drawer=t >= t_in)
         sip = ev(f, "a sip of coffee")
-        on_handle = (DRAWER_HANDLE[0] - DRAWER_OUT * opened - 5 - rig.HAND, DRAWER_HANDLE[1])
-        if t < t_in:
-            desk_hero(f, t, QUIET, phone_up=0.6)
-        elif i == 1 or t < t_shut + 0.3:
-            desk_hero(f, t, QUIET, drawer_hand=on_handle, lean=0.35)
-        else:
+        if i == 2:
             desk_hero(f, t, blend(QUIET, LIGHT, win(t, t_shut, t_shut + 1)), typing=True, mug=sip <= t < sip + 1.6)
+            hud(f)
+            return
+        back = win(t, t_shut + 0.3, t_shut + 0.9)            # done: he sits back, a breath
+        p = sit_pose(OFFICE_HIP, t, blend(QUIET, LIGHT, back), lean=0.35 - 0.38 * back, look=(1, 0.8 - 0.6 * back))
+        p.hip = (p.hip[0], p.hip[1] - 3 * math.sin(math.pi * win(t, t_shut + 0.5, t_shut + 1.4)))
+        touch = {}
+        if t < t_in:                                         # the far hand pulls the drawer, the near hand lowers the phone
+            touch["hand_far"] = handle_at(opened)
+            if i == 0:
+                over = (SLOT[0] + 2, DESK[1] - 40)               # left, above the desk, then down past its edge
+                ph = held_phone(f, HERO, p, t, 1.0 - win(t, 0.3, 0.7), from_pt=lerp(over, SLOT, win(t, 0.7, 0.95)))
+                touch["hand_near"] = ph.grip()
+            else:
+                ph = Phone(lerp((SLOT[0], DROP[1]), (DROP[0] + 40, DROP[1]), win(t, ts, t_in)), lying=True)   # lit: Seen 8:02
+                ph.draw(f.c)
+                touch["hand_near"] = ph.grip("top")
+        elif t < t_shut + 0.25:                              # dropped; the same hand pushes it shut
+            if opened > 0.3:
+                Phone((DROP[0] + 40, DROP[1]), lying=True, lit=1.0 - win(t, t_in + 0.2, t_shut)).draw(f.c)
+            if t > t_in + 0.35:
+                touch["hand_near"] = handle_at(opened)
+            else:
+                w_ = win(t, t_in, t_in + 0.35)                 # back out under the desk edge, to the handle
+                p.hand_near = lerp((DROP[0] + 40, DROP[1] - 4), (SLOT[0] - 10, DROP[1] + 4), w_) if w_ < 1 else handle_at(opened)
+        f.character(HERO, p, touch=touch)
     hud(f)
 
 
 def s6(f):
-    """Eleven minutes. His eyes drift to the drawer; it slides open; the phone again."""
+    """Eleven minutes. Typing stops; fingers drum; his eyes go to the drawer, away, back; the hand drifts, stalls,
+    goes; the drawer opens; he takes the phone out; Seen 8:02; he knocks the drawer shut with the other hand."""
     i, ts, u = shot(f)
     t = f.time()
-    t_open = ev(f, "relapse")
-    opened = win(t, t_open, t_open + 0.6)
+    t_open, t_seen, chk = ev(f, "relapse"), ev(f, "the phone: Seen"), ev(f, "check eleven")
+    grab = t_open + 0.6
+    opened = win(t, t_open, t_open + 0.6) * (1 - win(t, chk, chk + 0.4))
     zoom = {0: 3.0, 1: 1.8}[i]
     cx, cy = {0: (900, 470), 1: (920, 570)}[i]
     cam(f, cx, cy, zoom, u, push_of(f, i))
     with f.layer(1.0):
-        office(f, opened if t < ev(f, "the phone: Seen") else 1.0 - win(t, ev(f, "check eleven"), ev(f, "check eleven") + 0.4),
-               phone_in_drawer=t < ev(f, "the phone: Seen"))
+        office(f, opened, phone_in_drawer=t < grab + 0.15)
+        glance = win(t, 0.4, 0.8) * (1 - win(t, 0.9, 1.2)) + win(t, 1.25, 1.5)   # to the drawer, away, back
         expr = blend(QUIET, X(brow=-0.2, lid=0.35, mouth=-0.1), win(t, 0.5, 1.5))
-        if t < ev(f, "medium: the drawer"):
-            out, p = desk_hero(f, t, expr, typing=True)
-        elif t < ev(f, "the phone: Seen"):
-            out, p = desk_hero(f, t, expr, drawer_hand=(DRAWER_HANDLE[0] - DRAWER_OUT * opened - 5 - rig.HAND, DRAWER_HANDLE[1]), lean=0.35)
+        p = sit_pose(OFFICE_HIP, t, expr, lean=0.12 + 0.23 * win(t, 1.5, 2.0), look=(1, 0.2 + 0.8 * glance))
+        p.head_tilt = 0.05 * glance
+        touch = {}
+        rest = (KEYS[0] + 30, DESK[1] - rig.HAND)
+        if t < 0.3:                                         # still typing
+            touch["hand_near"] = (KEYS[0] + 40 + 10 * math.sin(t * 9), DESK[1] - 10 - rig.HAND)
+            touch["hand_far"] = (KEYS[0] + 14 + 8 * math.sin(t * 8 + 1), DESK[1] - 10 - rig.HAND)
         else:
-            out, p = desk_hero(f, t, blend(expr, FLAT, 0.5), phone_up=1.0)
+            pt, on = drum(t, (KEYS[0] - 10, DESK[1] - rig.HAND))
+            if t < t_seen:
+                if on:
+                    touch["hand_far"] = pt
+                else:
+                    p.hand_far = within_reach(HERO, p, t, pt, "hand_far")
+            if t < 1.6:
+                touch["hand_near"] = rest
+            elif t < t_open:                                # the drift to the drawer: it stalls halfway, then goes
+                drift_u = 0.5 * win(t, 1.6, 2.0) + 0.5 * win(t, 2.25, t_open)
+                edge = (DESK[0] - 26, DESK[1] - rig.HAND)      # off the desk at its front edge, then down to the handle
+                p.hand_near = within_reach(HERO, p, t, lerp(rest, edge, drift_u * 2) if drift_u < 0.5 else
+                                           lerp(edge, handle_at(0), drift_u * 2 - 1))
+                if drift_u >= 1.0:
+                    touch["hand_near"] = handle_at(0)
+            elif t < grab:
+                touch["hand_near"] = handle_at(opened)
+            elif t < grab + 0.3:                            # in for the phone: it lights; he slides it out
+                ph = Phone(lerp((DROP[0] + 40, DROP[1]), (SLOT[0], DROP[1]), win(t, grab + 0.1, grab + 0.3)), lying=True,
+                           lit=win(t, grab, grab + 0.15))
+                ph.draw(f.c)
+                touch["hand_near"] = ph.grip("top")
+            else:
+                up = win(t, grab + 0.3, t_seen)
+                phone_glow_face(p, up)
+                ph = held_phone(f, HERO, p, t, up, from_pt=SLOT)
+                touch["hand_near"] = ph.grip()
+                if chk - 0.3 <= t < chk + 0.5:              # the other hand knocks the drawer shut
+                    touch["hand_far"] = handle_at(opened)
+        f.character(HERO, p, touch=touch)
     hud(f)
 
 
-def photo_view(f, u, t):
+CUP_TAP = (1142, 742)                     # the right-hand cup in Sam's photo: where his thumb double-taps
+
+
+def photo_view(f, u, t, zoom=0.0):
     c = f.c
     c.save()
     x, y, w = phone_frame(f, u, 0.06)
     header(c, x, y, w, "sam.k", "new post")
     px, py, pw, ph = x + 30, y + 150, w - 60, 520
+    c.save()
+    c.clipRect(R(px, py, pw, ph))
+    zf = 1.0 + 0.7 * ease_in_out(zoom)                     # he zooms in: the cups, the hands round them
+    c.translate(CUP_TAP[0] - 170, CUP_TAP[1])
+    c.scale(zf, zf)
+    c.translate(-(CUP_TAP[0] - 170), -CUP_TAP[1])
     c.drawRect(R(px, py, pw, ph), P(C.mix(C.LINE_PROP_DARK, C.LAMP_LIGHT, 0.12)))
     c.drawRect(R(px, py + 300, pw, 220), P(C.WOOD))
     for k, cx in enumerate((px + 140, px + 310, px + 480)):
         lined(c, R(cx - 40, py + 230, 80, 80), r=10, fill=C.CUP)
         c.drawCircle(cx + 62, py + 280, 26, P(C.STICK_CREAM))         # a hand round each cup (in the photo)
         c.drawCircle(cx + 62, py + 280, 26, P(C.STICK_CONTOUR, stroke=3))
+    c.restore()
     c.drawRect(R(px, py, pw, ph), P(C.LINE_INK, stroke=2))
     world.text(c, "posted 9:58", x + 40, py + ph + 70, 38, h=C.LINE_LIGHT_GREY)
     c.restore()
@@ -1169,7 +1283,13 @@ def s7(f):
     i, ts, u = shot(f)
     t = f.time()
     if i == 0:
-        photo_view(f, u, t)
+        zt = ev(f, "he zooms in")
+        photo_view(f, u, t, win(t, zt + 0.3, zt + 1.0))
+        taps = [zt - 0.25, zt]                              # a double tap on the cups, then it zooms
+        on = any(a <= t < a + 0.12 for a in taps)
+        near = win(t, zt - 0.8, zt - 0.4) * (1 - win(t, zt + 0.5, zt + 1.0))
+        hover = (CUP_TAP[0] + 10, CUP_TAP[1] - 24)
+        thumb(f, u, CUP_TAP if on else lerp(THUMB_REST, hover, near), touching=on or near == 0, push=0.06, s=11.5)
         hud(f)
         return
     zoom = {1: 1.8, 2: 3.0}[i]
@@ -1201,6 +1321,33 @@ def span_text(text, t, a, b, del_dur=0.5):
     return None
 
 
+def drafting_thumb(t, spans, t4, sent):
+    """Where his thumb is while he drafts: typing each draft, holding backspace to delete it, hovering between,
+    then draft four and the press on send. Returns (target, touching)."""
+    hover = (1180, 960)
+    for txt, a, b in spans:
+        if a <= t < b:
+            return typing_target(t, a, len(txt) / (b - a), len(span_text(txt, t, a, b) or ""))
+        if b <= t < b + 0.5:
+            return BACKSPACE, True                          # held down: the draft runs back to nothing
+    a4 = t4 + 0.2
+    end4 = a4 + len("btw no rush on coffee :)") / 12
+    if a4 <= t < end4:
+        return typing_target(t, a4, 12, int((t - a4) * 12))
+    if end4 <= t < sent:                                    # done typing: up, over to send, and down
+        go = win(t, max(end4, sent - 0.6), sent - 0.15)
+        return lerp(hover, SEND_BTN, go), go >= 1.0
+    if sent <= t < sent + 0.1:
+        return SEND_BTN, True
+    if t >= sent + 0.1:
+        back = win(t, sent + 0.1, sent + 0.5)
+        return lerp(SEND_BTN, THUMB_REST, back), back >= 1.0
+    for txt, a, b in spans:                                 # between drafts: lifted, waiting over the keys
+        if t < a:
+            return lerp(hover, key_of(0), win(t, a - 0.3, a)), False
+    return hover, False
+
+
 def s8(f):
     """Drafts typed and deleted; the double at his ear; draft four, casual, sent."""
     i, ts, u = shot(f)
@@ -1219,7 +1366,8 @@ def s8(f):
             draft = typed("btw no rush on coffee :)", t, t4 + 0.2, 12)
         msgs = [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, win(t, sent, sent + 0.2))]
         thread(f, u, "Sam", msgs, stamp_txt="Seen 8:02" if t < sent else None, draft=draft, cursor=blink(t),
-               sent=1.0 - win(t, sent, sent + 0.4) if t >= sent else 0.0)
+               sent=1.0 - win(t, sent, sent + 0.4) if t >= sent else 0.0, keys=t < sent + 0.3)
+        thumb(f, u, *drafting_thumb(t, spans, t4, sent), s=11.5)
         hud(f)
         return
     cam(f, 900, 470, 3.0, u, push_of(f, i))
@@ -1242,18 +1390,27 @@ def s9(f):
         seen = ev(f, "Seen 10:32")
         thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                stamp_txt="Seen 10:32" if t >= seen else "Delivered")
+        thumb(f, u, THUMB_REST)
         hud(f)
         return
     cam(f, 920, 560, 1.9, u, push_of(f, i))
     with f.layer(1.0):
         office(f)
-        dim = win(t, ev(f, "the screen dims"), ev(f, "the screen dims") + 0.6)
-        chk = ev(f, "check seventeen")
-        up = max(1.0 - dim, win(t, chk, chk + 0.3))
-        p = sit_pose(OFFICE_HIP, t, blend(STUNG, FLAT, win(t, 2.0, 3.0)), lean=-0.05 + 0.1 * up)
+        back_t, dim_t, chk = ev(f, "medium: he sits back"), ev(f, "the screen dims"), ev(f, "check seventeen")
+        back = win(t, back_t, back_t + 0.8) * (1 - win(t, chk, chk + 0.3))     # he leans back: fine. whatever.
+        dim = win(t, dim_t, dim_t + 0.6) * (1 - win(t, chk, chk + 0.2))
+        up = 1.0 - 0.85 * back
+        expr = blend(blend(STUNG, FLAT, win(t, back_t, back_t + 1.0)), X(brow=0.3, raise_=0.2, lid=0.1), win(t, chk, chk + 0.3))
+        p = sit_pose(OFFICE_HIP, t, expr, lean=0.12 - 0.34 * back, look=(1, 0.5 - 1.0 * back))
+        p.head_tilt = -0.08 * back
         phone_glow_face(p, up)
-        ph = held_phone(f, HERO, p, t, 0.3 + 0.7 * up, lit=1.0 - 0.7 * dim * (1 - up))
-        f.character(HERO, p, touch={"hand_near": ph.grip()})
+        ph = held_phone(f, HERO, p, t, up, lit=1.0 - 0.75 * dim)
+        touch = {"hand_near": ph.grip()}
+        if back > 0.6:                                      # the other hand behind his head
+            k = HERO.skeleton(p, t)
+            r = C.HEAD_R * k["s"]
+            touch["hand_far"] = (k["head"][0] - k["f"] * r * 0.95, k["head"][1] + r * 0.35)
+        f.character(HERO, p, touch=touch)
     hud(f)
 
 
@@ -1263,13 +1420,23 @@ def s10(f):
     t = f.time()
     if i == 0:
         opened = ev(f, "he opens it")
+        y0 = ev(f, "he types 'y'")
+        ban_pt = (1150, 390)                                # on the banner
         if t < opened:
             thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                    stamp_txt="Seen 10:32", ban=("maya", "sunday lunch at mum's? 1 or 2?", win(t, 0.0, 0.4)))
+            go = win(t, opened - 0.7, opened - 0.15)
+            thumb(f, u, lerp(THUMB_REST, ban_pt, go), touching=go <= 0 or go >= 1, s=11.5)
         else:
-            y0 = ev(f, "he types 'y'")
             thread(f, u, "maya", [("sunday lunch at mum's?", False, 1.0), ("1 or 2?", False, 1.0)],
-                   draft="y" if t >= y0 + 0.3 else "", cursor=True)
+                   draft="y" if t >= y0 + 0.15 else "", cursor=True, keys=True)
+            k = key_of(7)
+            if t < y0 - 0.4:                                # from the banner down to the keys
+                thumb(f, u, lerp(ban_pt, (k[0] + 14, k[1] - 26), win(t, opened + 0.1, y0 - 0.4)), touching=t < opened + 0.1, s=11.5)
+            elif y0 <= t < y0 + 0.15:
+                thumb(f, u, k, s=11.5)                      # 'y'
+            else:                                           # ... and it stops, lifted over the keys
+                thumb(f, u, (k[0] + 14, k[1] - 26 - 18 * win(t, y0 + 0.3, y0 + 1.2)), touching=False, s=11.5)
         hud(f)
         return
     down = ev(f, "phone face down")
@@ -1277,14 +1444,16 @@ def s10(f):
     cx, cy = {1: (900, 540), 2: (900, 470)}[i]
     cam(f, cx, cy, zoom, u, push_of(f, i))
     with f.layer(1.0):
-        office(f)
         turn = ev(f, "he turns it back over")
+        office(f, swivel=down + 1.6 <= t < turn)
         lying = Phone(PHONE_DESK, lying=True, face_down=True)
         if t < turn:
             lying.draw(f.c)
             f.solid("phone", lying.box())
-            p = sit_pose(OFFICE_HIP, t, blend(QUIET, FLAT, win(t, down, down + 1.0)), lean=0.12, look=(-1, -0.1))
-            p.head_tilt = -0.05
+            away = t >= down + 1.6                          # he swivels his chair to the window: his back to her
+            p = sit_pose(OFFICE_HIP, t, blend(QUIET, FLAT, win(t, down, down + 1.0)), lean=0.05 if away else 0.12,
+                         facing=-1 if away else 1, look=(-1, -0.3) if away else (1, 0.6))
+            p.head_tilt = 0.06 * win(t, down + 2.2, down + 3.2) if away else 0.0
             f.character(HERO, p, touch={"hand_near": lying.grip("top")} if t < down + 1.5 else {})
         else:
             p = sit_pose(OFFICE_HIP, t, FLAT, lean=0.12)
@@ -1317,6 +1486,14 @@ def s11(f):
         slide = win(t, b - 0.6, b - 0.3) * (1 - win(t, b + 0.4, b + 0.8))
         thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                stamp_txt="Seen 10:32", ban=("maya", "?", slide))
+        by = 330 - 200 * (1 - slide) + 60                     # the banner's middle
+        reach = win(t, b - 0.3, b + 0.3)
+        if t < b + 0.4:                                     # up to the banner
+            thumb(f, u, lerp(THUMB_REST, (1150, by), reach), touching=reach <= 0 or reach >= 1, s=11.5)
+        elif t < b + 0.8:                                   # flicked up and away with it
+            thumb(f, u, (1150, by), s=11.5)
+        else:
+            thumb(f, u, lerp((1150, by), THUMB_REST, win(t, b + 0.8, b + 1.2)), touching=t >= b + 1.2, s=11.5)
         hud(f)
         return
     form = win(t, ev(f, "the double in"), ev(f, "the double in") + 0.5)
@@ -1327,12 +1504,12 @@ def s11(f):
     hud(f)
 
 
-def kitchen_hero(f, t, expr, phone=None, hand=None, lean=0.12, look=None):
+def kitchen_hero(f, t, expr, phone=None, hand=None, lean=0.12, look=None, up=1.0):
     p = sit_pose(KITCHEN_HIP, t, expr, lean=lean, look=look)
     touch = {}
     if phone == "held":
-        phone_glow_face(p, 1.0)
-        ph = held_phone(f, HERO, p, t, 1.0)
+        phone_glow_face(p, up)
+        ph = held_phone(f, HERO, p, t, up)
         touch["hand_near"] = ph.grip()
     elif hand:
         touch["hand_near"] = hand
@@ -1476,13 +1653,25 @@ def s14(f):
     t = f.time()
     if i == 0:
         opened = ev(f, "he opens Maya")
+        row = (1150, 508)                                   # maya's row in the list
         if t < opened:
             chat_list(f, u, [("maya", "sunday lunch at mum's? 1 or 2?", True), ("Sam", "Seen 10:32", False),
                              ("friday crew", "jo: who's in friday?", True)])
+            go = win(t, opened - 0.8, opened - 0.2)
+            thumb(f, u, lerp(THUMB_REST, row, go), touching=go <= 0 or go >= 1, s=11.5)
         else:
             msg = "sorry!! saw it, got busy"
+            a, cps = ev(f, "he types 'sorry"), 16.0          # fast: a line he has typed before
             thread(f, u, "maya", [("sunday lunch at mum's?", False, 1.0), ("1 or 2?", False, 1.0), ("?", False, 1.0)],
-                   draft=typed(msg, t, ev(f, "he types 'sorry"), 10), cursor=blink(t))
+                   draft=typed(msg, t, a, cps), cursor=blink(t), keys=True)
+            end = a + len(msg) / cps
+            if t < a:
+                thumb(f, u, lerp(row, key_of(0), win(t, opened + 0.1, a)), touching=t < opened + 0.1, s=11.5)
+            elif t < end:
+                thumb(f, u, *typing_target(t, a, cps, int((t - a) * cps)), s=11.5)
+            else:                                           # he stops: the thumb comes off the glass, away from the words
+                k = key_of(len(msg))
+                thumb(f, u, lerp((k[0] + 14, k[1] - 26), (1300, 1190), win(t, end, end + 0.45)), touching=False, s=11.5)
         hud(f)
         return
     if i == 2:
@@ -1495,8 +1684,15 @@ def s14(f):
     cam(f, 920, 470, 3.2, u, push_of(f, i))
     with f.layer(1.0):
         kitchen(f)
-        expr = CAUGHT if i == 1 else blend(CAUGHT, QUIET, win(t, ev(f, "close: he looks") + 1.0, ev(f, "close: he looks") + 2.5))
-        kitchen_hero(f, t, expr, phone="held")
+        if i == 1:                                          # he stops: very still; he eases back from the phone
+            still = win(t, ts, ts + 1.6)
+            kitchen_hero(f, t, blend(CAUGHT, X(brow=0.5, raise_=0.4, lid=0.05, mouth=-0.2), still), phone="held",
+                         lean=0.12 - 0.10 * still, up=1.0 - 0.15 * still)
+        else:                                               # from his phone, up (the line, Maya's side), and back
+            lk = ev(f, "close: he looks")
+            away = win(t, lk + 0.4, lk + 0.8) * (1 - win(t, lk + 1.8, lk + 2.2))
+            kitchen_hero(f, t, blend(CAUGHT, QUIET, win(t, lk + 1.0, lk + 2.5)), phone="held",
+                         look=(1, 0.6 - 0.75 * away), up=1.0 - 0.3 * away)
     hud(f)
 
 

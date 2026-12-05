@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **batch 1 (s1-s4) built, director notes applied 2026-12-05**; next: batch 2 (s5-s14). Direction A, "one day, five places", picked at STOP A.
+Status: **batch 2 (s5-s14) built 2026-12-05**; next: batch 3 (s15-s18) after the director's batch 2 stop. Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -64,3 +64,14 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
   C.CAPTION_FONT and C.LINE_VOICE_SIZE (the line look tied the voices' size to captions; the double stays Plex 60).
 - Sam overlap (director: "Fix the Sam overlap"): the cafe door now stands LEFT of the window (as inside, s17); he
   reaches it before he is near Sam, who works at the far end, back turned; he walks on slowly after. qa s4 clean.
+
+## Batch 2 (s5-s14), director 2026-12-05: "Fix the Sam overlap and proceed to batch 2"
+- Thumbs in every insert (real rig, scale 11.5, the shoulder rides with the hand's height): double tap and zoom on
+  Sam's photo; drafts typed key by key, held delete, the press on send; tap the banner, 'y', stop; swipe Maya's '?'
+  away; tap her row, type the excuse. A plain keyboard shows while he types. The thumb reaches the right half only.
+- The excuse is typed at 16 cps so 'sorry!! saw it, got busy' stands whole for 0.9 s before the cut (at 10 cps it
+  finished on the cut frame and never read). Long drafts shrink to fit the input box.
+- Acting: s5 pull, drop (the phone lit), push shut, sit back; s6 drumming, glances, the hand drifts, stalls, goes,
+  the phone slides out, the other hand knocks the drawer shut; s9 leans back, hand behind his head, the screen dims,
+  snaps forward; s10 swivels his chair to the window, his back to her message; s14 freezes, eases back; looks up.
+- qa --scenes s5-s14 clean; batch exposure 0.183, darkest shot 0.102.
