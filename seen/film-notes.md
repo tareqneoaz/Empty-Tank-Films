@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **final render v1 2026-12-05** (build/seen.mp4, seen_phone.mp4), qa on the mp4 0 FAIL; next: the director watches on the phone. Direction A, "one day, five places", picked at STOP A.
+Status: **final render v2 2026-12-05** (build/seen.mp4, seen_phone.mp4), qa on the mp4 0 FAIL; next: the director watches on the phone. Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -107,3 +107,6 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
   Jo; the thread scrolls, so her reply, hidden behind the input bar since batch 3, now shows); the thesis card is a
   planned still; the mirror tick back with the pocket buzz; the s15 insert says what it does (push-in 4%).
 - Second render: qa all checks 0 FAIL (qa/final_qa.txt), one WARN (15/22 early sound changes jump 3 dB).
+- v2 (director: "Fix the Maya look, padlock pocket and cropped heads"): Maya has a dark bob and an olive top (she read
+  as him in a paler shirt); the pocket phone stands upright, lit (it read as a padlock); the 2:37 counter insert frames
+  from under the chins (y 548). qa on the mp4 0 FAIL, same one WARN. Before/after: qa/batch3/director_fixes.png.
