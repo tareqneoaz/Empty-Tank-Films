@@ -887,6 +887,13 @@ def s2(f):
         swing = 0.15 * math.sin(t * 6)
         Kit(hand[0], hand[1] + (Kit.H + 26), tilt=swing).draw(f.c, tools, notes)
         f.character(HERO, p, touch={"hand_far": hand})
+    ov = f.scene.get("title_overlay")                            # the intro: the title rides over the stairs, never stops
+    if ov:
+        tt = TT(f) - ov["t"]
+        a = clamp(tt / 0.25) * clamp((ov["dur"] - tt) / 0.4)
+        if a > 0:
+            f.c.drawRect(R(-2000, -2000, C.W + 4000, C.H + 4000), P(C.LINE_BG, 0.55 * a))
+            world.text(f.c, f.film.tl["title"], C.W / 2, C.H / 2 + 40, 140, a=a, align="center")
 
 
 def s3(f):
@@ -1601,7 +1608,46 @@ def s19(f):
         pool_of_light(f.c, (CRACK[0], CRACK[1] + 10), 220, C.FIRST_LIGHT, 0.3)
 
 
-SCENES = {f"s{k}": globals()[f"s{k}"] for k in range(1, 20)}
+def s20(f):
+    """The CTA end card: the patched pipe across the top, the open empty kit below with its three notes, gold; one drop
+    falls into the kit; the question and "Tell us in the comments." come from timeline.json; SUBSCRIBE lands and settles."""
+    t = f.time()
+    span = f.scene["end"] - f.scene["start"]
+    lands, button = ev(f, "end card: a drop") + 0.5, ev(f, "the subscribe button")
+    f.cam = Cam(cx=CRACK[0], cy=PIPE_Y + 247, zoom=1.7 + 0.05 * clamp(t / span))   # pipe near the top, kit at the foot
+    f.c.drawColor(world.col(C.LINE_BG))
+    kit_y = PIPE_Y + 557                                          # the kit's base, at the foot of the frame
+    with f.layer(1.0):
+        pool_of_light(f.c, (CRACK[0], PIPE_Y + 60), 520, C.FIRST_LIGHT, 0.18)
+        pool_of_light(f.c, (CRACK[0], kit_y - 80), 300, C.FIRST_LIGHT, 0.14)
+        for k in range(14):                                       # dust drifting in the light
+            dx = 900 * (((k * 0.618) % 1.0) - 0.5) + 12 * math.sin(t * 0.5 + k)
+            dy = PIPE_Y + 30 + 520 * ((((k * 0.377) % 1.0) + t * 0.025) % 1.0)
+            f.c.drawCircle(CRACK[0] + dx, dy, 2.2, P(C.FIRST_LIGHT, 0.45))
+        c = f.c
+        c.drawLine(CRACK[0] - 1200, PIPE_Y, CRACK[0] + 1200, PIPE_Y, P(C.LINE_INK, stroke=22))
+        c.drawLine(CRACK[0] - 1200, PIPE_Y, CRACK[0] + 1200, PIPE_Y, P(C.LINE_PROP, stroke=16))
+        patch(c)
+        Kit(CRACK[0], kit_y, open_=1.0).draw(c, [], 3, wet=0.6)
+        top = CRACK[1] + 22
+        if t < lands:                                             # one drop, into the kit
+            drop(c, CRACK[0], top + (kit_y - 60 - top) * win(t, lands - 0.5, lands), 8, P(C.FIRST_LIGHT))
+        else:                                                     # the next one swells on the cloth, wobbling
+            sw = win(t, lands + 0.4, span)
+            drop(c, CRACK[0] + 1.5 * math.sin(t * 5), top + 3 * sw + 1.5 * math.sin(t * 3.1), 3 + 5 * sw,
+                 P(C.FIRST_LIGHT))
+    u = win(t, button, button + 0.35)
+    if u > 0:                                                     # SUBSCRIBE lands and settles
+        k = 1.0 + 0.12 * (1 - u) + 0.03 * math.sin(t * 2.4) * u
+        f.c.save()
+        f.c.translate(960, 714)
+        f.c.scale(k, k)
+        f.c.drawRoundRect(R(-210, -50, 420, 100), 50, 50, P(C.DEMON_GLOW, u))
+        world.text(f.c, "SUBSCRIBE", 0, 19, 54, h=C.LINE_TEXT, a=u, align="center")
+        f.c.restore()
+
+
+SCENES = {f"s{k}": globals()[f"s{k}"] for k in range(1, 21)}
 
 
 def VFOCUS(T):

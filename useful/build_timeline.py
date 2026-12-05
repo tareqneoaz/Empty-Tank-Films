@@ -26,7 +26,8 @@ def S(id, start, end, act, env, loc, beat, link, light, temp, bright, emo, inten
                 device_state=device, open_loop=open_loop, closes_loop=closes,
                 new_info_events=[dict(t=t, what=w) for t, w in events],
                 audio_interrupts=[dict(t=t, what=w) for t, w in interrupts],
-                cues=list(cues), captions=[dict(t=c[0], dur=c[1], text=c[2], **({'y': c[3]} if len(c) > 3 else {})) for c in captions],
+                cues=list(cues), captions=[dict(t=c[0], dur=c[1], text=c[2], **(({'y': c[3]} if not isinstance(c[3], dict) else c[3]) if len(c) > 3 else {}))
+                          for c in captions],
                 villain_lines=[dict(t=t, dur=d, text=x, voice=False) for t, d, x in villain],
                 music_role=music, retention_role=role, share_moment=share, comment_moment=comment,
                 accent_allowed=list(accent), ambience=list(ambience), props=list(props),
@@ -338,7 +339,21 @@ scenes = [
       music="full", role="mirror", props=["pipe", "cloth", "toolkit"], ambience=["birdsong", "room_tone"],
       shots=[sh(168.0, "close", "his hands, the pipe, the kit below", "push-in 3%", "the final image"),
              sh(172.0, "wide", "the room, gold", "pull-out 4%", "the thesis over it")]),
+    S("s20", 180.0, 186.0, 4, "endcard", "end card: the patched pipe over the open kit",
+      "End card (the CTA): the cloth-wrapped pipe across the top, the open empty kit with its three notes below, gold. "
+      "One drop falls into the kit. The question, 'Tell us in the comments.', the SUBSCRIBE button lands and settles.",
+      "therefore", "first light (gold)", "warm", 5, "open", 5,
+      "the empty kit under the patched pipe", None, None,
+      [(180.0, "end card: a drop falls into the kit"), (180.6, "end card: the question"),
+       (181.9, "tell us in the comments"), (182.9, "the subscribe button")],
+      [(180.5, "the drop lands in the kit"), (182.9, "the button")],
+      [cue(180.5, "drip", 0.7), cue(182.9, "click", 0.45)],
+      captions=[(180.6, 5.2, "What's your", dict(y=350, size=96)), (180.6, 5.2, "dripping pipe?", dict(y=470, size=96)),
+                (181.9, 3.9, "Tell us in the comments.", dict(y=600))],
+      music="full", role="cta", props=["pipe", "cloth", "toolkit"], ambience=["birdsong", "room_tone"], comment=True,
+      shots=[sh(180.0, "wide", "the patched pipe over the open kit", "slow push-in 3%", "end card")]),
 ]
+scenes[1]["title_overlay"] = dict(t=10.0, dur=2.0)          # the intro: the title rides over the stairs, the film never stops
 
 tl = dict(
     title="USEFUL", film_id="useful", look="line", fps=30, gamma=0.82, grain=0.0, boil=False, silent_film=True,
@@ -352,7 +367,7 @@ tl = dict(
     hook_type="the device in second one: a drop on his head under the crack, and he bolts with a full toolkit",
     loop_or_bridge=dict(type="mirror", note="Opening: a drip lands on his head and he runs. End: the last drop lands "
                                             "in his empty toolkit and he stays."),
-    total_seconds=180.0, biggest_hit=123.0,
+    total_seconds=186.0, biggest_hit=123.0,
     attempts=[
         dict(t=27.0, what="a mug under the drip", fails_how="the mug fills and the water runs along the pipe to the desk"),
         dict(t=39.0, what="he kneels to close the shut-off valve",

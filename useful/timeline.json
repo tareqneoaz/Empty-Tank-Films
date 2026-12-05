@@ -23,7 +23,7 @@
   "type": "mirror",
   "note": "Opening: a drip lands on his head and he runs. End: the last drop lands in his empty toolkit and he stays."
  },
- "total_seconds": 180.0,
+ "total_seconds": 186.0,
  "biggest_hit": 123.0,
  "attempts": [
   {
@@ -335,7 +335,11 @@
      "move": "push-in 3%",
      "note": "he leans over the rail toward the sound"
     }
-   ]
+   ],
+   "title_overlay": {
+    "t": 10.0,
+    "dur": 2.0
+   }
   },
   {
    "id": "s3",
@@ -2613,6 +2617,115 @@
      "angle": "the room, gold",
      "move": "pull-out 4%",
      "note": "the thesis over it"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "start": 180.0,
+   "end": 186.0,
+   "act": 4,
+   "environment": "endcard",
+   "location": "end card: the patched pipe over the open kit",
+   "beat": "End card (the CTA): the cloth-wrapped pipe across the top, the open empty kit with its three notes below, gold. One drop falls into the kit. The question, 'Tell us in the comments.', the SUBSCRIBE button lands and settles.",
+   "link": "therefore",
+   "light_source": "first light (gold)",
+   "colour_temp": "warm",
+   "brightness": 5,
+   "emotion": "open",
+   "emotion_intensity": 5,
+   "device_state": "the empty kit under the patched pipe",
+   "open_loop": null,
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 180.0,
+     "what": "end card: a drop falls into the kit"
+    },
+    {
+     "t": 180.6,
+     "what": "end card: the question"
+    },
+    {
+     "t": 181.9,
+     "what": "tell us in the comments"
+    },
+    {
+     "t": 182.9,
+     "what": "the subscribe button"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 180.5,
+     "what": "the drop lands in the kit"
+    },
+    {
+     "t": 182.9,
+     "what": "the button"
+    }
+   ],
+   "cues": [
+    {
+     "id": "drip_180_5",
+     "t": 180.5,
+     "sfx": "drip",
+     "gain": 0.7
+    },
+    {
+     "id": "click_182_9",
+     "t": 182.9,
+     "sfx": "click",
+     "gain": 0.45
+    }
+   ],
+   "captions": [
+    {
+     "t": 180.6,
+     "dur": 5.2,
+     "text": "What's your",
+     "y": 350,
+     "size": 96
+    },
+    {
+     "t": 180.6,
+     "dur": 5.2,
+     "text": "dripping pipe?",
+     "y": 470,
+     "size": 96
+    },
+    {
+     "t": 181.9,
+     "dur": 3.9,
+     "text": "Tell us in the comments.",
+     "y": 600
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "full",
+   "retention_role": "cta",
+   "share_moment": false,
+   "comment_moment": true,
+   "accent_allowed": [],
+   "ambience": [
+    "birdsong",
+    "room_tone"
+   ],
+   "props": [
+    "pipe",
+    "cloth",
+    "toolkit"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 180.0,
+     "size": "wide",
+     "angle": "the patched pipe over the open kit",
+     "move": "slow push-in 3%",
+     "note": "end card"
     }
    ]
   }
