@@ -229,7 +229,17 @@ class Double(TeeHero):
 HERO = TeeHero()
 GHOST = Double()
 SAM = TeeHero("sam", tee=C.LINE_COAT)
-MAYA = TeeHero("maya", tee=C.LINE_BOAT)        # his sister: light blue-grey (never cyan, crimson or gold)
+class Sister(TeeHero):
+    """Maya: the same stick build, her own silhouette: a dark bob and an olive top (his is blue), so the split at the
+    turn reads as two people at a glance."""
+
+    def _curl(self, pen, head, r, f, sway, key, ink):
+        super()._curl(pen, head, r, f, sway, key, ink)
+        if not (self._sil or getattr(self, "_silpass", False)):
+            Character._hair(self, pen, head, r, f, key, C.LINE_HAIR, C.STICK_CONTOUR)
+
+
+MAYA = Sister("maya", tee=C.AIF_JOSS)          # his sister: muted olive (never cyan, crimson or gold)
 
 # ----------------------------------------------------------------- expressions
 EYE = dict(brow=0.0, raise_=0.0, lid=0.05, mouth=0.0, open=0.0, bags=0.0, slump=0.0)
@@ -1898,7 +1908,7 @@ def s18(f):
     if i == 3:
         f.c.drawColor(world.col(C.LINE_BG))
         return
-    cam(f, {0: 1060, 1: 960, 2: 1180}[i], {0: 520, 1: 640, 2: 450}[i], {0: 1.9, 1: 3.0, 2: 3.4}[i], u, push_of(f, i))
+    cam(f, {0: 1060, 1: 960, 2: 1180}[i], {0: 520, 1: 728, 2: 450}[i], {0: 1.9, 1: 3.0, 2: 3.4}[i], u, push_of(f, i))   # the insert: top at y 548, under the chins (537)
     with f.layer(1.0):
         cafe_room(f, 0.0)
         blink_s = 1.0 if (t % 3.1) < 0.12 else 0.0              # Sam: only a blink. Nothing to read.
@@ -1930,12 +1940,10 @@ def s18(f):
                 g = P(C.SCREEN_GLOW, al * a, blur=bl * sc)
                 g.setBlendMode(skia.BlendMode.kScreen)
                 f.c.drawCircle(px, py - 10 * sc, rad * sc, g)
-            top = R(px - 11 * sc + jx, py - 24 * sc, 22 * sc, 28 * sc)    # the phone's top edge, out of the pocket
-            f.c.drawRoundRect(top, 4 * sc, 4 * sc, P(C.LINE_FILL))
-            f.c.drawRoundRect(R(px - 8 * sc + jx, py - 21 * sc, 16 * sc, 25 * sc), 2 * sc, 2 * sc, P(lit, 0.55 + 0.45 * a))
-            f.c.drawRoundRect(top, 4 * sc, 4 * sc, P(C.STICK_CONTOUR, stroke=2 * sc))
-            f.c.drawRect(R(px - 15 * sc, py + 1 * sc, 30 * sc, 6 * sc), P(C.LINE_SMUDGE))      # the pocket's mouth
-            f.c.drawLine(px - 15 * sc, py + 1 * sc, px + 15 * sc, py + 1 * sc, P(C.STICK_CONTOUR, stroke=2 * sc))
+            ph_r = R(px - 7 * sc + jx, py - 26 * sc, 14 * sc, 26 * sc)      # the phone, upright, half out of the pocket
+            f.c.drawRoundRect(ph_r, 2.5 * sc, 2.5 * sc, P(lit, 0.6 + 0.4 * a))   # its lit screen, edge to edge
+            f.c.drawRoundRect(ph_r, 2.5 * sc, 2.5 * sc, P(C.STICK_CONTOUR, stroke=1.4 * sc))
+            f.c.drawLine(px - 14 * sc, py, px + 14 * sc, py, P(C.STICK_CONTOUR, stroke=1.6 * sc))   # the pocket's mouth
     hud(f)
 
 
