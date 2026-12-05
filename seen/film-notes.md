@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **sound (step 6) done 2026-12-05**; next: the final render (step 7), then the director watches on the phone. Direction A, "one day, five places", picked at STOP A.
+Status: **final render v1 2026-12-05** (build/seen.mp4, seen_phone.mp4), qa on the mp4 0 FAIL; next: the director watches on the phone. Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -100,3 +100,10 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
   card), one low D bell under the thesis.
 - Phone clicks/ticks in the first minute raised to 0.95 so they read over the beds. qa --audio clean: -15.0 LUFS,
   -1.6 dBTP, scenes within 0.4 dB, sync 0 ms. WARN: 15/22 early changes jump 3 dB (the rest are 40 ms clicks).
+
+## Final render (step 7)
+- First render failed 5 checks on the file, fixed at the cause: s12 the stat card hid the planned glow (now it reads
+  2.4 s and the room comes back); s15 1.4 s of nothing between send and reply (her typing dots; the thumb goes on to
+  Jo; the thread scrolls, so her reply, hidden behind the input bar since batch 3, now shows); the thesis card is a
+  planned still; the mirror tick back with the pocket buzz; the s15 insert says what it does (push-in 4%).
+- Second render: qa all checks 0 FAIL (qa/final_qa.txt), one WARN (15/22 early sound changes jump 3 dB).
