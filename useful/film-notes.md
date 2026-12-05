@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: STOP B passed (director: "yes" to every pre-mortem fix, including the valve ending). Next: step 4, style frames + animatic. Director picked **B, no HUD, no villain figure**.
+Status: STOP C (step 4 done: blocking scenes.py, score, animatic + 30 fps preview, qa 0 FAIL, panel). Waiting on the director. Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -88,3 +88,15 @@ float away; s9+s10 and s12+s13 merged (19 scenes), each return home a new damage
 belt frees his hands, he turns back from the door and turns the valve in the gold; CLOSED, STORM shop in s7; drawings
 planted in s1, pushed aside in s5; s1 tool-to-fault match-cuts; habit line escalates; toolbox_scrape; F4/F5 reworked.
 qa --animatic: 0 FAIL. Peak still starts at 68 % (passes on its span).
+
+## Step 4: style frames, animatic, panel (STOP C)
+Style frames (qa/stopc/): hook 0.18 s (the drop over his head, now drawn in front of him), turn 128 s, payoff 160 s.
+qa --animatic and qa on preview_film.mp4: 0 FAIL (WARN 18: 13/20 sound changes jump 3 dB+).
+Staging change to flag: at the burst the valve is not "stuck": it is out of reach while both hands hold the pipe
+(timeline text changed); the belt in s16 frees a hand. Kit sits on the desk (KIT_LEFT) in s13-s15.
+Panel (contact sheets + captions only), confirmed by my frame check (qa/stopc/panel_check.png):
+- dead middle 65-80 s: legs-only crop at 65, the notes insert twice (70, 75), an empty pipe shot at 80;
+- burst muddied: empty doorway at 125, abstract floating notes at 136, head cut at 152;
+- the three faults (crack, joint, valve) not readable in s1; the 163 s gold-pool insert reads as a vague oval;
+- errand hand-offs only in wides; how he fixes it with an empty kit is unclear (the belt/cloth reads small).
+- Panel asked for a visible crimson TOMORROW-ME: rejected, the director chose no villain figure.
