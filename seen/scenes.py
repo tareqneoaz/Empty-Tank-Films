@@ -326,6 +326,40 @@ class Phone:
         c.restore()
 
 
+class Jacket:
+    """His jacket, hanging from its collar (on the hook, over his shoulder, on the chair back). Grip 'collar'."""
+
+    def __init__(self, collar, sway=0.0):
+        self.c, self.sway = collar, sway
+
+    def grip(self, name="collar"):
+        return self.c
+
+    def draw(self, c):
+        x, y = self.c
+        dx = 10 * self.sway
+        body = skia.Path()
+        body.moveTo(x - 20, y)
+        body.lineTo(x + 20, y)
+        body.lineTo(x + 34 + dx, y + 124)
+        body.lineTo(x - 34 + dx, y + 124)
+        body.close()
+        c.drawPath(body, P(C.LINE_SMUDGE))                                       # mid grey: reads on the dark
+        c.drawPath(body, P(C.STICK_CONTOUR, stroke=2.5))
+        c.drawLine(x, y + 6, x + dx * 0.5, y + 124, P(C.LINE_INK, 0.7, stroke=2))      # the open front
+        for side in (-1, 1):                                                        # sleeves hanging
+            c.drawLine(x + side * 22, y + 8, x + side * 30 + dx, y + 112, P(C.LINE_INK, 0.6, stroke=2))
+
+
+def carry_point(fig, p, t):
+    """Where his far hand holds the jacket over his shoulder (it hangs down his back)."""
+    k = fig.skeleton(p, t)
+    return (k["sh"][0] - k["f"] * 16, k["sh"][1] - 8)
+
+
+HOOK = (1200, 470)
+
+
 def held_phone(f, fig, p, t, up=1.0, lit=1.0, from_pt=None):
     """The phone in his hand: up 1 = raised and looked at, 0 = down by the hip (or at from_pt, where he picks it
     up). Returns the phone."""
@@ -526,8 +560,7 @@ def bedroom(f, day=0.6):
     lined(c, R(wx - 14, wy + wh, ww + 28, 14), r=4)
     lined(c, R(1240, 360, 150, 500), r=6)                       # the door
     c.drawCircle(1262, 620, 7, P(C.LINE_INK))
-    lined(c, R(1120, 400, 70, 22), r=6, fill=C.LINE_CLOTH)      # the jacket on its hook
-    c.drawLine(1155, 400, 1155, 380, P(C.LINE_INK, stroke=3))
+    c.drawLine(HOOK[0], HOOK[1] - 4, HOOK[0], HOOK[1] - 26, P(C.LINE_INK, stroke=3))   # the hook
     lined(c, R(262, 560, 30, 300), r=12)
     lined(c, R(272, 742, 640, 58), r=10)
     for x in (290, 890):
@@ -579,12 +612,12 @@ def rider(f, hip, t, facing=1):
     p = sit_pose(hip, t + hip[0], NEUTRAL, facing=facing)
     c = f.c
     box = rig._figure_bounds(p).makeOutset(30, 30)
-    c.saveLayer(box, skia.Paint(Alphaf=0.55))
+    c.saveLayer(box, skia.Paint(Alphaf=0.35))
     HERO._sil = True
     Character.draw(HERO, f.pen, p, t, silhouette=True, key="rider")
     HERO._sil = False
     c.clipRect(box)
-    c.drawColor(world.col(C.LINE_PROP), skia.BlendMode.kSrcIn)
+    c.drawColor(world.col(C.LINE_PROP_PANEL), skia.BlendMode.kSrcIn)
     c.restore()
 
 
@@ -600,7 +633,6 @@ def cafe_front(f, t):
     pool_of_light(c, (1000, 560), 760, C.LAMP_LIGHT, 0.20)
     floor(c, C.LINE_FILL, C.LINE_PROP)
     lined(c, R(700, 260, 760, 600), r=6)                        # the facade
-    world.text(c, "CAFE", 1080, 330, 54, h=C.LINE_INK, align="center")
     x, y, w, h = CAFE_WIN
     c.drawRect(R(x, y, w, h), P(C.mix(C.LINE_FILL, C.LAMP_LIGHT, 0.10)))
     c.save()
@@ -609,14 +641,15 @@ def cafe_front(f, t):
     cx, cy, cw, ch = COUNTER_OUT
     for k in range(3):
         lined(c, R(cx + 40 + k * 70, cy - 46, 40, 46), r=6, fill=C.LINE_PROP)
-    p = stand_pose(1080, t, NEUTRAL, lean=0.12, facing=-1, look=(-1, 0.6))
-    wipe = (1000 + 30 * math.sin(t * 2.4), cy - rig.HAND - 1)
-    f.character(SAM, p, touch={"hand_near": wipe, "hand_far": (1050, cy - rig.HAND - 1)})
+    p = stand_pose(880, t, NEUTRAL, lean=0.14, facing=1, look=(1, 0.6))
+    wipe = (965 + 30 * math.sin(t * 2.4), cy - rig.HAND - 1)
+    f.character(SAM, p, touch={"hand_near": wipe, "hand_far": (930, cy - rig.HAND - 1)})
     lined(c, R(cx, cy, cw, ch), r=4)                          # the counter, in front of Sam
     # no f.solid here: the counter stands behind the glass, out of reach of anyone on the street
     c.restore()
     c.drawRect(R(x, y, w, h), P(C.LINE_INK, stroke=4))
     c.drawLine(x, y + h / 2, x + w, y + h / 2, P(C.LINE_INK, 0.3, stroke=2))
+    world.text(c, "CAFE", x + 30, y + h - 24, 40, h=C.LINE_INK, a=0.8)                # lettering on the glass
     dx, dy, dw, dh = DOOR
     lined(c, R(dx, dy, dw, dh), r=4, fill=C.mix(C.LINE_FILL, C.LAMP_LIGHT, 0.06))
     c.drawRect(R(dx + 20, dy + 30, dw - 40, 180), P(C.LINE_INK, 0.6, stroke=2))
@@ -662,6 +695,7 @@ def office(f, drawer_open=0.0, phone_in_drawer=False, dusk=0.0):
     lined(c, R(MUG[0] - 18, MUG[1], 36, 30), r=6, fill=C.LINE_PROP)
     lined(c, R(OFFICE_HIP[0] - 70, OFFICE_HIP[1] + 6, 120, 20), r=6, fill=C.LINE_FILL_COOL)   # chair
     lined(c, R(OFFICE_HIP[0] - 86, OFFICE_HIP[1] - 170, 22, 190), r=8, fill=C.LINE_FILL_COOL)
+    Jacket((OFFICE_HIP[0] - 75, OFFICE_HIP[1] - 168)).draw(c)                # his jacket on the chair back
     c.drawLine(OFFICE_HIP[0] - 10, OFFICE_HIP[1] + 26, OFFICE_HIP[0] - 10, FLOOR, P(C.LINE_INK, stroke=5))
     f.solid("desk", (x, y, w, h))
     f.solid("drawer unit", (dx, dy, dw, dh) if drawer_open < 0.1 else (dx, dy + 90, dw, dh - 90))
@@ -772,7 +806,8 @@ def counter_top(x):
 
 
 def s1(f):
-    """8:01. He sends 'coffee later?'; Delivered; Seen 8:02; a small smile; the screen locks; the double."""
+    """8:01. He sends 'coffee later?'; Delivered; Seen 8:02; a small smile; he lowers the phone, snaps it back up;
+    nothing; the screen locks; the double in the black glass."""
     i, ts, u = shot(f)
     t = f.time()
     if i == 0:
@@ -785,13 +820,16 @@ def s1(f):
         with f.layer(1.0):
             bedroom(f)
             again = ev(f, "he looks again")
-            expr = blend(HOPE, PUZZLED, win(t, again, again + 0.5))
-            p = phone_glow_face(bed_pose(t, 1.0, expr), 1.0)
-            ph = held_phone(f, HERO, p, t, 1.0)
+            # acting: the smile; the phone sinks to his chest (he lets it go) ... and snaps back up: a check
+            up = 1.0 - 0.75 * win(t, again - 1.3, again - 0.8) + 0.75 * win(t, again - 0.12, again + 0.08)
+            expr = blend(blend(HOPE, LIGHT, win(t, again - 1.3, again - 0.8)), PUZZLED, win(t, again, again + 0.4))
+            p = phone_glow_face(bed_pose(t, 1.0, expr), up)
+            p.head_tilt += 0.06 * win(t, again + 0.3, again + 0.9)          # the small tilt: why nothing?
+            ph = held_phone(f, HERO, p, t, up)
             f.character(HERO, p, touch={"hand_near": ph.grip()})
     else:
         lock = ev(f, "the screen locks")
-        form = win(t, lock + 0.2, lock + 0.7)
+        form = win(t, lock - 0.1, lock + 0.2)
         hp = Pose(hip=(880, 1420), facing=1, lean=0.0, expr=blend(PUZZLED, FLAT, form), look=(0.2, 0.0), scale=3.2)
         gp = Pose(hip=(1170, 1290), facing=-1, lean=0.12, expr="neutral", look=(-1, 0.1), scale=2.6)
         black_glass(f, u, [(HERO, hp, 0.55), (GHOST, gp, 0.9 * form)])
@@ -799,7 +837,8 @@ def s1(f):
 
 
 def s2(f):
-    """He dresses between checks; the group chat buzzes; he reads it and pockets it: later."""
+    """He gets ready between checks: walks to the hook checking, lifts his jacket over his shoulder, checks again;
+    the group chat buzzes; he reads it, pockets the phone (later); at the door he checks again."""
     i, ts, u = shot(f)
     t = f.time()
     if i == 1:
@@ -807,25 +846,38 @@ def s2(f):
                stamp_txt="Read", stamp_a=win(t, ev(f, "he reads Jo") - 0.8, ev(f, "he reads Jo") - 0.4))
         hud(f)
         return
-    cam(f, 760, 580 if i == 0 else 500, 1.25 if i == 0 else 1.9, u, push_of(f, i) or 0.02)
+    one, two, read, three = ev(f, "check one"), ev(f, "check two"), ev(f, "he reads Jo"), ev(f, "check three")
+    grab, lift = two - 1.0, two - 0.5                       # the far hand takes the jacket, then lifts it over
+    x = 560 + 550 * win(t, 0.0, grab - 0.2) + 70 * win(t, three + 0.3, three + 1.6)
+    walking = 1.0 if (t < grab - 0.2 or three + 0.3 < t < three + 1.6) else 0.0
+    cam(f, 760 if i == 0 else x - 40, 580 if i == 0 else 500, 1.25 if i == 0 else 1.9, u, push_of(f, i) or 0.02)
     with f.layer(1.0):
         bedroom(f)
-        x = 640 + 300 * win(t, 0.0, 3.0)
-        checks = [ev(f, "check one"), ev(f, "check two"), ev(f, "he reads Jo"), ev(f, "check three")]
-        up = max(win(t, c0, c0 + 0.3) * (1 - win(t, c0 + 1.0, c0 + 1.3)) for c0 in checks)
-        pocketed = win(t, ev(f, "he reads Jo") + 1.0, ev(f, "he reads Jo") + 1.4) * (1 - win(t, checks[3], checks[3] + 0.2))
-        p = stand_pose(x, t, blend(LIGHT, NEUTRAL, up), walk=1.0 if t < 3.0 else 0.0)
+        up = max(win(t, c0, c0 + 0.3) * (1 - win(t, c0 + 1.0, c0 + 1.3)) for c0 in (one, two, read, three))
+        pocketed = win(t, read + 1.0, read + 1.4) * (1 - win(t, three, three + 0.2))
+        p = stand_pose(x, t, blend(LIGHT, NEUTRAL, up), walk=walking)
         phone_glow_face(p, up)
+        touch = {}
+        if t < grab:                                        # the jacket on its hook
+            jk = Jacket(HOOK)
+        elif t < lift:                                      # his hand on the collar
+            jk = Jacket(HOOK)
+            touch["hand_far"] = jk.grip()
+        else:                                               # up and over his shoulder
+            jk = Jacket(lerp(HOOK, carry_point(HERO, p, t), win(t, lift, lift + 0.45)), sway=math.sin(t * 3) * 0.3)
+            touch["hand_far"] = jk.grip()
+        jk.draw(f.c)
         if pocketed > 0.5:
-            f.character(HERO, p, touch={"hand_near": pocket(HERO, p, t)})
+            touch["hand_near"] = pocket(HERO, p, t)
         else:
-            ph = held_phone(f, HERO, p, t, up)
-            f.character(HERO, p, touch={"hand_near": ph.grip()})
+            ph = held_phone(f, HERO, p, t, up, from_pt=pocket(HERO, p, t) if t > read + 1.4 else None)
+            touch["hand_near"] = ph.grip()
+        f.character(HERO, p, touch=touch)
     hud(f)
 
 
 def s3(f):
-    """The bus. Checks; Sam 'online', not typing; faster checks; he looks up late."""
+    """The bus. Checks; Sam 'online', not typing; faster checks; the brakes throw him forward; he looks up late."""
     i, ts, u = shot(f)
     t = f.time()
     if i == 1:
@@ -835,25 +887,29 @@ def s3(f):
     zoom = {0: 1.3, 2: 3.0, 3: 2.0}[i]
     cy = {0: 560, 2: 420, 3: 500}[i]
     brake = ev(f, "the bus brakes")
+    jolt = math.exp(-4 * (t - brake)) * math.sin(min(math.pi, (t - brake) * 9)) if t > brake else 0.0
     cam(f, 760 if i else 900, cy, zoom, u, push_of(f, i) or 0.02, shake=6 * math.exp(-5 * max(0, t - brake)) if t > brake else 0)
     with f.layer(1.0):
         bus(f, 0.0, speed=1.0 - 0.8 * win(t, brake, brake + 0.6))
         rider(f, (1130, 688), t)
         rider(f, (300, 688), t)
         fast = win(t, ev(f, "checks six"), ev(f, "checks six") + 0.3)
-        p = sit_pose(SEAT_HIP, t, blend(PUZZLED, X(brow=0.5, raise_=0.4, lid=0.0), fast), lean=0.10)
-        phone_glow_face(p, 1.0 - win(t, brake, brake + 0.4))
-        tap = 0.08 * math.sin(t * 14) * fast
-        ph = held_phone(f, HERO, p, t, 1.0 - 0.6 * win(t, brake, brake + 0.4) + tap)
+        late = win(t, brake + 0.35, brake + 0.7)            # he looks up, late: where is he?
+        p = sit_pose(SEAT_HIP, t, blend(blend(PUZZLED, X(brow=0.5, raise_=0.4, lid=0.0), fast), CAUGHT, late),
+                     lean=0.10 + 0.28 * jolt, look=(1, 0.8 * (1 - late) - 0.3 * late))
+        p.screen_glow = 0.6 * (1 - late)
+        tap = 0.08 * math.sin(t * 14) * fast * (1 - late)
+        ph = held_phone(f, HERO, p, t, 1.0 - 0.6 * late + tap)
         f.character(HERO, p, touch={"hand_near": ph.grip()})
     hud(f)
 
 
 def s4(f):
-    """He walks past the cafe; Sam inside; his hand lifts toward the handle; stops; he walks on, phone out."""
+    """He walks past the cafe, the jacket over his shoulder; Sam inside; his hand lifts toward the handle; stops 2 cm
+    short; the same hand goes to his pocket and comes back with the phone; he walks on, reading."""
     i, ts, u = shot(f)
     t = f.time()
-    slow, lift, stop = ev(f, "he slows"), ev(f, "his hand lifts"), ev(f, "the hand stops")
+    slow, lift, stop, out = ev(f, "he slows"), ev(f, "his hand lifts"), ev(f, "the hand stops"), ev(f, "phone out")
     if t < slow:
         x = 300 + 860 * (t / slow)
     elif t < stop:
@@ -866,19 +922,32 @@ def s4(f):
     cam(f, camx, {0: 560, 1: 600, 2: 560}[i], zoom, u, push_of(f, i))
     with f.layer(1.0):
         cafe_front(f, t)
-        reach = win(t, lift, lift + 0.8) * (1 - win(t, stop, stop + 0.5))
-        p = stand_pose(x, t, blend(NERVY, FLAT, win(t, stop, stop + 0.6)), walk=walking, look=(1, -0.1 + 0.4 * reach))
-        out_phone = win(t, ev(f, "phone out") - 0.3, ev(f, "phone out"))
-        if out_phone > 0:
-            phone_glow_face(p, out_phone)
-            ph = held_phone(f, HERO, p, t, out_phone)
-            f.character(HERO, p, touch={"hand_near": ph.grip()})
+        reach = win(t, lift, lift + 0.8) * (1 - win(t, stop, stop + 0.4))
+        tremble = 3 * math.sin(t * 31) * win(t, lift + 0.8, stop) * (1 - win(t, stop, stop + 0.1))
+        towards = win(t, slow - 0.4, slow + 0.2) * (1 - win(t, stop + 0.3, stop + 0.8))   # he looks in at Sam
+        p = stand_pose(x, t, blend(NERVY, FLAT, win(t, stop, stop + 0.6)), walk=walking,
+                       look=(1, -0.1 + 0.4 * reach - 0.25 * towards))
+        p.head_tilt = -0.06 * towards
+        jk = Jacket(carry_point(HERO, p, t), sway=math.sin(t * 6) * 0.4 * walking)
+        jk.draw(f.c)
+        touch = {"hand_far": jk.grip()}
+        pk = pocket(HERO, p, t)
+        if t >= out - 0.3:                                  # the phone, up out of the pocket
+            rise = win(t, out - 0.3, out + 0.2)
+            phone_glow_face(p, rise)
+            ph = held_phone(f, HERO, p, t, rise, from_pt=pk)
+            touch["hand_near"] = ph.grip()
+        elif t >= out - 0.7:                                # the hand goes into the pocket
+            touch["hand_near"] = pk
         else:
             short = (HANDLE[0] - 26, HANDLE[1] + 6)            # stops 2 cm short of the handle: never touches
             k = HERO.skeleton(p, t)
             rest = (k["sh"][0] + 22, k["hip"][1] + 6)
-            p.hand_near = lerp(rest, within_reach(HERO, p, t, short), reach)
-            f.character(HERO, p)
+            to_pocket = win(t, stop + 0.4, out - 0.7)
+            hand = lerp(rest, within_reach(HERO, p, t, short), reach)
+            hand = (hand[0], hand[1] + tremble)
+            p.hand_near = lerp(hand, pk, to_pocket)
+        f.character(HERO, p, touch=touch)
     hud(f)
 
 
