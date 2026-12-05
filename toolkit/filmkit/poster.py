@@ -15,6 +15,16 @@ from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 from . import config as C
 
 HEAD_FONT = Path("C:/Windows/Fonts/BRLNSDB.TTF")     # Berlin Sans FB Demi Bold, read from Windows (never copied)
+STAND_IN = Path("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf")   # previews off Windows only
+
+
+def head_font():
+    """The headline typeface: Berlin Sans on the production machine; elsewhere a fat stand-in, said out loud."""
+    if HEAD_FONT.exists():
+        return skia.Typeface.MakeFromFile(str(HEAD_FONT))
+    print(f"NOTE: {HEAD_FONT} not found: headline drawn in a stand-in font; re-run on Windows for the real one")
+    return skia.Typeface.MakeFromFile(str(STAND_IN)) if STAND_IN.exists() else skia.Typeface("sans-serif",
+                                                                                              skia.FontStyle.Bold())
 
 
 def col(h, a=1.0):
@@ -86,7 +96,7 @@ def headline(im, text_):
     W, H = im.size
     rnd = random.Random(text_)
     text_ = text_.upper()
-    tf = skia.Typeface.MakeFromFile(str(HEAD_FONT))
+    tf = head_font()
     size = 200.0
     while True:
         f = skia.Font(tf, size)

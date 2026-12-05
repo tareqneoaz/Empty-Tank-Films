@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **final render v2 2026-12-05** (build/seen.mp4, seen_phone.mp4), qa on the mp4 0 FAIL; next: the director watches on the phone. Direction A, "one day, five places", picked at STOP A.
+Status: **approved 2026-12-05** (v3, build/seen.mp4, seen_phone.mp4), qa on the mp4 0 FAIL; publish pack in publish/. Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -125,3 +125,9 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
 - Checked on the final file's frame log: 112 thumb touch-downs, 108 sounded within 1 frame. The 4 silent ones are rests
   (thumb held 0.77 s+); the one press with no touch-down is s15's held backspace (thumb already down at the cut).
   qa on the mp4: 0 FAIL, 1 WARN (18: 11/20 changes jump 3 dB). v3 sent to the director.
+
+## Publish pack (2026-12-05, after the director approved v3)
+- thumbnails.py: T1 SEEN. (main), T2 ONLINE., T3 BUSY? (the double). The phone held up to us, Seen 8:02, nothing under
+  it; never the twist. Headline font is Berlin Sans from Windows: re-run thumbnails.py there (here a stand-in).
+- publish/text.md: title "SEEN. | Why Being Left on Read Feels So Personal" (seed); alt A "...Hurts" is the
+  search-matched phrase (8.2k/mo, +99%). End screen: last 5 s only, along the bottom, under the thesis.
