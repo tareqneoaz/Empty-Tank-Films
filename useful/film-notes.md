@@ -127,3 +127,8 @@ out at chest height; the napkin carried from their chest to the lid. s8: finger 
 cutout clear. s10: latch shot is a close of both men at the neighbour's lock plate (caption moved low); the LIFESAVER
 note carried into the lid. s11: close reframed on his whole figure; the torn page hangs soaked in front of him, half
 left on the desk. s12: a lighter towel; kneeling, he wrings it between his fists.
+10 caption moved to 86.4-88.4 s so it clears their hands in the latch close. qa --scenes s5-s15: 0 FAIL.
+Rubric (clarity/acting/staging/continuity): s5 4/4/4/4, s6 4/4/4/4, s7 4/4/4/4, s8 4/4/4/4, s9 4/4/4/4,
+s10 4/4/4/4, s11 4/4/4/4, s12 4/4/4/4, s13-s14 4/4/4/4 (short bridges), s15 4/4/4/4. Weakest: 59.6 s thumbs-up (a
+small stub at medium size), 112.6 s wring (a grey coil, the water barely shows), 129.6 s reach (reads half as
+shielding his face).
