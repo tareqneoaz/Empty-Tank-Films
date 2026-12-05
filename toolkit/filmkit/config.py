@@ -79,6 +79,8 @@ FADE_UP_FRAMES = 3           # each new shot fades up from black
 # ---------------------------------------------------------------- text
 FONT = "IBMPlexMono-SemiBold.ttf"   # director (after a reference film): heavier, reads on phones
 FONT_VILLAIN = "IBMPlexMono-Italic.ttf"
+CAPTION_FONT = None          # narration captions; None = FONT (a film may set a handwritten one, e.g. "Caveat-Bold.ttf")
+LINE_VOICE_SIZE = None       # line look: the voices' red text size; None = CAPTION_SIZE (set it when captions grow)
 CAPTION_SIZE = 60            # minimum readable at 5 cm wide (viewers: was 54, too small)
 CAPTION_Y = 0.16             # top safe zone, share of height (below the letterbox)
 CAPTION_FADE = 0.5

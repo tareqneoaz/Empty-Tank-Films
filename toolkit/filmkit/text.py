@@ -85,8 +85,8 @@ def caption(canvas, text, alpha, frame_w=C.W, frame_h=C.H, y=None, line=1, col=C
     just below line 1 (a two-line closing remark)."""
     y = y if y is not None else C.LETTERBOX + frame_h * C.CAPTION_Y + (line - 1) * C.CAPTION_LINE2
     size = size or C.CAPTION_SIZE                          # a caption's "size": large intro / end text
-    backing(canvas, text_box(text, frame_w / 2, y, size), alpha)
-    return draw_text(canvas, text, frame_w / 2, y, size, col, alpha)
+    backing(canvas, text_box(text, frame_w / 2, y, size, name=C.CAPTION_FONT), alpha)
+    return draw_text(canvas, text, frame_w / 2, y, size, col, alpha, name=C.CAPTION_FONT)
 
 
 def villain_line(canvas, text, x, y, t, t0, dur, size=None, col=None):

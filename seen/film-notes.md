@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **animatic locked** (STOP C fixes applied 2026-12-05); next: build batch 1. Direction A, "one day, five places", picked at STOP A.
+Status: **batch 1 (s1-s4) built, director notes applied 2026-12-05**; next: batch 2 (s5-s14). Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -53,3 +53,13 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
   "in. see you fri" and lands at once. The double's first line: "busy? sure."
 - Not applied: the panel asked to show why Sam was silent. The seed keeps Sam's motives ambiguous; Sam stays unreadable.
 - qa --animatic clean; frame checks clean on the preview; exposure film 0.174, darkest shot 0.101.
+
+## Batch 1 notes (director 2026-12-05: "Fix all three" + handwritten captions)
+- Jacket: he swings it off the hook and shrugs into it before check two (s2); worn on the bus, past the cafe, and
+  later out of the house (s11, s16-s18; JACKET map in scenes.py). In the office it hangs on the chair; none at home.
+- Bus: three real passengers (window, dozing, standing at the pole with a real grip), solid but darkened; none on a phone.
+- Thumb: the real rig at scale 10.5, head and body off the right edge, forearm and hand press the glass (qa CONTACT).
+  s1 presses send; s2/s3 rest on the glass. Batch 2/3 inserts (s7, s8 typing, s11, s15) get it when built.
+- Captions: Caveat Bold (OFL, toolkit/assets/fonts) at 88 px via C.CAPTION_FONT, captions only. Engine: new
+  C.CAPTION_FONT and C.LINE_VOICE_SIZE (the line look tied the voices' size to captions; the double stays Plex 60).
+- Open: at "Sam works here." (~29.5 s) his head passes over Sam's in the window: not in the notes, not changed.

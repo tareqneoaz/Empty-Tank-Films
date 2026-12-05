@@ -21,11 +21,43 @@ from filmkit.line.world import FLOOR, P, R, lined
 
 C.FONT_VILLAIN = C.FONT
 C.THESIS_SIZE = 84
+C.CAPTION_FONT = "Caveat-Bold.ttf"   # director 2026-12-05: handwritten captions (captions only)
+C.CAPTION_SIZE = 88                  # Caveat is narrower and lower than Plex: 88 reads like Plex at 60
+C.LINE_VOICE_SIZE = 60               # the double's red lines stay Plex at 60 (captions only were changed)
 C.TEXT_BACKING = 0.92
 
 
 def lerp(a, b, u):
     return (a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u)
+
+
+class alpha_layer:
+    """Draw what follows at an opacity (a jacket going on); a no-op at 1."""
+
+    def __init__(self, c, a):
+        self.c, self.a = c, a
+
+    def __enter__(self):
+        if self.a < 0.999:
+            self.c.saveLayer(paint=skia.Paint(Alphaf=max(0.0, self.a)))
+
+    def __exit__(self, *_):
+        if self.a < 0.999:
+            self.c.restore()
+
+
+class dim_layer:
+    """Draw what follows solid, then pull it toward the dark (background people: opaque, but quieter than him)."""
+
+    def __init__(self, c, keep):
+        self.c, self.keep = c, keep
+
+    def __enter__(self):
+        self.c.saveLayer()
+
+    def __exit__(self, *_):
+        self.c.drawPaint(skia.Paint(Color=world.col(C.LINE_BG), Alphaf=1.0 - self.keep, BlendMode=skia.BlendMode.kSrcATop))
+        self.c.restore()
 
 
 def win(t, a, b):
@@ -38,13 +70,65 @@ class TeeHero(rig.Stick):
     def __init__(self, name="hero", tee=C.FMM_TEE):
         super().__init__(name)
         self.tee = tee
+        self.jacket = 0.0          # 0 = tee only, 1 = his jacket worn open over it (set per frame: SCENES wrapper)
 
     def _arm(self, pen, limb, s, key, sleeve, skin, outline=None, hand=True):
         super()._arm(pen, limb, s, key, sleeve, skin, outline, hand)
-        root, j = limb[0], limb[1]
+        root, j, end = limb[0], limb[1], limb[2]
         half = (root[0] + (j[0] - root[0]) * 0.55, root[1] + (j[1] - root[1]) * 0.55)
         col = self.tee if not key.endswith("af") else C.mix(self.tee, C.STICK_CONTOUR, 0.22)
         pen.limb([root, half], key + "slv", outline if self._sil else col, 24 * s, outline=None)
+        if self.jacket > 0:                                 # the jacket sleeve: shoulder to just short of the wrist
+            cuff = lerp(j, end, 0.80)
+            jc = C.LINE_SMUDGE if not key.endswith("af") else C.mix(C.LINE_SMUDGE, C.STICK_CONTOUR, 0.25)
+            with alpha_layer(pen.c, self.jacket):
+                if not self._sil:
+                    pen.limb([root, j, cuff], key + "jke", C.STICK_CONTOUR, 26 * s, outline=None)
+                pen.limb([root, j, cuff], key + "jk", outline if self._sil else jc, 21 * s, outline=None)
+
+    def _jacket(self, pen, k, outline):
+        """His jacket worn open: wider and a little longer than the tee, the tee showing in the open front, a turned
+        collar, a pocket on the front (the phone goes in there)."""
+        s, hip, sh, fd = k["s"], k["hip"], k["sh"], k["f"]
+        dx, dy = sh[0] - hip[0], sh[1] - hip[1]
+        ln = math.hypot(dx, dy) or 1
+        nx, ny, ux, uy = -dy / ln, dx / ln, dx / ln, dy / ln
+        wt, wb = 29 * s, 28 * s
+        top = (sh[0] + ux * 6 * s, sh[1] + uy * 6 * s)
+        bot = (hip[0] - ux * 4 * s, hip[1] - uy * 4 * s)
+
+        def at(base, off, along=0.0):
+            return (base[0] + nx * off + ux * along, base[1] + ny * off + uy * along)
+
+        c = pen.c
+        with alpha_layer(c, self.jacket):
+            body = skia.Path()
+            a, b, cc, d = at(top, wt), at(top, -wt), at(bot, -wb), at(bot, wb)
+            body.moveTo(*a)
+            body.quadTo(*at(top, 0, 8 * s), *b)
+            body.lineTo(*cc)
+            body.lineTo(*d)
+            body.close()
+            c.drawPath(body, paint(fill=outline if self._sil else C.LINE_SMUDGE))
+            if self._sil:
+                return
+            c.drawPath(body, paint(stroke=C.STICK_CONTOUR, width=2.6 * s))
+            o1, o2 = fd * (wt - 11 * s), fd * (wb - 13 * s)       # the open front: the tee shows between the edges
+            front = skia.Path()
+            front.moveTo(*at(top, fd * wt))
+            front.lineTo(*at(top, o1))
+            front.lineTo(*at(bot, o2))
+            front.lineTo(*at(bot, fd * wb))
+            front.close()
+            c.drawPath(front, paint(fill=self.tee))
+            c.drawLine(*at(top, o1), *at(bot, o2), paint(stroke=C.STICK_CONTOUR, width=2.4 * s))
+            lap = skia.Path()                                      # the collar, turned over
+            lap.moveTo(*at(top, o1))
+            lap.lineTo(*at(top, o1 - fd * 10 * s, -22 * s))
+            lap.lineTo(*at(top, o1 - fd * 2 * s, -30 * s))
+            c.drawPath(lap, paint(stroke=C.STICK_CONTOUR, width=2.4 * s))
+            c.drawLine(*at(bot, o2 - fd * 4 * s, 34 * s), *at(bot, o2 - fd * 18 * s, 34 * s),
+                       paint(stroke=C.STICK_CONTOUR, width=2.2 * s))  # the pocket
 
     def _sweater(self, pen, k, sway, key, fill, shade, outline=None, folds=None):
         super()._sweater(pen, k, sway, key, fill, shade, outline, folds)
@@ -64,6 +148,8 @@ class TeeHero(rig.Stick):
         pen.c.drawPath(body, paint(fill=outline if self._sil else self.tee))
         if not self._sil:
             pen.c.drawPath(body, paint(stroke=C.STICK_CONTOUR, width=2.6 * s))
+        if self.jacket > 0:
+            self._jacket(pen, k, outline)
         return body
 
 
@@ -471,6 +557,36 @@ def thread(f, u, name, msgs, status=None, stamp_txt=None, stamp_a=1.0, draft="",
     c.restore()
 
 
+SEND_BTN = (SCR[0] + 22 + SCR[2] - 44 - 72, 902)      # the send button's centre, in the insert's world
+THUMB_REST = (1252, 1072)                            # his thumb resting on the glass, low right
+
+
+def thumb(f, u, target, touching=True, push=0.04, jacket=None):
+    """His thumb in a phone insert: the real rig, drawn huge (scale 10) with the shoulder, head and body off the
+    right edge of frame, so only the forearm and the round hand come in and press the glass. The camera repeats
+    phone_frame's push-in so the hand and the screen move together. Touches go through f.character (qa CONTACT)."""
+    z = 1.0 + push * ease_in_out(u)
+    f.cam = Cam(cx=960, cy=640 - 100 / z, zoom=z)       # = phone_frame's scale about (960, 640)
+    t = f.time()
+    if jacket is not None:
+        HERO.jacket = jacket
+    s = 10.5
+    p = Pose(hip=(0, 0), facing=-1, lean=0.0, expr=NEUTRAL, look=(-1, 0.0), scale=s)
+    k = HERO.skeleton(p, t)
+    sh, head = k["sh"], k["head"]
+    edge = 960 + 980 / z                                 # the right edge of frame, in this world
+    sx = max(2600.0, edge + 40 + C.HEAD_R * s + (sh[0] - head[0]))      # the head stays wholly off the right edge
+    want = (sx + 6 * math.sin(t * 1.3), 1000 + 4 * math.sin(t * 0.9))   # the shoulder: off frame, right
+    p.hip = (want[0] - sh[0], want[1] - sh[1])
+    p.hand_far = (want[0] + 300, want[1] + 900)
+    with f.layer(1.0):
+        if touching:
+            f.character(HERO, p, touch={"hand_near": target})
+        else:
+            p.hand_near = target
+            f.character(HERO, p)
+
+
 def blink(t):
     return (t * 2.2) % 1.0 < 0.6
 
@@ -607,18 +723,25 @@ def bus(f, dusk=0.0, speed=1.0):
 SEAT_HIP = (700, 688)
 
 
-def rider(f, hip, t, facing=1):
-    """A passenger: the stick build as a dim grey silhouette (others are background)."""
-    p = sit_pose(hip, t + hip[0], NEUTRAL, facing=facing)
-    c = f.c
-    box = rig._figure_bounds(p).makeOutset(30, 30)
-    c.saveLayer(box, skia.Paint(Alphaf=0.35))
-    HERO._sil = True
-    Character.draw(HERO, f.pen, p, t, silhouette=True, key="rider")
-    HERO._sil = False
-    c.clipRect(box)
-    c.drawColor(world.col(C.LINE_PROP_PANEL), skia.BlendMode.kSrcIn)
-    c.restore()
+RIDER_WINDOW = TeeHero("rider-window", tee=C.LINE_HAND_INK)     # passengers: muted tees, never cyan, crimson, gold
+RIDER_DOZE = TeeHero("rider-doze", tee=C.LINE_BOX)
+RIDER_POLE = TeeHero("rider-pole", tee=C.LINE_CLOTH)
+POLE_X = 1330
+
+
+def riders(f, t, jolt=0.0, dim=0.6):
+    """The other passengers, real people but quieter than him: one looks out of the window, one dozes, one stands
+    holding the pole. All of them rock with the bus; none is on a phone."""
+    with dim_layer(f.c, dim):
+        p = sit_pose((1130, 688), t + 3.1, X(brow=0.05, lid=0.25), lean=0.06 + 0.26 * jolt, look=(1, -0.35))
+        f.character(RIDER_WINDOW, p)
+        p = sit_pose((300, 688), t + 7.7, X(lid=0.85, mouth=-0.05, slump=0.3), lean=0.14 + 0.30 * jolt, look=(1, 0.9))
+        p.head_tilt = 0.12 + 0.05 * math.sin(t * 0.6)
+        f.character(RIDER_DOZE, p)
+        p = stand_pose(1408, t + 1.9, X(lid=0.3), lean=0.03 - 0.22 * jolt, facing=-1, look=(-1, 0.2))
+        k = RIDER_POLE.skeleton(p, t)
+        grip = (POLE_X + 3, k["sh"][1] + 34)                 # his hand round the pole at chest height
+        f.character(RIDER_POLE, p, touch={"hand_near": grip})
 
 
 CAFE_WIN = (760, 360, 480, 400)
@@ -815,6 +938,8 @@ def s1(f):
         thread(f, u, "Sam", [("coffee later?", True, win(t, sent, sent + 0.2))],
                stamp_txt="Seen 8:02" if t >= ev(f, "Seen 8:02") else ("Delivered" if t >= ev(f, "Delivered") else None),
                draft="" if t >= sent else "coffee later?", cursor=t < sent, sent=1.0 - win(t, sent, sent + 0.4))
+        lift = win(t, sent + 0.25, sent + 0.7)              # on the button, pressed, then off the glass to rest
+        thumb(f, u, lerp(SEND_BTN, THUMB_REST, lift) if lift < 1 else THUMB_REST, touching=lift <= 0 or lift >= 1)
     elif i == 1:
         cam(f, 560, 540, 2.3, u, push_of(f, i))
         with f.layer(1.0):
@@ -837,17 +962,19 @@ def s1(f):
 
 
 def s2(f):
-    """He gets ready between checks: walks to the hook checking, lifts his jacket over his shoulder, checks again;
+    """He gets ready between checks: walks to the hook checking, swings his jacket on, checks again;
     the group chat buzzes; he reads it, pockets the phone (later); at the door he checks again."""
     i, ts, u = shot(f)
     t = f.time()
     if i == 1:
         thread(f, u, "friday crew", [("who's in friday?", False, 1.0)], status="jo, ana, you + 3",
                stamp_txt="Read", stamp_a=win(t, ev(f, "he reads Jo") - 0.8, ev(f, "he reads Jo") - 0.4))
+        thumb(f, u, THUMB_REST, jacket=1.0)                 # he reads, thumb resting on the glass
         hud(f)
         return
     one, two, read, three = ev(f, "check one"), ev(f, "check two"), ev(f, "he reads Jo"), ev(f, "check three")
-    grab, lift = two - 1.0, two - 0.5                       # the far hand takes the jacket, then lifts it over
+    grab, lift = two - 1.2, two - 0.9                       # the far hand takes the jacket off the hook, swings it
+    on0, on1 = two - 0.5, two - 0.1                         # round his back, and he shrugs into it before check two
     x = 560 + 550 * win(t, 0.0, grab - 0.2) + 70 * win(t, three + 0.3, three + 1.6)
     walking = 1.0 if (t < grab - 0.2 or three + 0.3 < t < three + 1.6) else 0.0
     cam(f, 760 if i == 0 else x - 40, 580 if i == 0 else 500, 1.25 if i == 0 else 1.9, u, push_of(f, i) or 0.02)
@@ -855,7 +982,10 @@ def s2(f):
         bedroom(f)
         up = max(win(t, c0, c0 + 0.3) * (1 - win(t, c0 + 1.0, c0 + 1.3)) for c0 in (one, two, read, three))
         pocketed = win(t, read + 1.0, read + 1.4) * (1 - win(t, three, three + 0.2))
-        p = stand_pose(x, t, blend(LIGHT, NEUTRAL, up), walk=walking)
+        shrug = math.sin(math.pi * win(t, on0, on1))         # a dip of the shoulders as the jacket goes on
+        p = stand_pose(x, t, blend(LIGHT, NEUTRAL, up), lean=0.04 + 0.10 * shrug, walk=walking)
+        p.hip = (p.hip[0], p.hip[1] + 6 * shrug)
+        HERO.jacket = win(t, on0, on1)
         phone_glow_face(p, up)
         touch = {}
         if t < grab:                                        # the jacket on its hook
@@ -863,10 +993,13 @@ def s2(f):
         elif t < lift:                                      # his hand on the collar
             jk = Jacket(HOOK)
             touch["hand_far"] = jk.grip()
-        else:                                               # up and over his shoulder
-            jk = Jacket(lerp(HOOK, carry_point(HERO, p, t), win(t, lift, lift + 0.45)), sway=math.sin(t * 3) * 0.3)
-            touch["hand_far"] = jk.grip()
-        jk.draw(f.c)
+        else:                                               # swung round onto his back, then on
+            jk = Jacket(lerp(HOOK, carry_point(HERO, p, t), win(t, lift, on0)), sway=math.sin(t * 5) * 0.4)
+            if t < on0 + 0.25:
+                touch["hand_far"] = jk.grip()
+        if HERO.jacket < 1.0:
+            with alpha_layer(f.c, 1.0 - HERO.jacket):
+                jk.draw(f.c)
         if pocketed > 0.5:
             touch["hand_near"] = pocket(HERO, p, t)
         else:
@@ -881,7 +1014,8 @@ def s3(f):
     i, ts, u = shot(f)
     t = f.time()
     if i == 1:
-        thread(f, u, "Sam", [("coffee later?", True, 1.0)], status="online", stamp_txt="Seen 8:02")
+        thread(f, u, "Sam", [("coffee later?", True, 1.0)], status="online", stamp_txt="Seen 8:02", push=push_of(f, i))
+        thumb(f, u, THUMB_REST, push=push_of(f, i))
         hud(f)
         return
     zoom = {0: 1.3, 2: 3.0, 3: 2.0}[i]
@@ -891,8 +1025,7 @@ def s3(f):
     cam(f, 760 if i else 900, cy, zoom, u, push_of(f, i) or 0.02, shake=6 * math.exp(-5 * max(0, t - brake)) if t > brake else 0)
     with f.layer(1.0):
         bus(f, 0.0, speed=1.0 - 0.8 * win(t, brake, brake + 0.6))
-        rider(f, (1130, 688), t)
-        rider(f, (300, 688), t)
+        riders(f, t, jolt)
         fast = win(t, ev(f, "checks six"), ev(f, "checks six") + 0.3)
         late = win(t, brake + 0.35, brake + 0.7)            # he looks up, late: where is he?
         p = sit_pose(SEAT_HIP, t, blend(blend(PUZZLED, X(brow=0.5, raise_=0.4, lid=0.0), fast), CAUGHT, late),
@@ -905,7 +1038,7 @@ def s3(f):
 
 
 def s4(f):
-    """He walks past the cafe, the jacket over his shoulder; Sam inside; his hand lifts toward the handle; stops 2 cm
+    """He walks past the cafe in his jacket; Sam inside; his hand lifts toward the handle; stops 2 cm
     short; the same hand goes to his pocket and comes back with the phone; he walks on, reading."""
     i, ts, u = shot(f)
     t = f.time()
@@ -928,9 +1061,7 @@ def s4(f):
         p = stand_pose(x, t, blend(NERVY, FLAT, win(t, stop, stop + 0.6)), walk=walking,
                        look=(1, -0.1 + 0.4 * reach - 0.25 * towards))
         p.head_tilt = -0.06 * towards
-        jk = Jacket(carry_point(HERO, p, t), sway=math.sin(t * 6) * 0.4 * walking)
-        jk.draw(f.c)
-        touch = {"hand_far": jk.grip()}
+        touch = {}
         pk = pocket(HERO, p, t)
         if t >= out - 0.3:                                  # the phone, up out of the pocket
             rise = win(t, out - 0.3, out + 0.2)
@@ -1488,7 +1619,18 @@ def s18(f):
     hud(f)
 
 
-SCENES = {f"s{k}": globals()[f"s{k}"] for k in range(1, 19)}
+JACKET = {"s3": 1.0, "s4": 1.0, "s11": 1.0, "s16": 1.0, "s17": 1.0, "s18": 1.0}   # worn out of the house; s2 puts it on
+
+
+def dressed(sid, fn):
+    def run(f):
+        HERO.jacket = JACKET.get(sid, 0.0)           # set every frame: a worker process renders many scenes
+        return fn(f)
+    run.__name__ = fn.__name__
+    return run
+
+
+SCENES = {f"s{k}": dressed(f"s{k}", globals()[f"s{k}"]) for k in range(1, 19)}
 
 
 def VFOCUS(T):

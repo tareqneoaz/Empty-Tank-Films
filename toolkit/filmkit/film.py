@@ -220,10 +220,10 @@ class Film:
 
     # ------------------------------------------------------------ screen-space text
     @staticmethod
-    def _vertical_caption_y(f, txt, fw, fh, size=C.CAPTION_SIZE):
+    def _vertical_caption_y(f, txt, fw, fh, size=C.CAPTION_SIZE, thesis=False):
         """Vertical frames have empty bands above and below the picture: use the top one, or the bottom
         one when the top would cover a face, a hand or the villain."""
-        w, asc, desc = text.measure(txt, size)
+        w, asc, desc = text.measure(txt, size, None if thesis else C.CAPTION_FONT)
         # a film made natively vertical can move the bands (C.VERTICAL_CAPTION_BANDS), e.g. above the Shorts title overlay
         bands = getattr(C, "VERTICAL_CAPTION_BANDS", (0.15, 0.86))
         for y in (fh * b for b in bands):
@@ -248,12 +248,13 @@ class Film:
                     # y: a title card; vy: its place in a vertical frame (a native 9:16 film lays out its end card)
                     y = (cap.get("vy") or self._vertical_caption_y(f, cap["text"], fw, fh)) if vertical else cap.get("y")
                     csize = cap.get("size", C.CAPTION_SIZE)          # a caption may be large (intro / end text)
-                    size_ok = text.measure(cap["text"], csize)[0] < fw - 80
+                    size_ok = text.measure(cap["text"], csize, C.CAPTION_FONT)[0] < fw - 80
                     col = getattr(C, cap["col"]) if cap.get("col") else C.TEXT
                     cw = 2 * cap["x"] if cap.get("x") else fw            # x: centre the caption there (clear of faces)
                     box = text.caption(c, cap["text"], a, cw, fh, y, cap.get("line", 1), col, csize) if size_ok else \
                         text.draw_text(c, cap["text"], fw / 2, y or C.LETTERBOX + fh * C.CAPTION_Y,
-                                       csize * (fw - 80) / text.measure(cap["text"], csize)[0])
+                                       csize * (fw - 80) / text.measure(cap["text"], csize, C.CAPTION_FONT)[0],
+                                       name=C.CAPTION_FONT)
                     caps.append({"text": cap["text"], "box": box, "alpha": round(a, 2), "col": col})
             for vl in s.get("villain_lines", []):
                 if vl["t"] <= T <= vl["t"] + vl["dur"]:
@@ -263,7 +264,7 @@ class Film:
                         ax, ay = ax + f._vshift[0], ay + f._vshift[1]
                     lk = self.tl.get("look")
                     noir = lk in ("noir", "line")
-                    vsize = C.CAPTION_SIZE if lk == "line" else (C.VILLAIN_SIZE_NOIR if noir else C.VILLAIN_SIZE)
+                    vsize = (C.LINE_VOICE_SIZE or C.CAPTION_SIZE) if lk == "line" else (C.VILLAIN_SIZE_NOIR if noir else C.VILLAIN_SIZE)
                     # line look: voices in the habit's own red, lowercase, beside the speaker (reads 5:1 on near-black)
                     vcol = C.LINE_VOICE if lk == "line" else (C.VILLAIN_TEXT_NOIR if noir else C.VILLAIN_TEXT)
                     if vl.get("style") == "me_text":         # Tomorrow-Me texting: a lock-screen notification from ME
@@ -287,7 +288,7 @@ class Film:
                                                            if vl.get("style") == "me_text" else {})))
         th = self.tl.get("thesis_line")
         if th:
-            ty = (th.get("vy") or self._vertical_caption_y(f, th["text"], fw, fh, C.THESIS_SIZE)) if vertical else th.get("y")
+            ty = (th.get("vy") or self._vertical_caption_y(f, th["text"], fw, fh, C.THESIS_SIZE, thesis=True)) if vertical else th.get("y")
             box = text.thesis(c, th["text"], T, th["t"], th["dur"], fw, fh, ty, None if vertical else th.get("x"))
             if box:
                 caps.append({"text": th["text"], "box": box, "thesis": True, "col": C.FIRST_LIGHT,
