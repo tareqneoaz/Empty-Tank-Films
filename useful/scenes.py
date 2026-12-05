@@ -212,9 +212,24 @@ def sit_floor_pose(x, t, expr=NEUTRAL, facing=1, look=None):
     hip = (x, FLOOR - 30 + 1.2 * math.sin(t * 0.8))
     p = Pose(hip=hip, facing=facing, sitting=True, expr=expr, lean=0.18 + 0.02 * math.sin(t * 0.7),
              look=look or (facing, 0.7))
-    p.foot_near = (x + facing * 150, FLOOR)
-    p.foot_far = (x + facing * 136, FLOOR - 4)
+    p.foot_near = (x + facing * 100, FLOOR)                  # near knee up
+    p.foot_far = (x + facing * 164, FLOOR - 2)               # far leg out along the floor: two legs, never a knot
     return p
+
+
+def knee_of(fig, p, t, foot):
+    """Where the knee sits (bent upward) between the hip and this foot: the two-circle solve of thigh and shin."""
+    k = fig.skeleton(p, t)
+    hx, hy = k["hip"]
+    a, b = fig.THIGH * k["s"], fig.SHIN * k["s"]
+    dx, dy = foot[0] - hx, foot[1] - hy
+    d = min(math.hypot(dx, dy), a + b - 0.01)
+    m = (a * a - b * b + d * d) / (2 * d)
+    h = math.sqrt(max(0.0, a * a - m * m))
+    ux, uy = dx / d, dy / d
+    c1 = (hx + ux * m - uy * h, hy + uy * m + ux * h)
+    c2 = (hx + ux * m + uy * h, hy + uy * m - ux * h)
+    return min(c1, c2, key=lambda q: q[1])
 
 
 def reach_root(fig, p, t, side="hand_near"):
@@ -1189,7 +1204,9 @@ def s9(f):
                 drop(f.c, nx, ny - 160 * (1 - win(t, dl - 0.6, dl)), 6, P(C.LINE_LIGHT_GREY))
             elif dl <= t < wipe + 0.6:                           # the wet spot, until he wipes it
                 f.c.drawOval(R(nx - 12, ny - 4, 24, 10), P(C.LINE_SKY_DAWN, 0.8 * (1 - win(t, wipe, wipe + 0.6))))
-            touch = {"hand_far": (kit.x - 60, kit.y - 10)}
+            kn = knee_of(HERO, p, t, p.foot_near)                  # at rest: near hand on the raised knee, far hand
+            touch = {"hand_near": aim(HERO, p, t, (kn[0], kn[1] - 10))}   # far hand at his hip, behind him
+            p.hand_far = within_reach(HERO, p, t, (p.hip[0] + 14, p.hip[1] - 8), side="hand_far")
             if wipe <= t < wipe + 1.2:
                 touch["hand_near"] = (nx + 12 * math.sin(t * 10), ny + 8)          # wiping the note, not the pipe
             f.character(HERO, p, touch=touch)
@@ -1279,10 +1296,11 @@ def s11(f):
         if tears <= t:                                           # the page in front of him, so the tear reads
             lift = win(t, tears, tears + 0.9)
             pg = touch["hand_near"]
-            f.c.drawRect(R(desk_pt[0] - 90, desk_pt[1] - 4, 70, 5), P(C.LINE_PAPER, 0.8))              # the half left behind
+            f.c.drawRect(R(desk_pt[0] - 90, desk_pt[1] - 4, 70, 5), P(C.LINE_PAPER))                   # the half left behind
             f.c.save()
             f.c.rotate(-70 * lift, pg[0], pg[1])
-            f.c.drawRect(R(pg[0] - 10, pg[1] - 6, 70, 8 + 80 * lift), P(C.LINE_PAPER, 0.8))
+            f.c.drawRect(R(pg[0] - 10, pg[1] - 6, 70, 8 + 80 * lift), P(C.LINE_PAPER))                 # solid paper
+            f.c.drawRect(R(pg[0] - 10, pg[1] - 6, 70, 8 + 80 * lift), P(C.LINE_INK, stroke=2))         # its edge
             f.c.drawLine(pg[0] - 10, pg[1] - 6, pg[0] - 18, pg[1] + 2 + 80 * lift, P(C.LINE_HAND_INK, 0.8, stroke=3))   # the ragged edge
             f.c.drawLine(pg[0] + 10, pg[1] + 10, pg[0] + 40, pg[1] + 30 + 60 * lift, P(C.LINE_HAND_INK, 0.6, stroke=3))  # running ink
             f.c.restore()
@@ -1487,7 +1505,7 @@ def s17(f):
     t = f.time()
     turns, rises, stops, back, strain, gives = (ev(f, "he stands and turns"), ev(f, "his hand rises"), ev(f, "he stops"),
                                                 ev(f, "he turns back"), ev(f, "raw hands"), ev(f, "it gives a little"))
-    cam(f, *{0: (1300, 520, 1.7), 1: (LATCH[0] - 100, 560, 2.2), 2: (1100, 540, 1.1), 3: (VALVE[0] - 60, VALVE[1] - 70, 2.6)}[i],
+    cam(f, *{0: (1300, 520, 1.7), 1: (LATCH[0] - 100, 560, 2.2), 2: (1380, 600, 1.7), 3: (VALVE[0] - 60, VALVE[1] - 70, 2.6)}[i],
         u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")

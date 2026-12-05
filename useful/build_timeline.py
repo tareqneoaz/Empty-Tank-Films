@@ -308,7 +308,7 @@ scenes = [
       music="quiet", role="fight", props=["door", "valve", "toolkit", "pipe"], ambience=["rain", "room_tone"],
       shots=[sh(148.0, "medium", "him and the door", "push-in 3%", "the squeak; he turns"),
              sh(151.0, "close", "his face, his hand by the latch", "hold", "it stops"),
-             sh(153.6, "wide", "the room", "drift", "he turns back and kneels"),
+             sh(153.6, "medium", "him, the shut door behind, the valve", "drift", "he turns back and kneels"),
              sh(155.0, "close", "his hands on the valve", "push-in 4%", "straining; it gives")]),
     S("s18", 158.0, 168.0, 4, "room", "his flat, 6:10 a.m.",
       "First light. Gold across the floor reaches his hands as the valve turns all the way. The drip slows. The last "
