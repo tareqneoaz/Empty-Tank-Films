@@ -6,21 +6,22 @@ Film: build/useful.mp4 (3:06, 16:9; 10 s intro title, 6 s end card). Method: doc
 ## Title (winner of the 12-point matrix, 12/12)
 **Everyone's Handyman Can't Fix His Own Pipe** (42 characters)
 
-Top 5:
-1. The winner (paradox).
-2. He Fixes Everyone's Problems but Ignores His Own Leak (53, 12/12, threat).
-3. Why Fixers Ignore the Leak Above Their Own Desk (47, 12/12, mechanism).
-4. Why People Pleasers Fix Everything but Their Own Life (53, 11/12; fails rule 5, too long for mobile; the only
-   title that carries "people pleaser", 196k/month).
-5. Helping Everyone Is Flooding His Own Apartment (46, 11/12; fails rule 12, no flood in the first 30 s).
+Top 5 (re-audited 2026-12-05 with a strict rule 2: the conflict, not just the subject, inside 30 characters):
+1. The winner (42, 12/12, paradox, validation).
+2. Why Fixers Ignore the Leak Above Their Own Desk (47, 12/12, mechanism, validation).
+3. He Fixes Everyone's Problems but Ignores His Own Leak (53, 11/12, threat, fear; fails #2).
+4. The Building's Fixer Walks Past His Own Leak (44, 11/12, paradox, validation; fails #2).
+5. Why People Pleasers Fix Everything but Their Own Life (53, 11/12, mechanism, validation; fails #5, "their own
+   life" is vague; the only title that carries "people pleaser", 196k/month).
 
 Killed:
-- Being the Helpful One Is Ruining His Home (10: #5, #11).
-- Stop Fixing Everyone Else's Leaks First (10: #6, #12).
-- A Leaking Pipe, 3 Strangers and an Empty Toolbox (8: #6, #7, #8, #10).
-- He Gave Away 3 Tools His Own Pipe Needed (11/12, dropped: it spoils the reveal).
+- Fixing Everyone Else First Is Flooding Your Own Home (10: #2, #12).
+- Being Helpful Is Why His Own Pipe Never Gets Fixed (9: #1, #6, #10).
+- He Gave Away 3 Tools His Own Pipe Needed (9: #1, #6, #12; also spoils the cutouts).
+- One Cracked Pipe, 3 Neighbours and 1 Toolkit (8: #6, #7, #10, #12).
+- Being Everyone's Fixer Is Not Kindness, It's Hiding (8: #4, #5, #6, #11).
 
-Title Test & Compare trio: (1) paradox, (2) threat, (3) mechanism.
+Title Test & Compare trio (3 archetypes): (1) paradox, (2) mechanism, (3) threat.
 
 Search note: none of the three holds "people pleaser" (196k/month) or "people pleasing" (381k). They live in the
 tags and the description's second line. If (4) were tested it would win on search but promise an explainer.
