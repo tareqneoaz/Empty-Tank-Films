@@ -6,7 +6,7 @@ code, render, look at the result, and fix it. I never need to read code.
 
 ## Session start (read these yourself, never ask me to paste them)
 - docs/director-rules.md (my standing notes: they override the rest), docs/style-bible.md, docs/method.md,
-  docs/film-list.md, docs/performance-ledger.md, docs/audience.md
+  docs/film-list.md, docs/performance-ledger.md, docs/audience.md, docs/packaging.md (titles + thumbnails, approved method)
 - Inside a film folder: seed.md, film-notes.md, timeline.json
 
 ## Channel (one line each)
@@ -46,6 +46,7 @@ code, render, look at the result, and fix it. I never need to read code.
 | Final film + phone copy | `python -m filmkit.render ../<film> --full` then `python -m filmkit.qa ../<film>` |
 | Vertical Short | `python -m filmkit.render ../<film> --vertical --start 0 --end 20` |
 | Foundation proofs | `python tools/proofs.py` |
+| Thumbnails A/B/C + their checks (in the film folder) | `python thumbnails.py` (method: docs/packaging.md) |
 | Keyframe audit (before any full render) | line: `--frame` stills into `../debug_frames/`; noir: `python tools/noir_keyframes.py` |
 
 ## How scene code is written

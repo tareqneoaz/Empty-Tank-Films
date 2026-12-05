@@ -1,16 +1,25 @@
 # THE SILENCE AFTER SEEN: publish text
 
-Film: build/seen.mp4 (2:45, 16:9). Thumbnail: THUMBNAIL_MAIN.png (T1 "SEEN."). Never the twist in any text:
-no sister, no thread from the other side, no cafe.
+Film: build/seen.mp4 (2:45, 16:9). Method: docs/packaging.md (approved 2026-12-05). Never the twist in any text:
+no sister, no thread from the other side, no cafe meeting.
 
-## Title (main; its first word is the main thumbnail's word, checked by thumbnails.py)
-**SEEN. | Why Being Left on Read Feels So Personal**
+## Title (winner of the 12-point matrix, 12/12)
+**Online All Day but Never Answers One Simple Text** (48 characters)
 
-Alternatives:
-- A: SEEN. | Why Being Left on Read Hurts  (exact match for "why being left on read hurts": about 8.2k searches a
-  month, low competition (25), searches up 99%. Stronger for search; less like the seed's line.)
-- B: SEEN. | The Silence After Seen (Animated Short)
-- C: Seen 8:02. No Reply. | An Animated Short
+Top 5: (1) the winner; (2) Seen at 8:02 and No Reply Ruins His Whole Day (45, 12/12); (3) Left on Read at 8:02
+and Still Waiting at 10 PM (47, 11/12); (4) Being Left on Read Is Stealing Your Whole Day (45, 11/12);
+(5) Why Your Brain Turns 'Seen' Into Rejection (42, 11/12; fails rule 12, promises a science explainer: do not test).
+Title Test & Compare trio: (1) paradox, (2) specificity, (4) threat.
+Search note: none of the three holds "why being left on read hurts" (about 8.2k/month, +99%): it lives in the tags.
+
+## Thumbnails (Test & Compare: upload all three; thumb_C is THUMBNAIL_MAIN if testing is off)
+- **A** thumb_A.png, freeze-frame before the collision: DON'T SEND (command). Tomorrow-Me clamps his wrist; his
+  thumb is under the white-hot send button with the casual draft in the bar.
+- **B** thumb_B.png, extreme scale: 14 HOURS (quantifier; 8:02 to 22:05). A tiny him under a phone the size of a
+  building: coffee later?, Seen 8:02, then an empty white glow.
+- **C** thumb_C.png, cutaway: 10 METRES AWAY (quantifier). The cafe wall cut open: him on his phone outside, Sam
+  wiping the counter inside, back turned.
+Checks: `python thumbnails.py` 0 FAIL; board: thumbnails_board.png. Re-run on Windows for the real headline font.
 
 ## Description
 Sent 8:01. Seen 8:02. Then nothing.

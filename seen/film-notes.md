@@ -127,7 +127,9 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
   qa on the mp4: 0 FAIL, 1 WARN (18: 11/20 changes jump 3 dB). v3 sent to the director.
 
 ## Publish pack (2026-12-05, after the director approved v3)
-- thumbnails.py: T1 SEEN. (main), T2 ONLINE., T3 BUSY? (the double). The phone held up to us, Seen 8:02, nothing under
-  it; never the twist. Headline font is Berlin Sans from Windows: re-run thumbnails.py there (here a stand-in).
-- publish/text.md: title "SEEN. | Why Being Left on Read Feels So Personal" (seed); alt A "...Hurts" is the
-  search-matched phrase (8.2k/mo, +99%). End screen: last 5 s only, along the bottom, under the thesis.
+- Titles by the 12-point matrix (docs/packaging.md): winner "Online All Day but Never Answers One Simple Text"
+  (12/12); top 5 and the title trio in publish/text.md.
+- Thumbnails: 3 A/B/C packages, approved: A DON'T SEND (freeze-frame), B 14 HOURS (scale), C 10 METRES AWAY
+  (cutaway), drawn with the film's characters in thumbnails.py; check_package 0 FAIL. The old SEEN./ONLINE./BUSY?
+  set is retired (it repeated the title). Headline font: re-run on Windows (here a stand-in).
+- The method is now the channel's: docs/packaging.md, CLAUDE.md, make-film step 8.

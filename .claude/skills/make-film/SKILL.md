@@ -14,7 +14,7 @@ gamma 0.58, idle motion everywhere, the CTA end card, the channel thumbnail look
    villain line (lower-case, under 6 words, close to my words), device with 5 scores (understood in 2 s; wrong most of the
    film; changes meaning at the turn; he can touch it; simple to draw; reject any score under 4). Say what you changed and why.
    Never invent audience numbers. Wait for my pick.
-3. **Concept Pack, no stops inside:** packaging (10 title+thumbnail pairs → 3 most different), hook lab (5 openings → 1),
+3. **Concept Pack, no stops inside:** packaging (docs/packaging.md: 10 titles scored → top 5; 5 thumbnail conflicts → 3), hook lab (5 openings → 1),
    turn lab (3 turns scored → 1), beat sheet with therefore/but links, 3 escalating attempts, 6-frame test, captions
    (≤10, never naming the emotion), shot plan, colour script. Write timeline.json (all fields; see _template),
    run `python -m filmkit.qa ../<slug> --animatic`, fix every FAIL in the plan.
@@ -30,8 +30,11 @@ gamma 0.58, idle motion everywhere, the CTA end card, the channel thumbnail look
 6. **Sound:** set CHORDS/MOTIF/HOME in the film's `sound.py` (it scores scenes by music_role, never by id), `audio.mix`, `qa --audio` clean.
 7. **Final:** `render --full`, `qa` on the mp4 (all checks), fresh subagent review against the style frames.
    Update docs/method.md "Mistakes that cost time" and docs/film-list.md. Tag v1.0. **STOP:** I watch on my phone.
-8. **Publish pack:** edit CONCEPTS in `thumbnails.py` and run it (angry face + one story element + 1-2 words; board
-   shows 5 cm; set TITLE: the title and the main thumbnail must say the exact same words). Fill `publish/text.md` (titles, description, tags from keyword research, pinned comment, bridge).
+8. **Publish pack (docs/packaging.md, approved 2026-12-05):** titles by the 4-stage Generate-Audit-Kill (10
+   candidates, 12-point matrix, kill under 11, top 5, a Test & Compare title trio); 3 thumbnail packages from 3
+   different conflict frameworks (16 rules, all pass) built in the film's `thumbnails.py` (copy seen/thumbnails.py;
+   0 FAIL from `check_package`, then the board by eye); 1-3 concrete words that never repeat the title.
+   Fill `publish/text.md` (title + trio, thumbnails, description, tags from keyword research, pinned comment, end screen).
    No Shorts unless I ask (director-rules.md).
 
 Never say done without the QA table and frames from the final file.
