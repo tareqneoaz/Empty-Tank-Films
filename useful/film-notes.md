@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: final rendered, qa on the mp4 0 FAIL, fresh-eyes review done; waiting at the step 7 STOP (director watches on phone). Director picked **B, no HUD, no villain figure**.
+Status: final with intro + end card rendered (186 s), qa on the mp4 0 FAIL; waiting at the step 7 STOP. Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -160,3 +160,9 @@ Fresh-eyes review (subagent, style frames + 36 mp4 frames only), my triage:
   blue shop glass; the kit insert repeating (it is the device, emptying).
 - not a defect: 0:33.8 caption was its last fade-out frame.
 docs/method.md and docs/film-list.md do not exist in this repo, so nothing was added there.
+
+## Intro and end card (director: "you missed the intro and outro")
+Intro: the title USEFUL rides over the first 2 s of the stairwell (10.0-12.0 s), the film never stops (as in
+five-more-minutes). End card s20 (180-186 s, retention role mirror): the cloth-wrapped pipe over the open empty kit
+with its three notes, gold; one drop falls into the kit (the opening drip, mirrored); "What's your dripping pipe?",
+"Tell us in the comments.", the SUBSCRIBE button lands and settles. Film now 186 s. qa on the mp4: 0 FAIL.
