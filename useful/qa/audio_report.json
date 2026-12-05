@@ -49,15 +49,15 @@
    "err_ms": 0.0
   },
   {
-   "id": "footstep_10_1",
+   "id": "footstep_10_0",
    "sfx": "footstep",
-   "t": 10.1,
+   "t": 10.0,
    "err_ms": 0.0
   },
   {
-   "id": "footstep_10_5",
+   "id": "footstep_10_4",
    "sfx": "footstep",
-   "t": 10.5,
+   "t": 10.4,
    "err_ms": 0.0
   },
   {
@@ -103,6 +103,12 @@
    "err_ms": 0.0
   },
   {
+   "id": "click_21_0",
+   "sfx": "click",
+   "t": 21.0,
+   "err_ms": 0.0
+  },
+  {
    "id": "paper_slap_22_6",
    "sfx": "paper_slap",
    "t": 22.6,
@@ -130,6 +136,12 @@
    "id": "toolbox_snap_29_4",
    "sfx": "toolbox_snap",
    "t": 29.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "rattle_hollow_30_6",
+   "sfx": "rattle_hollow",
+   "t": 30.6,
    "err_ms": 0.0
   },
   {
@@ -553,7 +565,7 @@
  "clipping": false,
  "scenes_phone_lufs": {
   "s1": {
-   "phone_lufs": -19.55,
+   "phone_lufs": -19.45,
    "silent_planned": false
   },
   "s2": {
@@ -561,71 +573,71 @@
    "silent_planned": false
   },
   "s3": {
-   "phone_lufs": -19.65,
+   "phone_lufs": -19.81,
    "silent_planned": false
   },
   "s4": {
-   "phone_lufs": -19.52,
+   "phone_lufs": -19.41,
    "silent_planned": false
   },
   "s5": {
-   "phone_lufs": -19.58,
+   "phone_lufs": -19.47,
    "silent_planned": false
   },
   "s6": {
-   "phone_lufs": -19.85,
+   "phone_lufs": -20.01,
    "silent_planned": false
   },
   "s7": {
-   "phone_lufs": -19.53,
+   "phone_lufs": -19.63,
    "silent_planned": false
   },
   "s8": {
-   "phone_lufs": -19.52,
+   "phone_lufs": -19.4,
    "silent_planned": false
   },
   "s9": {
-   "phone_lufs": -19.52,
+   "phone_lufs": -19.4,
    "silent_planned": false
   },
   "s10": {
-   "phone_lufs": -19.62,
+   "phone_lufs": -19.51,
    "silent_planned": false
   },
   "s11": {
-   "phone_lufs": -19.52,
+   "phone_lufs": -19.4,
    "silent_planned": false
   },
   "s12": {
-   "phone_lufs": -19.52,
+   "phone_lufs": -19.4,
    "silent_planned": false
   },
   "s13": {
-   "phone_lufs": -19.54,
+   "phone_lufs": -19.42,
    "silent_planned": false
   },
   "s14": {
-   "phone_lufs": -39.16,
+   "phone_lufs": -38.98,
    "silent_planned": true
   },
   "s15": {
-   "phone_lufs": -19.77,
+   "phone_lufs": -19.67,
    "silent_planned": false
   },
   "s16": {
-   "phone_lufs": -19.54,
+   "phone_lufs": -19.42,
    "silent_planned": false
   },
   "s17": {
-   "phone_lufs": -19.52,
+   "phone_lufs": -19.4,
    "silent_planned": false
   },
   "s18": {
-   "phone_lufs": -19.56,
+   "phone_lufs": -19.41,
    "silent_planned": false
   },
   "s19": {
-   "phone_lufs": -19.52,
+   "phone_lufs": -19.4,
    "silent_planned": false
   }
  }

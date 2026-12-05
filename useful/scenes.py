@@ -636,9 +636,9 @@ def lobby(f):
 HINGE = (1000, 668)              # the hanging mailbox door's loose hinge (bottom row, kneeling height)
 
 
-def hanging_door(c, fixed):
-    """The squeaky mailbox door: hanging off one hinge until it is taped."""
-    ang = 0.0 if fixed else 28 + 4 * math.sin(fixed * 0 + 1.0)
+def hanging_door(c, fixed, swing=0.0):
+    """The squeaky mailbox door: hanging off one hinge until it is taped; then it swings true on the tape."""
+    ang = -55 * swing if fixed else 28 + 4 * math.sin(fixed * 0 + 1.0)
     c.save()
     c.rotate(ang, 1000, 620)
     lined(c, R(1000, 620, 92, 72), r=3, fill=C.LINE_PROP)
@@ -818,7 +818,8 @@ def s3(f):
     with f.layer(1.0):
         lobby(f)
         fixed = t >= holds
-        hanging_door(f.c, fixed)
+        shut = nod                                               # the test: it swings open and clicks shut on the nod
+        hanging_door(f.c, fixed, swing=win(t, holds + 0.2, holds + 0.6) * (1 - win(t, shut - 0.4, shut)))
         if t >= roll:                                            # the tape round the hinge, turn on turn
             turns = int(10 * clamp((t - roll) / (holds - roll)))
             for k in range(turns):

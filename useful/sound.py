@@ -19,7 +19,7 @@ CLOSE = [(64, 0.5), (62, 0.5), (60, 0.5), (57, 2.0)]  # Act III: down to A, the 
 HOME = [(64, 0.5), (62, 0.5), (61, 2.5)]              # E D C#: over A major
 HOME_CHORD = [45, 52, 57, 61]
 TEMPO = 84
-SCORE_LEVEL = 0.6                                      # the score under the foley: the drips and tools are heard
+SCORE_LEVEL = 0.45                                     # the score under the foley: the drips and tools are heard
 
 
 def _motif(bus, notes, t, spb, inst, gain, pan=0.1):
@@ -64,4 +64,22 @@ def score(tl):
             else:
                 bus.place(bell(45, 5.0, 0.3), t0 + 2.4, 0.35, pan=-0.2)   # one low bell under the thesis
         # "silent": nothing (the pipe's groan alone)
-    return bus.trim(total) * SCORE_LEVEL
+    out = bus.trim(total) * SCORE_LEVEL
+    return out * _dips(tl, len(out))[:, None]
+
+
+def _dips(tl, n, sr=48000, depth_db=-6.0, hold=0.35, ramp=0.03):
+    """The score steps back under each planned sound change, so a short click or latch is heard over it."""
+    import numpy as np
+    g = np.ones(n, np.float32)
+    lo = 10 ** (depth_db / 20)
+    for s in tl["scenes"]:
+        for a in s.get("audio_interrupts", []):
+            i0, i1 = int((a["t"] - 0.05) * sr), int((a["t"] + hold) * sr)
+            r = int(ramp * sr)
+            if i0 - r < 0 or i1 + r > n:
+                continue
+            g[i0:i1] = np.minimum(g[i0:i1], lo)
+            g[i0 - r:i0] = np.minimum(g[i0 - r:i0], np.linspace(1, lo, r))
+            g[i1:i1 + r] = np.minimum(g[i1:i1 + r], np.linspace(lo, 1, r))
+    return g

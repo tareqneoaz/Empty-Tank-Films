@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: STOP C (step 4 done: blocking scenes.py, score, animatic + 30 fps preview, qa 0 FAIL, panel). Waiting on the director. Director picked **B, no HUD, no villain figure**.
+Status: animatic locked (director: "yes, apply all 5 fixes" at STOP C). Next: step 5, build in 3 batches. Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -100,3 +100,12 @@ Panel (contact sheets + captions only), confirmed by my frame check (qa/stopc/pa
 - the three faults (crack, joint, valve) not readable in s1; the 163 s gold-pool insert reads as a vague oval;
 - errand hand-offs only in wides; how he fixes it with an empty kit is unclear (the belt/cloth reads small).
 - Panel asked for a visible crimson TOMORROW-ME: rejected, the director chose no villain figure.
+**Applied (director: all 5):** (1) s1 faults drawn as damage (gash + bead, weeping joint + stain, rusted valve
+dripping), each match-cut close lit; teardrop drip. (2) s8 squelch in a puddle under the valve; s9 one close of him
+and the lid (second insert cut); blister shot keeps him in frame; hand-off closes in s3 (22.0), s7 (60.8), s10 (92.0).
+(3) s15: wide burst, close of his face, medium reach, notes float out in the kit insert; door shadow cut; s17 latch
+close holds face + hand. Blister gone at the burst; spray heavier, choked after the belt. (4) s16 he stands beside the
+crack (BESIDE), cloth winds, belt travels to the pipe; s18 162 s close: both palms on the dry riser (kit insert cut);
+s19 beside the crack. (5) score dips 6 dB under each planned sound change; SCORE_LEVEL 0.45; quiet foley lifted.
+qa --animatic, --audio, preview mp4: 0 FAIL, 0 WARN (18: 18/20; the two short clicks peak +5-6 dB over the bed).
+Still weak (build stage): 64 s shoe insert is still feet only; s10 bottom caption crosses their legs.
