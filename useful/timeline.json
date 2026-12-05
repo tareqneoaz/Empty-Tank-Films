@@ -7,17 +7,2490 @@
  "grain": 0.0,
  "boil": false,
  "silent_film": true,
- "promise": "",
- "logline": "",
- "want": "",
- "need": "",
- "lie": "",
- "thesis_line": {},
- "hook_type": "",
- "loop_or_bridge": {},
+ "promise": "A handyman lets his own pipe drip while he gives away the exact tools it needs for strangers' thank-yous, until it bursts and the kit is empty.",
+ "logline": "A handyman with a cracked pipe over his desk spends the storm day fixing strangers' small breaks, giving away the tape, the clamp and the wrench his own pipe needs for a nod and a note, until it bursts at dawn: the valve won't turn, the kit is empty, and he holds the pipe with his bare hands.",
+ "want": "the thank-you",
+ "need": "the repair nobody will ever see",
+ "lie": "fixing their stuff is fixing stuff",
+ "thesis_line": {
+  "text": "Being needed felt easier than fixing what nobody claps for.",
+  "t": 170.5,
+  "dur": 6.5,
+  "y": 520
+ },
+ "hook_type": "the device in second one: a drop on his head under the crack, and he bolts with a full toolkit",
+ "loop_or_bridge": {
+  "type": "mirror",
+  "note": "Opening: a drip lands on his head and he runs. End: the drip lands in his empty toolkit and he stays."
+ },
  "total_seconds": 180.0,
- "biggest_hit": 109.5,
- "attempts": [],
- "cast": {},
- "scenes": []
+ "biggest_hit": 123.0,
+ "attempts": [
+  {
+   "t": 27.0,
+   "what": "a mug under the drip",
+   "fails_how": "the mug fills and the water runs along the pipe to the desk"
+  },
+  {
+   "t": 39.0,
+   "what": "he kneels to close the shut-off valve",
+   "fails_how": "stiff by hand; he takes the wrench, and a bang outside takes him away"
+  },
+  {
+   "t": 110.0,
+   "what": "he mops the floor and never touches the pipe",
+   "fails_how": "the stream outruns the mop: the water spreads faster than he can wipe"
+  }
+ ],
+ "cast": {
+  "hero": "TeeHero in a blue-grey sweater (the seed)",
+  "neighbours": "four stick figures, muted tops: the mailbox neighbour, the cafe owner (apron), the suitcase neighbour, the umbrella neighbour (peephole, window)",
+  "habit": "no figure: one crimson text line, \"it'll hold.\""
+ },
+ "stat_card": {
+  "t": 104.0,
+  "lines": [
+   "FIXED FOR OTHERS: 3",
+   "FIXED AT HOME: 0"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 8.0,
+   "act": 1,
+   "environment": "room",
+   "location": "his flat: the desk under the exposed pipe, morning",
+   "beat": "A cold drop hits his cream head. He looks up: a crack in the pipe over his desk, a weeping joint, and under the desk a rusted shut-off valve. A squeak outside. He snaps the pristine toolkit shut (every tool in its cutout) and bolts for the door.",
+   "link": "start",
+   "light_source": "the window, grey storm morning",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "brisk, cheerful",
+   "emotion_intensity": 4,
+   "device_state": "the toolkit full: tape, brass clamp, wrench in their cutouts; one drip from the crack",
+   "open_loop": "Will he fix his own pipe?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 0.0,
+     "what": "a drop falls from the cracked pipe"
+    },
+    {
+     "t": 0.3,
+     "what": "it hits his head"
+    },
+    {
+     "t": 1.6,
+     "what": "he looks up: the crack"
+    },
+    {
+     "t": 3.2,
+     "what": "insert: the full toolkit, each tool in its cutout"
+    },
+    {
+     "t": 4.6,
+     "what": "the rusted valve under the desk"
+    },
+    {
+     "t": 5.4,
+     "what": "a squeak from outside"
+    },
+    {
+     "t": 6.4,
+     "what": "he snaps the kit shut and bolts"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 0.3,
+     "what": "the drip on his head"
+    },
+    {
+     "t": 5.4,
+     "what": "the squeak"
+    },
+    {
+     "t": 6.4,
+     "what": "the kit snaps shut"
+    }
+   ],
+   "cues": [
+    {
+     "id": "drip_0_2",
+     "t": 0.2,
+     "sfx": "drip",
+     "gain": 0.8
+    },
+    {
+     "id": "drip_0_3",
+     "t": 0.3,
+     "sfx": "drip",
+     "gain": 0.9
+    },
+    {
+     "id": "toolbox_snap_3_4",
+     "t": 3.4,
+     "sfx": "toolbox_snap",
+     "gain": 0.6
+    },
+    {
+     "id": "squeak_5_4",
+     "t": 5.4,
+     "sfx": "squeak",
+     "gain": 0.8
+    },
+    {
+     "id": "toolbox_snap_6_4",
+     "t": 6.4,
+     "sfx": "toolbox_snap",
+     "gain": 0.9
+    },
+    {
+     "id": "footstep_7_2",
+     "t": 7.2,
+     "sfx": "footstep",
+     "gain": 0.6
+    }
+   ],
+   "captions": [
+    {
+     "t": 0.4,
+     "dur": 3.0,
+     "text": "He fixes everything. Except this."
+    }
+   ],
+   "villain_lines": [
+    {
+     "t": 4.8,
+     "dur": 2.4,
+     "text": "it'll hold.",
+     "voice": false
+    }
+   ],
+   "music_role": "quiet",
+   "retention_role": "hook",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "pipe",
+    "toolkit",
+    "desk",
+    "valve"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 0.0,
+     "size": "close",
+     "angle": "his head under the pipe",
+     "move": "push-in 3%",
+     "note": "the drop lands"
+    },
+    {
+     "start": 1.6,
+     "size": "medium",
+     "angle": "low, up at the pipe over the desk",
+     "move": "tilt up",
+     "note": "the crack, the joint"
+    },
+    {
+     "start": 3.2,
+     "size": "insert",
+     "angle": "the open toolkit, top down",
+     "move": "push-in 3%",
+     "note": "tape, clamp, wrench in cutouts; the valve"
+    },
+    {
+     "start": 5.4,
+     "size": "wide",
+     "angle": "the room, side on",
+     "move": "pan to the door",
+     "note": "he snaps it shut and bolts"
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 8.0,
+   "end": 13.0,
+   "act": 1,
+   "environment": "stairwell",
+   "location": "the stairwell, going down",
+   "beat": "Two steps at a time, toolkit swinging. The squeak gets louder with each floor.",
+   "link": "therefore",
+   "light_source": "a caged bulb on each landing",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "eager",
+   "emotion_intensity": 5,
+   "device_state": "the toolkit swinging full in his hand",
+   "open_loop": "What is squeaking?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 8.0,
+     "what": "he takes the stairs two at a time"
+    },
+    {
+     "t": 9.8,
+     "what": "the squeak, louder"
+    },
+    {
+     "t": 11.4,
+     "what": "the last landing: the lobby below"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 8.0,
+     "what": "running footsteps"
+    },
+    {
+     "t": 11.4,
+     "what": "the squeak, close"
+    }
+   ],
+   "cues": [
+    {
+     "id": "footstep_8_1",
+     "t": 8.1,
+     "sfx": "footstep",
+     "gain": 0.7
+    },
+    {
+     "id": "footstep_8_5",
+     "t": 8.5,
+     "sfx": "footstep",
+     "gain": 0.7
+    },
+    {
+     "id": "squeak_9_8",
+     "t": 9.8,
+     "sfx": "squeak",
+     "gain": 0.9
+    },
+    {
+     "id": "squeak_11_4",
+     "t": 11.4,
+     "sfx": "squeak",
+     "gain": 0.8
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "toolkit",
+    "stairs"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 8.0,
+     "size": "wide",
+     "angle": "down the stairwell",
+     "move": "track down",
+     "note": "him circling down"
+    },
+    {
+     "start": 10.4,
+     "size": "medium",
+     "angle": "the last landing",
+     "move": "push-in 3%",
+     "note": "he leans over the rail toward the sound"
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "start": 13.0,
+   "end": 25.0,
+   "act": 1,
+   "environment": "lobby",
+   "location": "the lobby: a wall of mailboxes",
+   "beat": "A neighbour fights a mailbox door that squeaks and hangs. He kneels, opens the kit, and spends the whole roll of waterproof tape binding the hinge. It holds. The neighbour nods, warm, and sticks a 'thank you!' note on his lid.",
+   "link": "therefore",
+   "light_source": "the lobby's strip light",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "glowing, needed",
+   "emotion_intensity": 5,
+   "device_state": "the tape leaves its cutout; the first thank-you note on the lid",
+   "open_loop": "What did the tape cost him?",
+   "closes_loop": "What is squeaking?",
+   "new_info_events": [
+    {
+     "t": 13.0,
+     "what": "the neighbour and the hanging mailbox door"
+    },
+    {
+     "t": 15.0,
+     "what": "he kneels and opens the kit"
+    },
+    {
+     "t": 16.8,
+     "what": "the whole roll round the hinge"
+    },
+    {
+     "t": 19.4,
+     "what": "it holds: no squeak"
+    },
+    {
+     "t": 21.0,
+     "what": "the neighbour's nod"
+    },
+    {
+     "t": 22.6,
+     "what": "a 'thank you!' note on his lid"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 15.0,
+     "what": "the kit latches"
+    },
+    {
+     "t": 16.8,
+     "what": "the tape rips"
+    },
+    {
+     "t": 21.0,
+     "what": "silence where the squeak was"
+    }
+   ],
+   "cues": [
+    {
+     "id": "squeak_13_4",
+     "t": 13.4,
+     "sfx": "squeak",
+     "gain": 0.8
+    },
+    {
+     "id": "toolbox_snap_15_0",
+     "t": 15.0,
+     "sfx": "toolbox_snap",
+     "gain": 0.6
+    },
+    {
+     "id": "tape_rip_16_8",
+     "t": 16.8,
+     "sfx": "tape_rip",
+     "gain": 0.9
+    },
+    {
+     "id": "tape_rip_17_8",
+     "t": 17.8,
+     "sfx": "tape_rip",
+     "gain": 0.8
+    },
+    {
+     "id": "door_latch_19_4",
+     "t": 19.4,
+     "sfx": "door_latch",
+     "gain": 0.5
+    },
+    {
+     "id": "paper_slap_22_6",
+     "t": 22.6,
+     "sfx": "paper_slap",
+     "gain": 0.6
+    }
+   ],
+   "captions": [
+    {
+     "t": 17.6,
+     "dur": 3.0,
+     "text": "Waterproof tape. For a mailbox."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "toolkit",
+    "mailboxes",
+    "tape",
+    "note"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 13.0,
+     "size": "wide",
+     "angle": "the mailbox wall",
+     "move": "drift",
+     "note": "the neighbour and the hanging door"
+    },
+    {
+     "start": 16.4,
+     "size": "insert",
+     "angle": "his hands on the hinge",
+     "move": "push-in 3%",
+     "note": "the roll round and round"
+    },
+    {
+     "start": 19.4,
+     "size": "medium",
+     "angle": "the two of them",
+     "move": "push-in 3%",
+     "note": "the nod; the note on the lid"
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "start": 25.0,
+   "end": 35.0,
+   "act": 1,
+   "environment": "room",
+   "location": "his flat, late morning",
+   "beat": "Back home: the drip has a path now, along the pipe to the desk. The mug he put under it is full and spilling. He opens the kit for tape: the tape cutout is empty.",
+   "link": "but",
+   "light_source": "the window, storm light",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "a small sting",
+   "emotion_intensity": 3,
+   "device_state": "the tape cutout empty (clue A); water on the desk",
+   "open_loop": "Will he fix it now?",
+   "closes_loop": "What did the tape cost him?",
+   "new_info_events": [
+    {
+     "t": 25.0,
+     "what": "the door opens on water on the desk"
+    },
+    {
+     "t": 27.0,
+     "what": "the mug under the drip, spilling"
+    },
+    {
+     "t": 29.4,
+     "what": "he opens the kit for tape"
+    },
+    {
+     "t": 30.6,
+     "what": "the tape cutout: empty"
+    },
+    {
+     "t": 33.0,
+     "what": "the note on the lid, the empty slot"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 25.0,
+     "what": "the door"
+    },
+    {
+     "t": 27.0,
+     "what": "the spill"
+    },
+    {
+     "t": 30.6,
+     "what": "the empty slot"
+    }
+   ],
+   "cues": [
+    {
+     "id": "door_latch_25_0",
+     "t": 25.0,
+     "sfx": "door_latch",
+     "gain": 0.8
+    },
+    {
+     "id": "drip_26_0",
+     "t": 26.0,
+     "sfx": "drip",
+     "gain": 0.8
+    },
+    {
+     "id": "water_pour_27_0",
+     "t": 27.0,
+     "sfx": "water_pour",
+     "gain": 0.5
+    },
+    {
+     "id": "toolbox_snap_29_4",
+     "t": 29.4,
+     "sfx": "toolbox_snap",
+     "gain": 0.6
+    },
+    {
+     "id": "drip_31_6",
+     "t": 31.6,
+     "sfx": "drip",
+     "gain": 0.9
+    }
+   ],
+   "captions": [
+    {
+     "t": 30.8,
+     "dur": 3.0,
+     "text": "The tape was for the crack."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "pipe",
+    "toolkit",
+    "desk",
+    "mug"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 25.0,
+     "size": "wide",
+     "angle": "the room from the door",
+     "move": "push-in 3%",
+     "note": "the water on the desk"
+    },
+    {
+     "start": 27.0,
+     "size": "close",
+     "angle": "the mug under the drip",
+     "move": "hold",
+     "note": "spilling"
+    },
+    {
+     "start": 29.4,
+     "size": "insert",
+     "angle": "the open kit, top down",
+     "move": "push-in 4%",
+     "note": "the empty tape cutout, the note"
+    },
+    {
+     "start": 33.0,
+     "size": "medium",
+     "angle": "him at the desk",
+     "move": "drift",
+     "note": "looking from the slot to the crack"
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "start": 35.0,
+   "end": 45.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, noon",
+   "beat": "He decides. Papers off the desk, sleeves up, on his knees at the shut-off valve. It won't turn by hand. He reaches into the kit for the wrench.",
+   "link": "therefore",
+   "light_source": "the window, flat noon",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "resolved",
+   "emotion_intensity": 4,
+   "device_state": "the kit open beside him: clamp and wrench left",
+   "open_loop": "Can he turn the valve?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 35.0,
+     "what": "he clears the desk"
+    },
+    {
+     "t": 37.0,
+     "what": "sleeves up, on his knees"
+    },
+    {
+     "t": 39.0,
+     "what": "the valve: stiff by hand"
+    },
+    {
+     "t": 42.0,
+     "what": "his hand closes on the wrench"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 35.0,
+     "what": "papers"
+    },
+    {
+     "t": 39.0,
+     "what": "the valve creaks"
+    },
+    {
+     "t": 42.0,
+     "what": "the wrench lifts out"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_rustle_35_2",
+     "t": 35.2,
+     "sfx": "paper_rustle",
+     "gain": 0.6
+    },
+    {
+     "id": "cloth_37_0",
+     "t": 37.0,
+     "sfx": "cloth",
+     "gain": 0.6
+    },
+    {
+     "id": "valve_creak_39_0",
+     "t": 39.0,
+     "sfx": "valve_creak",
+     "gain": 0.8
+    },
+    {
+     "id": "wrench_lift_42_0",
+     "t": 42.0,
+     "sfx": "wrench_lift",
+     "gain": 0.7
+    }
+   ],
+   "captions": [
+    {
+     "t": 39.4,
+     "dur": 3.2,
+     "text": "Stiff valve. It needs the wrench."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "dip-fix",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "valve",
+    "toolkit",
+    "desk",
+    "wrench"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 35.0,
+     "size": "medium",
+     "angle": "him at the desk",
+     "move": "push-in 3%",
+     "note": "papers off, sleeves up"
+    },
+    {
+     "start": 37.6,
+     "size": "close",
+     "angle": "under the desk, the valve",
+     "move": "hold",
+     "note": "his hands on the wheel"
+    },
+    {
+     "start": 41.0,
+     "size": "insert",
+     "angle": "the kit",
+     "move": "push-in 3%",
+     "note": "his hand closes on the wrench"
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "start": 45.0,
+   "end": 51.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, noon",
+   "beat": "The pipe hisses. Outside, a metal bang in the wind, again and again. He looks at the wrench, at the window. He puts the wrench back, shuts the kit and goes.",
+   "link": "but",
+   "light_source": "the window, flat noon",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "pulled away",
+   "emotion_intensity": 3,
+   "device_state": "the kit shut again with the wrench inside; the valve untouched",
+   "open_loop": "What is banging outside?",
+   "closes_loop": "Can he turn the valve?",
+   "new_info_events": [
+    {
+     "t": 45.0,
+     "what": "the pipe hisses"
+    },
+    {
+     "t": 46.0,
+     "what": "a bang outside"
+    },
+    {
+     "t": 47.6,
+     "what": "relapse: he puts the wrench back, shuts the kit and goes"
+    },
+    {
+     "t": 49.6,
+     "what": "the door closes behind him"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 45.0,
+     "what": "the hiss"
+    },
+    {
+     "t": 46.0,
+     "what": "the bang"
+    },
+    {
+     "t": 49.6,
+     "what": "the door"
+    }
+   ],
+   "cues": [
+    {
+     "id": "hiss_45_0",
+     "t": 45.0,
+     "sfx": "hiss",
+     "gain": 0.7
+    },
+    {
+     "id": "sign_bang_46_0",
+     "t": 46.0,
+     "sfx": "sign_bang",
+     "gain": 0.8
+    },
+    {
+     "id": "sign_bang_47_0",
+     "t": 47.0,
+     "sfx": "sign_bang",
+     "gain": 0.7
+    },
+    {
+     "id": "toolbox_snap_47_6",
+     "t": 47.6,
+     "sfx": "toolbox_snap",
+     "gain": 0.9
+    },
+    {
+     "id": "door_latch_49_6",
+     "t": 49.6,
+     "sfx": "door_latch",
+     "gain": 0.8
+    }
+   ],
+   "captions": [],
+   "villain_lines": [
+    {
+     "t": 46.6,
+     "dur": 2.4,
+     "text": "it'll hold.",
+     "voice": false
+    }
+   ],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "valve",
+    "toolkit",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 45.0,
+     "size": "close",
+     "angle": "his face under the desk",
+     "move": "push-in 3%",
+     "note": "the hiss above, the bang outside"
+    },
+    {
+     "start": 47.4,
+     "size": "medium",
+     "angle": "him and the kit",
+     "move": "hold",
+     "note": "the wrench goes back; the lid shuts"
+    },
+    {
+     "start": 49.2,
+     "size": "wide",
+     "angle": "the room",
+     "move": "drift",
+     "note": "the door closes; the drip goes on"
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "start": 51.0,
+   "end": 64.0,
+   "act": 2,
+   "environment": "street",
+   "location": "the cafe street in the storm",
+   "beat": "The cafe's sign hangs from one bracket, banging the wall. He climbs, braces it with his brass pipe clamp, cranks it tight. The owner gives a thumbs-up and sticks a napkin on his lid: THANKS!!",
+   "link": "therefore",
+   "light_source": "the cafe window, a cool storm street",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "needed, proud",
+   "emotion_intensity": 5,
+   "device_state": "the clamp leaves its cutout; two notes on the lid",
+   "open_loop": "What did the clamp cost him?",
+   "closes_loop": "What is banging outside?",
+   "new_info_events": [
+    {
+     "t": 51.0,
+     "what": "the sign banging from one bracket"
+    },
+    {
+     "t": 53.4,
+     "what": "he climbs the bin"
+    },
+    {
+     "t": 55.4,
+     "what": "the brass clamp round the bracket"
+    },
+    {
+     "t": 57.6,
+     "what": "cranked tight: the sign still"
+    },
+    {
+     "t": 59.4,
+     "what": "the owner's thumbs-up"
+    },
+    {
+     "t": 61.4,
+     "what": "a napkin note: THANKS!!"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 51.0,
+     "what": "the bang"
+    },
+    {
+     "t": 55.4,
+     "what": "the clamp"
+    },
+    {
+     "t": 57.6,
+     "what": "the ratchet"
+    },
+    {
+     "t": 61.4,
+     "what": "the note"
+    }
+   ],
+   "cues": [
+    {
+     "id": "sign_bang_51_2",
+     "t": 51.2,
+     "sfx": "sign_bang",
+     "gain": 0.8
+    },
+    {
+     "id": "sign_bang_52_4",
+     "t": 52.4,
+     "sfx": "sign_bang",
+     "gain": 0.7
+    },
+    {
+     "id": "clamp_ratchet_55_4",
+     "t": 55.4,
+     "sfx": "clamp_ratchet",
+     "gain": 0.8
+    },
+    {
+     "id": "clamp_ratchet_56_2",
+     "t": 56.2,
+     "sfx": "clamp_ratchet",
+     "gain": 0.8
+    },
+    {
+     "id": "clamp_ratchet_57_6",
+     "t": 57.6,
+     "sfx": "clamp_ratchet",
+     "gain": 0.9
+    },
+    {
+     "id": "paper_slap_61_4",
+     "t": 61.4,
+     "sfx": "paper_slap",
+     "gain": 0.6
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "street_air"
+   ],
+   "props": [
+    "toolkit",
+    "sign",
+    "clamp",
+    "note"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 51.0,
+     "size": "wide",
+     "angle": "the street, the cafe front",
+     "move": "drift",
+     "note": "the sign banging"
+    },
+    {
+     "start": 55.0,
+     "size": "close",
+     "angle": "his hands on the bracket",
+     "move": "push-in 3%",
+     "note": "the clamp cranked tight"
+    },
+    {
+     "start": 59.0,
+     "size": "medium",
+     "angle": "him and the owner",
+     "move": "push-in 3%",
+     "note": "thumbs-up, the napkin on the lid"
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "start": 64.0,
+   "end": 72.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, evening",
+   "beat": "The floorboards squelch under his shoe. He shakes the kit: a hollow rattle. One tool left.",
+   "link": "but",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "uneasy",
+   "emotion_intensity": 3,
+   "device_state": "the clamp cutout empty (clue B); the floor wet",
+   "open_loop": "How much is left in the kit?",
+   "closes_loop": "What did the clamp cost him?",
+   "new_info_events": [
+    {
+     "t": 64.0,
+     "what": "the floor squelches"
+    },
+    {
+     "t": 66.0,
+     "what": "the drip is a thin stream"
+    },
+    {
+     "t": 67.6,
+     "what": "he shakes the kit: hollow"
+    },
+    {
+     "t": 69.6,
+     "what": "the open kit: only the wrench"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 64.0,
+     "what": "the squelch"
+    },
+    {
+     "t": 67.6,
+     "what": "the hollow rattle"
+    }
+   ],
+   "cues": [
+    {
+     "id": "squelch_64_0",
+     "t": 64.0,
+     "sfx": "squelch",
+     "gain": 0.8
+    },
+    {
+     "id": "drip_66_0",
+     "t": 66.0,
+     "sfx": "drip",
+     "gain": 0.8
+    },
+    {
+     "id": "rattle_hollow_67_6",
+     "t": 67.6,
+     "sfx": "rattle_hollow",
+     "gain": 0.9
+    },
+    {
+     "id": "rattle_hollow_68_2",
+     "t": 68.2,
+     "sfx": "rattle_hollow",
+     "gain": 0.7
+    }
+   ],
+   "captions": [
+    {
+     "t": 69.2,
+     "dur": 3.0,
+     "text": "The clamp was for the joint."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "toolkit",
+    "pipe",
+    "floor"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 64.0,
+     "size": "insert",
+     "angle": "his shoe on the floorboards",
+     "move": "hold",
+     "note": "the squelch"
+    },
+    {
+     "start": 65.6,
+     "size": "medium",
+     "angle": "him with the kit",
+     "move": "push-in 3%",
+     "note": "the shake"
+    },
+    {
+     "start": 69.0,
+     "size": "insert",
+     "angle": "the open kit",
+     "move": "push-in 3%",
+     "note": "two empty cutouts and the wrench"
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "start": 72.0,
+   "end": 80.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, evening",
+   "beat": "Towels on the floor. He sits with the kit on his knees and reads the two notes on the lid. A drop lands on one; he wipes it off gently, not the pipe.",
+   "link": "therefore",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "soothed",
+   "emotion_intensity": 4,
+   "device_state": "two notes on the lid; the stream wider",
+   "open_loop": "How long can the pipe hold?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 72.0,
+     "what": "towels on the floor"
+    },
+    {
+     "t": 74.0,
+     "what": "the notes on the lid"
+    },
+    {
+     "t": 76.4,
+     "what": "a drop lands on a note"
+    },
+    {
+     "t": 78.0,
+     "what": "he wipes the note, not the pipe"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 72.0,
+     "what": "towels"
+    },
+    {
+     "t": 76.4,
+     "what": "the drop on paper"
+    }
+   ],
+   "cues": [
+    {
+     "id": "cloth_72_0",
+     "t": 72.0,
+     "sfx": "cloth",
+     "gain": 0.6
+    },
+    {
+     "id": "paper_rustle_74_0",
+     "t": 74.0,
+     "sfx": "paper_rustle",
+     "gain": 0.5
+    },
+    {
+     "id": "drip_76_4",
+     "t": 76.4,
+     "sfx": "drip",
+     "gain": 0.9
+    },
+    {
+     "id": "cloth_78_0",
+     "t": 78.0,
+     "sfx": "cloth",
+     "gain": 0.4
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "toolkit",
+    "note",
+    "towel"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 72.0,
+     "size": "medium",
+     "angle": "him on the floor by the desk",
+     "move": "drift",
+     "note": "towels, the kit on his knees"
+    },
+    {
+     "start": 74.0,
+     "size": "insert",
+     "angle": "the lid",
+     "move": "push-in 3%",
+     "note": "thank you! / THANKS!!"
+    },
+    {
+     "start": 77.0,
+     "size": "close",
+     "angle": "his face",
+     "move": "push-in 3%",
+     "note": "wiping the note"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 80.0,
+   "end": 86.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, night",
+   "beat": "The plaster blisters round the pipe. A rattle and a thump from the hallway: someone fighting a door. He takes the kit.",
+   "link": "but",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "relieved to go",
+   "emotion_intensity": 3,
+   "device_state": "the blister swelling; the kit, one tool left, in his hand",
+   "open_loop": "Who is at the hall door?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 80.0,
+     "what": "the plaster blisters"
+    },
+    {
+     "t": 82.0,
+     "what": "a rattle and a thump outside"
+    },
+    {
+     "t": 84.0,
+     "what": "he takes the kit"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 80.0,
+     "what": "plaster crackles"
+    },
+    {
+     "t": 82.0,
+     "what": "the thump"
+    },
+    {
+     "t": 84.0,
+     "what": "the kit"
+    }
+   ],
+   "cues": [
+    {
+     "id": "plaster_crack_80_0",
+     "t": 80.0,
+     "sfx": "plaster_crack",
+     "gain": 0.7
+    },
+    {
+     "id": "door_latch_82_0",
+     "t": 82.0,
+     "sfx": "door_latch",
+     "gain": 0.7
+    },
+    {
+     "id": "thud_82_4",
+     "t": 82.4,
+     "sfx": "thud",
+     "gain": 0.6
+    },
+    {
+     "id": "rattle_hollow_84_0",
+     "t": 84.0,
+     "sfx": "rattle_hollow",
+     "gain": 0.6
+    }
+   ],
+   "captions": [],
+   "villain_lines": [
+    {
+     "t": 83.0,
+     "dur": 2.4,
+     "text": "it'll hold.",
+     "voice": false
+    }
+   ],
+   "music_role": "tired",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "pipe",
+    "wall",
+    "toolkit"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 80.0,
+     "size": "close",
+     "angle": "the wall round the pipe",
+     "move": "push-in 4%",
+     "note": "the blister swelling"
+    },
+    {
+     "start": 82.0,
+     "size": "medium",
+     "angle": "him turning to the door",
+     "move": "hold",
+     "note": "the thump"
+    },
+    {
+     "start": 84.0,
+     "size": "wide",
+     "angle": "the room",
+     "move": "drift",
+     "note": "out with the kit"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 86.0,
+   "end": 98.0,
+   "act": 2,
+   "environment": "hallway",
+   "location": "the hallway, 11:40 p.m.",
+   "beat": "A neighbour with a suitcase, late for a night train, can't get their door to lock. He works the jammed latch with his wrench until it clicks, then presses the wrench into their hand: keep it, it may stick again. A note: LIFESAVER. They go, with the wrench.",
+   "link": "therefore",
+   "light_source": "the hallway's timer light",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "needed",
+   "emotion_intensity": 4,
+   "device_state": "the wrench leaves with the neighbour; three notes on the lid",
+   "open_loop": "What did the wrench cost him?",
+   "closes_loop": "Who is at the hall door?",
+   "new_info_events": [
+    {
+     "t": 86.0,
+     "what": "a neighbour, a suitcase, a jammed lock"
+    },
+    {
+     "t": 88.4,
+     "what": "the wrench in the latch"
+    },
+    {
+     "t": 91.0,
+     "what": "click: it locks"
+    },
+    {
+     "t": 92.6,
+     "what": "he gives them the wrench"
+    },
+    {
+     "t": 94.4,
+     "what": "a note: LIFESAVER"
+    },
+    {
+     "t": 96.0,
+     "what": "they go, with the wrench"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 86.0,
+     "what": "the rattling lock"
+    },
+    {
+     "t": 91.0,
+     "what": "the click"
+    },
+    {
+     "t": 96.0,
+     "what": "the suitcase wheels"
+    }
+   ],
+   "cues": [
+    {
+     "id": "door_latch_86_2",
+     "t": 86.2,
+     "sfx": "door_latch",
+     "gain": 0.7
+    },
+    {
+     "id": "wrench_lift_88_4",
+     "t": 88.4,
+     "sfx": "wrench_lift",
+     "gain": 0.7
+    },
+    {
+     "id": "door_latch_90_0",
+     "t": 90.0,
+     "sfx": "door_latch",
+     "gain": 0.6
+    },
+    {
+     "id": "door_latch_91_0",
+     "t": 91.0,
+     "sfx": "door_latch",
+     "gain": 1.0
+    },
+    {
+     "id": "paper_slap_94_4",
+     "t": 94.4,
+     "sfx": "paper_slap",
+     "gain": 0.6
+    },
+    {
+     "id": "footstep_96_0",
+     "t": 96.0,
+     "sfx": "footstep",
+     "gain": 0.6
+    }
+   ],
+   "captions": [
+    {
+     "t": 87.0,
+     "dur": 3.0,
+     "text": "11:40 p.m. A stuck lock."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "toolkit",
+    "door",
+    "wrench",
+    "suitcase",
+    "note"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 86.0,
+     "size": "wide",
+     "angle": "the hallway",
+     "move": "drift",
+     "note": "the neighbour and the suitcase"
+    },
+    {
+     "start": 88.4,
+     "size": "insert",
+     "angle": "the latch",
+     "move": "push-in 3%",
+     "note": "the wrench works it"
+    },
+    {
+     "start": 92.0,
+     "size": "medium",
+     "angle": "the two of them",
+     "move": "push-in 3%",
+     "note": "the wrench handed over; the note"
+    },
+    {
+     "start": 95.4,
+     "size": "wide",
+     "angle": "the hallway",
+     "move": "hold",
+     "note": "they go; he stands with the kit"
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "start": 98.0,
+   "end": 104.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, night",
+   "beat": "Back inside: the water has reached the papers on his desk, his work. The ink runs.",
+   "link": "but",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "deflated",
+   "emotion_intensity": 2,
+   "device_state": "the kit empty; the desk soaked",
+   "open_loop": "What is it costing him?",
+   "closes_loop": "What did the wrench cost him?",
+   "new_info_events": [
+    {
+     "t": 98.0,
+     "what": "the door: water across the desk"
+    },
+    {
+     "t": 100.0,
+     "what": "his drawings, the ink running"
+    },
+    {
+     "t": 102.0,
+     "what": "he lifts a page: it tears"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 98.0,
+     "what": "the door"
+    },
+    {
+     "t": 102.0,
+     "what": "the page tears"
+    }
+   ],
+   "cues": [
+    {
+     "id": "door_latch_98_0",
+     "t": 98.0,
+     "sfx": "door_latch",
+     "gain": 0.7
+    },
+    {
+     "id": "drip_99_0",
+     "t": 99.0,
+     "sfx": "drip",
+     "gain": 0.8
+    },
+    {
+     "id": "paper_tear_102_0",
+     "t": 102.0,
+     "sfx": "paper_tear",
+     "gain": 0.7
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "desk",
+    "papers",
+    "pipe"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 98.0,
+     "size": "wide",
+     "angle": "from the door",
+     "move": "push-in 3%",
+     "note": "the desk under the water"
+    },
+    {
+     "start": 100.0,
+     "size": "insert",
+     "angle": "the papers",
+     "move": "push-in 3%",
+     "note": "the ink running; the page tears"
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "start": 104.0,
+   "end": 110.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, night",
+   "beat": "The stat card over the ruined desk: what he fixed today, out there and in here.",
+   "link": "therefore",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "flat",
+   "emotion_intensity": 2,
+   "device_state": "three notes on an empty kit",
+   "open_loop": "What will he do now?",
+   "closes_loop": "What is it costing him?",
+   "new_info_events": [
+    {
+     "t": 104.0,
+     "what": "stat: FIXED FOR OTHERS 3 / FIXED AT HOME 0"
+    },
+    {
+     "t": 107.0,
+     "what": "the kit on the desk, the notes on its lid"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 104.0,
+     "what": "the card"
+    }
+   ],
+   "cues": [
+    {
+     "id": "click_104_0",
+     "t": 104.0,
+     "sfx": "click",
+     "gain": 0.6
+    },
+    {
+     "id": "drip_107_0",
+     "t": 107.0,
+     "sfx": "drip",
+     "gain": 0.8
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "desk",
+    "toolkit"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 104.0,
+     "size": "medium",
+     "angle": "the desk",
+     "move": "push-in 3%",
+     "note": "the stat card"
+    },
+    {
+     "start": 107.0,
+     "size": "close",
+     "angle": "the kit and its notes",
+     "move": "drift",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "start": 110.0,
+   "end": 117.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, 3 a.m.",
+   "beat": "He mops. He wrings the towel, mops again, never looks up at the pipe. The stream outruns him.",
+   "link": "therefore",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "grinding",
+   "emotion_intensity": 2,
+   "device_state": "the floor wet wall to wall",
+   "open_loop": "Can the mop keep up?",
+   "closes_loop": "What will he do now?",
+   "new_info_events": [
+    {
+     "t": 110.0,
+     "what": "he mops"
+    },
+    {
+     "t": 112.0,
+     "what": "wrings the towel into the mug"
+    },
+    {
+     "t": 114.4,
+     "what": "the stream outruns him"
+    },
+    {
+     "t": 116.0,
+     "what": "he never looks up"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 110.0,
+     "what": "the mop"
+    },
+    {
+     "t": 112.0,
+     "what": "wringing"
+    },
+    {
+     "t": 114.4,
+     "what": "the stream"
+    }
+   ],
+   "cues": [
+    {
+     "id": "squelch_110_0",
+     "t": 110.0,
+     "sfx": "squelch",
+     "gain": 0.7
+    },
+    {
+     "id": "squelch_111_0",
+     "t": 111.0,
+     "sfx": "squelch",
+     "gain": 0.6
+    },
+    {
+     "id": "water_pour_112_0",
+     "t": 112.0,
+     "sfx": "water_pour",
+     "gain": 0.6
+    },
+    {
+     "id": "drip_114_4",
+     "t": 114.4,
+     "sfx": "drip",
+     "gain": 0.9
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "towel",
+    "mug",
+    "floor"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 110.0,
+     "size": "wide",
+     "angle": "the room",
+     "move": "drift",
+     "note": "him mopping, the pipe above"
+    },
+    {
+     "start": 112.0,
+     "size": "close",
+     "angle": "his hands wringing",
+     "move": "push-in 3%",
+     "note": ""
+    },
+    {
+     "start": 114.4,
+     "size": "medium",
+     "angle": "him on his knees",
+     "move": "push-in 3%",
+     "note": "the stream outruns him"
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "start": 117.0,
+   "end": 121.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, 5:40 a.m.",
+   "beat": "A knock. Through the peephole: a neighbour holding a bent umbrella. He reaches for the kit's handle.",
+   "link": "but",
+   "light_source": "the desk lamp, first grey at the window",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "pulled again",
+   "emotion_intensity": 2,
+   "device_state": "an empty kit in his hand",
+   "open_loop": "Will he answer the knock?",
+   "closes_loop": "Can the mop keep up?",
+   "new_info_events": [
+    {
+     "t": 117.0,
+     "what": "a knock"
+    },
+    {
+     "t": 118.2,
+     "what": "the peephole: a bent umbrella"
+    },
+    {
+     "t": 119.6,
+     "what": "his hand on the kit's handle"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 117.0,
+     "what": "the knock"
+    },
+    {
+     "t": 119.6,
+     "what": "the handle"
+    }
+   ],
+   "cues": [
+    {
+     "id": "knock_117_0",
+     "t": 117.0,
+     "sfx": "knock",
+     "gain": 0.9
+    },
+    {
+     "id": "knock_117_4",
+     "t": 117.4,
+     "sfx": "knock",
+     "gain": 0.8
+    },
+    {
+     "id": "rattle_hollow_119_6",
+     "t": 119.6,
+     "sfx": "rattle_hollow",
+     "gain": 0.5
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "door",
+    "toolkit"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 117.0,
+     "size": "medium",
+     "angle": "him turning to the door",
+     "move": "push-in 3%",
+     "note": "the knock"
+    },
+    {
+     "start": 118.2,
+     "size": "insert",
+     "angle": "the peephole",
+     "move": "hold",
+     "note": "a bent umbrella"
+    },
+    {
+     "start": 119.6,
+     "size": "close",
+     "angle": "his hand on the handle",
+     "move": "push-in 3%",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "start": 121.0,
+   "end": 123.0,
+   "act": 2,
+   "environment": "room",
+   "location": "his flat, 5:41 a.m.",
+   "beat": "Silence. The pipe groans once above him. His hand stays on the handle.",
+   "link": "therefore",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 1,
+   "emotion": "frozen",
+   "emotion_intensity": 1,
+   "device_state": "the pipe bulging at the crack",
+   "open_loop": "What is that groan?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 121.0,
+     "what": "the pipe groans"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 121.0,
+     "what": "the groan, then nothing"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pipe_groan_121_0",
+     "t": 121.0,
+     "sfx": "pipe_groan",
+     "gain": 0.7
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "silent",
+   "retention_role": "rock-bottom",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [],
+   "props": [
+    "pipe",
+    "toolkit"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 121.0,
+     "size": "close",
+     "angle": "the crack",
+     "move": "push-in 4%",
+     "note": "it bulges"
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "start": 123.0,
+   "end": 140.0,
+   "act": 3,
+   "environment": "room",
+   "location": "his flat, 5:41 a.m.",
+   "beat": "The pipe bursts. Spray soaks his blue-grey sweater; under the door the neighbour's shadow leaves. He drops the kit, kneels and grips the pipe bare-handed. The valve won't turn. One-handed, he opens the kit for an easy save: only empty cutouts, and three thank-you notes on the lid.",
+   "link": "but",
+   "light_source": "the desk lamp in the spray",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "shock, then clarity",
+   "emotion_intensity": 7,
+   "device_state": "the kit open and empty: three cutouts, three notes",
+   "open_loop": "How will he stop it with nothing?",
+   "closes_loop": [
+    "Will he fix it now?",
+    "How long can the pipe hold?",
+    "Will he answer the knock?",
+    "What is that groan?",
+    "How much is left in the kit?"
+   ],
+   "new_info_events": [
+    {
+     "t": 123.0,
+     "what": "the pipe bursts"
+    },
+    {
+     "t": 124.2,
+     "what": "the spray soaks him"
+    },
+    {
+     "t": 125.6,
+     "what": "the shadow under the door leaves"
+    },
+    {
+     "t": 127.0,
+     "what": "he grips the pipe bare-handed"
+    },
+    {
+     "t": 129.4,
+     "what": "the valve won't turn"
+    },
+    {
+     "t": 131.4,
+     "what": "he flips the kit open"
+    },
+    {
+     "t": 132.6,
+     "what": "the empty cutouts; three notes"
+    },
+    {
+     "t": 136.0,
+     "what": "he looks from the notes to his hands on the pipe"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 123.0,
+     "what": "the burst"
+    },
+    {
+     "t": 127.0,
+     "what": "his hands on the pipe: the spray chokes"
+    },
+    {
+     "t": 131.4,
+     "what": "the empty tray"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pipe_burst_123_0",
+     "t": 123.0,
+     "sfx": "pipe_burst",
+     "gain": 1.0
+    },
+    {
+     "id": "spray_123_2",
+     "t": 123.2,
+     "sfx": "spray",
+     "gain": 0.8
+    },
+    {
+     "id": "cloth_127_0",
+     "t": 127.0,
+     "sfx": "cloth",
+     "gain": 0.5
+    },
+    {
+     "id": "valve_creak_129_4",
+     "t": 129.4,
+     "sfx": "valve_creak",
+     "gain": 0.7
+    },
+    {
+     "id": "toolbox_snap_131_4",
+     "t": 131.4,
+     "sfx": "toolbox_snap",
+     "gain": 0.8
+    },
+    {
+     "id": "rattle_hollow_132_0",
+     "t": 132.0,
+     "sfx": "rattle_hollow",
+     "gain": 0.6
+    }
+   ],
+   "captions": [
+    {
+     "t": 133.0,
+     "dur": 3.2,
+     "text": "The wrench was for the valve."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "turn",
+   "share_moment": true,
+   "comment_moment": true,
+   "accent_allowed": [],
+   "ambience": [
+    "spray",
+    "room_tone"
+   ],
+   "props": [
+    "pipe",
+    "valve",
+    "toolkit",
+    "note",
+    "door"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 123.0,
+     "size": "wide",
+     "angle": "the room",
+     "move": "shake",
+     "note": "the burst"
+    },
+    {
+     "start": 125.0,
+     "size": "close",
+     "angle": "under the door",
+     "move": "hold",
+     "note": "the shadow leaves"
+    },
+    {
+     "start": 126.6,
+     "size": "medium",
+     "angle": "him at the pipe",
+     "move": "push-in 3%",
+     "note": "bare hands on the pipe"
+    },
+    {
+     "start": 129.0,
+     "size": "close",
+     "angle": "the valve",
+     "move": "hold",
+     "note": "won't turn"
+    },
+    {
+     "start": 131.0,
+     "size": "insert",
+     "angle": "the open kit",
+     "move": "push-in 4%",
+     "note": "empty cutouts, three notes"
+    },
+    {
+     "start": 135.4,
+     "size": "close",
+     "angle": "his face over his hands",
+     "move": "push-in 3%",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "start": 140.0,
+   "end": 152.0,
+   "act": 3,
+   "environment": "room",
+   "location": "his flat, 5:45 a.m.",
+   "beat": "He slides the empty kit under the leak as a catch-tray, wraps a cloth round the crack and holds it with both hands. The spray drops to a slow drip into the tray.",
+   "link": "therefore",
+   "light_source": "the desk lamp, the window paling",
+   "colour_temp": "neutral",
+   "brightness": 3,
+   "emotion": "steady",
+   "emotion_intensity": 5,
+   "device_state": "the empty kit under the leak, catching",
+   "open_loop": "Can he hold it till morning?",
+   "closes_loop": "How will he stop it with nothing?",
+   "new_info_events": [
+    {
+     "t": 140.0,
+     "what": "he slides the kit under the leak"
+    },
+    {
+     "t": 142.6,
+     "what": "a cloth round the crack"
+    },
+    {
+     "t": 145.0,
+     "what": "both hands, holding"
+    },
+    {
+     "t": 148.0,
+     "what": "the spray drops to a drip into the tray"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 140.0,
+     "what": "the kit slides"
+    },
+    {
+     "t": 142.6,
+     "what": "the cloth"
+    },
+    {
+     "t": 148.0,
+     "what": "drip into the tray"
+    }
+   ],
+   "cues": [
+    {
+     "id": "phone_slide_140_0",
+     "t": 140.0,
+     "sfx": "phone_slide",
+     "gain": 0.6
+    },
+    {
+     "id": "cloth_142_6",
+     "t": 142.6,
+     "sfx": "cloth",
+     "gain": 0.7
+    },
+    {
+     "id": "drip_148_0",
+     "t": 148.0,
+     "sfx": "drip",
+     "gain": 0.9
+    },
+    {
+     "id": "drip_150_0",
+     "t": 150.0,
+     "sfx": "drip",
+     "gain": 0.8
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "dip-fix",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "toolkit",
+    "cloth",
+    "pipe"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 140.0,
+     "size": "medium",
+     "angle": "him under the pipe",
+     "move": "push-in 3%",
+     "note": "the kit slid under"
+    },
+    {
+     "start": 142.6,
+     "size": "close",
+     "angle": "his hands and the cloth",
+     "move": "push-in 3%",
+     "note": ""
+    },
+    {
+     "start": 146.0,
+     "size": "wide",
+     "angle": "the room",
+     "move": "drift",
+     "note": "him holding the pipe, the kit catching"
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "start": 152.0,
+   "end": 166.0,
+   "act": 4,
+   "environment": "room",
+   "location": "his flat, 6:10 a.m.",
+   "beat": "First light. Gold across the floor reaches his wet hands on the cloth. Outside the window the umbrella neighbour walks by under the bent umbrella, managing. A squeak somewhere outside; he doesn't move. The door stays closed.",
+   "link": "therefore",
+   "light_source": "first light through the window (gold)",
+   "colour_temp": "warm",
+   "brightness": 6,
+   "emotion": "quiet, holding",
+   "emotion_intensity": 6,
+   "device_state": "the kit catching slow drips; his hands on the pipe",
+   "open_loop": null,
+   "closes_loop": "Can he hold it till morning?",
+   "new_info_events": [
+    {
+     "t": 152.0,
+     "what": "gold reaches the floor"
+    },
+    {
+     "t": 154.0,
+     "what": "the light on his hands"
+    },
+    {
+     "t": 157.0,
+     "what": "the umbrella neighbour passes the window"
+    },
+    {
+     "t": 160.0,
+     "what": "a squeak outside; he stays"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 152.0,
+     "what": "the rain stops"
+    },
+    {
+     "t": 160.0,
+     "what": "the squeak"
+    }
+   ],
+   "cues": [
+    {
+     "id": "drip_152_4",
+     "t": 152.4,
+     "sfx": "drip",
+     "gain": 0.7
+    },
+    {
+     "id": "drip_156_0",
+     "t": 156.0,
+     "sfx": "drip",
+     "gain": 0.7
+    },
+    {
+     "id": "squeak_160_0",
+     "t": 160.0,
+     "sfx": "squeak",
+     "gain": 0.6
+    },
+    {
+     "id": "drip_163_0",
+     "t": 163.0,
+     "sfx": "drip",
+     "gain": 0.7
+    }
+   ],
+   "captions": [
+    {
+     "t": 154.4,
+     "dur": 3.0,
+     "text": "6:10 a.m. It held."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "full",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "birdsong",
+    "room_tone"
+   ],
+   "props": [
+    "pipe",
+    "cloth",
+    "toolkit",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 152.0,
+     "size": "wide",
+     "angle": "the room at dawn",
+     "move": "push-in 3%",
+     "note": "the gold arrives"
+    },
+    {
+     "start": 155.0,
+     "size": "close",
+     "angle": "his hands on the cloth",
+     "move": "push-in 3%",
+     "note": "gold on wet hands"
+    },
+    {
+     "start": 158.0,
+     "size": "medium",
+     "angle": "him and the window",
+     "move": "drift",
+     "note": "the neighbour passes; the squeak; he stays"
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "start": 166.0,
+   "end": 180.0,
+   "act": 4,
+   "environment": "room",
+   "location": "his flat, morning",
+   "beat": "The final image: wet hands holding the cloth-wrapped pipe over the empty toolkit, a slow drip into it, in gold. The thesis.",
+   "link": "therefore",
+   "light_source": "first light (gold)",
+   "colour_temp": "warm",
+   "brightness": 6,
+   "emotion": "warm, aching",
+   "emotion_intensity": 5,
+   "device_state": "the empty kit catching the last drips",
+   "open_loop": null,
+   "closes_loop": "Will he fix his own pipe?",
+   "new_info_events": [
+    {
+     "t": 166.0,
+     "what": "the final image"
+    },
+    {
+     "t": 170.0,
+     "what": "the thesis"
+    },
+    {
+     "t": 173.6,
+     "what": "a drip lands in the tray: gold on the water"
+    },
+    {
+     "t": 177.0,
+     "what": "his thumbs ease on the cloth; it holds"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 166.0,
+     "what": "one drip into the tray"
+    }
+   ],
+   "cues": [
+    {
+     "id": "drip_166_4",
+     "t": 166.4,
+     "sfx": "drip",
+     "gain": 0.8
+    },
+    {
+     "id": "drip_171_0",
+     "t": 171.0,
+     "sfx": "drip",
+     "gain": 0.6
+    },
+    {
+     "id": "drip_176_0",
+     "t": 176.0,
+     "sfx": "drip",
+     "gain": 0.5
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "full",
+   "retention_role": "mirror",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "birdsong",
+    "room_tone"
+   ],
+   "props": [
+    "pipe",
+    "cloth",
+    "toolkit"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 166.0,
+     "size": "close",
+     "angle": "his hands, the pipe, the kit below",
+     "move": "push-in 3%",
+     "note": "the final image"
+    },
+    {
+     "start": 170.0,
+     "size": "wide",
+     "angle": "the room, gold",
+     "move": "pull-out 4%",
+     "note": "the thesis over it"
+    }
+   ]
+  }
+ ]
 }
