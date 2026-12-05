@@ -1616,80 +1616,80 @@
   }
  ],
  "villain_lines": [],
- "integrated_lufs": -15.01,
+ "integrated_lufs": -15.03,
  "true_peak_dbtp": -1.6,
  "clipping": false,
  "scenes_phone_lufs": {
   "s1": {
-   "phone_lufs": -19.02,
+   "phone_lufs": -18.72,
    "silent_planned": false
   },
   "s2": {
-   "phone_lufs": -18.98,
+   "phone_lufs": -18.68,
    "silent_planned": false
   },
   "s3": {
-   "phone_lufs": -19.78,
+   "phone_lufs": -19.52,
    "silent_planned": false
   },
   "s4": {
-   "phone_lufs": -21.61,
+   "phone_lufs": -21.48,
    "silent_planned": false
   },
   "s5": {
-   "phone_lufs": -19.96,
+   "phone_lufs": -19.75,
    "silent_planned": false
   },
   "s6": {
-   "phone_lufs": -19.47,
+   "phone_lufs": -19.21,
    "silent_planned": false
   },
   "s7": {
-   "phone_lufs": -19.36,
+   "phone_lufs": -19.07,
    "silent_planned": false
   },
   "s8": {
-   "phone_lufs": -19.41,
+   "phone_lufs": -20.75,
    "silent_planned": false
   },
   "s9": {
-   "phone_lufs": -19.06,
+   "phone_lufs": -18.78,
    "silent_planned": false
   },
   "s10": {
-   "phone_lufs": -19.35,
+   "phone_lufs": -19.14,
    "silent_planned": false
   },
   "s11": {
-   "phone_lufs": -19.24,
+   "phone_lufs": -18.94,
    "silent_planned": false
   },
   "s12": {
-   "phone_lufs": -18.98,
+   "phone_lufs": -18.68,
    "silent_planned": false
   },
   "s13": {
-   "phone_lufs": -57.51,
+   "phone_lufs": -57.21,
    "silent_planned": true
   },
   "s14": {
-   "phone_lufs": -19.18,
+   "phone_lufs": -19.21,
    "silent_planned": false
   },
   "s15": {
-   "phone_lufs": -19.32,
+   "phone_lufs": -19.64,
    "silent_planned": false
   },
   "s16": {
-   "phone_lufs": -19.96,
+   "phone_lufs": -19.78,
    "silent_planned": false
   },
   "s17": {
-   "phone_lufs": -21.17,
+   "phone_lufs": -21.02,
    "silent_planned": false
   },
   "s18": {
-   "phone_lufs": -19.76,
+   "phone_lufs": -19.55,
    "silent_planned": false
   }
  }

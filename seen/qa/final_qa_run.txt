@@ -6,10 +6,10 @@
 | 3 | 3 BLACK/FROZEN | PASS |  |  | no unplanned black or frozen frames |
 | 4 | 4 COLOUR RULE | PASS |  |  | sunrise gold only in Act IV |
 | 5 | 5 DURATION | PASS |  |  | mp4 is 165.500 s, timeline says 165.500 s |
-| 6 | 6 LOUDNESS | PASS |  |  | integrated -15.0 LUFS (target -16..-14) |
+| 6 | 6 LOUDNESS | PASS |  |  | integrated -15.03 LUFS (target -16..-14) |
 | 6 | 6 LOUDNESS | PASS |  |  | true peak -1.6 dBTP (must be below -1.0) |
-| 6 | 6 LOUDNESS | PASS |  |  | phone-simulated scenes within 0.5 dB (quietest: s5) |
-| 7 | 7 SYNC | PASS |  |  | 65 cues + 0 villain lines; worst offset 0.00 ms (1 frame = 33.3 ms) |
+| 6 | 6 LOUDNESS | PASS |  |  | phone-simulated scenes within 2.8 dB (quietest: s4) |
+| 7 | 7 SYNC | PASS |  |  | 269 cues + 0 villain lines; worst offset 0.00 ms (1 frame = 33.3 ms) |
 | 8 | 8 SILENCE | PASS | 1:47.50 | s13 | 2.0 s of near-silence before the hit at 109.50 s; background -101.3 dB below the film's median level |
 | 9 | 9 OUTPUT | INFO |  |  | 12 frames pulled from the mp4: qa/final_contact_sheet.png |
 | 10 | 10 HOOK | PASS | 0:00.00 | s1 | motion within 0.3 s |
@@ -26,8 +26,8 @@
 | 15 | 15 OPEN LOOPS | PASS |  |  | every question opened is answered |
 | 16 | 16 PROMISE DELIVERY | PASS |  |  | device on screen from 0.0 s (his message to Sam, 'Seen 8:02', no reply); promise: A young man reads meaning into one unanswered message for a whole day, until he sees his own unanswered message from the other side. |
 | 17 | 17 LOOP/BRIDGE | PASS |  |  | mirror ending repeats the opening action ('tick') in the last scene |
-| 18 | 18 AUDIO PATTERN INTERRUPTS | PASS |  |  | a planned sonic change at least every 5.4 s |
-| 18 | 18 AUDIO PATTERN INTERRUPTS | WARN |  |  | 15/22 planned changes are audible as a 3 dB+ jump |
+| 18 | 18 AUDIO PATTERN INTERRUPTS | PASS |  |  | a planned sonic change at least every 6.2 s |
+| 18 | 18 AUDIO PATTERN INTERRUPTS | WARN |  |  | 11/20 planned changes are audible as a 3 dB+ jump |
 | 19 | 19 SHOT VARIETY | PASS |  |  | 49 shots: wide 8, medium 14, close 14, insert 13 |
 | 20 | 20 SILHOUETTE | PASS |  |  | no lost limbs, no covered faces |
 | 21 | 21 STORY CHAIN | PASS |  |  | every beat links with therefore/but; device planted 13x before the turn; 3 attempts fail differently |

@@ -122,3 +122,6 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
 - Mix: foley lifted, the score at 0.6; every foley sound measured over score+ambience at its peak: +5 to +24 dB
   (phone keys +6.7 median; held-backspace repeats softer by design). 269 cues.
 - After a picture change: render, then python foley.py, then audio.mix (the taps follow the new frame log).
+- Checked on the final file's frame log: 112 thumb touch-downs, 108 sounded within 1 frame. The 4 silent ones are rests
+  (thumb held 0.77 s+); the one press with no touch-down is s15's held backspace (thumb already down at the cut).
+  qa on the mp4: 0 FAIL, 1 WARN (18: 11/20 changes jump 3 dB). v3 sent to the director.
