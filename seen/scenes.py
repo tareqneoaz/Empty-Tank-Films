@@ -143,6 +143,7 @@ class Double(TeeHero):
 HERO = TeeHero()
 GHOST = Double()
 SAM = TeeHero("sam", tee=C.LINE_COAT)
+MAYA = TeeHero("maya", tee=C.LINE_BOAT)        # his sister: light blue-grey (never cyan, crimson or gold)
 
 # ----------------------------------------------------------------- expressions
 EYE = dict(brow=0.0, raise_=0.0, lid=0.05, mouth=0.0, open=0.0, bags=0.0, slump=0.0)
@@ -832,7 +833,7 @@ def s3(f):
         hud(f)
         return
     zoom = {0: 1.3, 2: 3.0, 3: 2.0}[i]
-    cy = {0: 560, 2: 470, 3: 560}[i]
+    cy = {0: 560, 2: 420, 3: 500}[i]
     brake = ev(f, "the bus brakes")
     cam(f, 760 if i else 900, cy, zoom, u, push_of(f, i) or 0.02, shake=6 * math.exp(-5 * max(0, t - brake)) if t > brake else 0)
     with f.layer(1.0):
@@ -907,8 +908,8 @@ def s5(f):
     t = f.time()
     t_in, t_shut = ev(f, "phone into the drawer"), ev(f, "the drawer shuts")
     opened = win(t, t_in - 0.6, t_in - 0.2) * (1 - win(t, t_shut - 0.4, t_shut))
-    zoom = {0: 1.2, 1: 3.0, 2: 1.8}[i]
-    cx, cy = {0: (900, 560), 1: (930, 720), 2: (960, 560)}[i]
+    zoom = {0: 1.2, 1: 1.7, 2: 1.8}[i]
+    cx, cy = {0: (900, 560), 1: (900, 560), 2: (960, 560)}[i]
     cam(f, cx, cy, zoom, u, push_of(f, i), shake=5 * math.exp(-8 * max(0, t - t_shut)) if t > t_shut else 0)
     with f.layer(1.0):
         office(f, opened, phone_in_drawer=t >= t_in)
@@ -929,14 +930,14 @@ def s6(f):
     t = f.time()
     t_open = ev(f, "relapse")
     opened = win(t, t_open, t_open + 0.6)
-    zoom = {0: 3.0, 1: 3.0, 2: 1.8}[i]
-    cx, cy = {0: (900, 470), 1: (930, 720), 2: (960, 560)}[i]
+    zoom = {0: 3.0, 1: 1.8}[i]
+    cx, cy = {0: (900, 470), 1: (920, 570)}[i]
     cam(f, cx, cy, zoom, u, push_of(f, i))
     with f.layer(1.0):
         office(f, opened if t < ev(f, "the phone: Seen") else 1.0 - win(t, ev(f, "check eleven"), ev(f, "check eleven") + 0.4),
                phone_in_drawer=t < ev(f, "the phone: Seen"))
         expr = blend(QUIET, X(brow=-0.2, lid=0.35, mouth=-0.1), win(t, 0.5, 1.5))
-        if t < ev(f, "insert: the drawer"):
+        if t < ev(f, "medium: the drawer"):
             out, p = desk_hero(f, t, expr, typing=True)
         elif t < ev(f, "the phone: Seen"):
             out, p = desk_hero(f, t, expr, drawer_hand=(DRAWER_HANDLE[0] - DRAWER_OUT * opened - 5 - rig.HAND, DRAWER_HANDLE[1]), lean=0.35)
@@ -958,7 +959,7 @@ def photo_view(f, u, t):
         c.drawCircle(cx + 62, py + 280, 26, P(C.STICK_CREAM))         # a hand round each cup (in the photo)
         c.drawCircle(cx + 62, py + 280, 26, P(C.STICK_CONTOUR, stroke=3))
     c.drawRect(R(px, py, pw, ph), P(C.LINE_INK, stroke=2))
-    world.text(c, "sunday crew", x + 40, py + ph + 70, 38)
+    world.text(c, "posted 9:58", x + 40, py + ph + 70, 38, h=C.LINE_LIGHT_GREY)
     c.restore()
 
 
@@ -1151,7 +1152,7 @@ def s12(f):
     k = ev(f, "stat:")
     if t >= k:
         f.c.drawRect(R(0, 0, C.W, C.H), P(C.LINE_BG, 0.7 * win(t, k, k + 0.5)))   # the room steps back
-        world.stat_card(f.c, "54 CHECKS", "0 WORDS SAID", t - k)
+        world.stat_card(f.c, "54 CHECKS", "0 WORDS OUT LOUD", t - k)
     else:
         hud(f)
 
@@ -1187,27 +1188,75 @@ def chat_list(f, u, rows, push=0.03):
     c.restore()
 
 
-def split(f, u, t, both):
-    """Left: his phone, Sam, Seen 10:32. Right: Maya's phone in her kitchen, 'little bro', Seen 15:10."""
+MAYA_X = 3000                      # her kitchen, far from his in world space (each half is clipped to its own set)
+
+
+def maya_kitchen(f):
+    c = f.c
+    world.bulb(c, MAYA_X - 40, 300, 560, 0.85, C.LAMP_LIGHT)
+    c.drawRect(R(MAYA_X - 700, FLOOR, 1400, 400), P(C.FMM_TILE_FILL))
+    c.drawLine(MAYA_X - 700, FLOOR, MAYA_X + 700, FLOOR, P(C.LINE_INK, 0.55, stroke=2.5))
+    c.drawRect(R(MAYA_X + 60, 230, 240, 220), P(C.LINE_SKY_NIGHT))
+    c.drawRect(R(MAYA_X + 60, 230, 240, 220), P(C.LINE_INK, stroke=3))
+    c.drawLine(MAYA_X + 180, 230, MAYA_X + 180, 450, P(C.LINE_INK, stroke=2.5))
+    lined(c, R(MAYA_X - 560, 640, 420, 220), r=4)                       # her counter, a kettle on it
+    lined(c, R(MAYA_X - 420, 590, 60, 50), r=10, fill=C.LINE_PROP)
+    for k in range(2):
+        lined(c, R(MAYA_X + 380, 300 + k * 90, 200, 10), r=3)
+    f.solid("her counter", (MAYA_X - 560, 640, 420, 220))
+
+
+def split_people(f, u, t):
+    """Before the phones: him in his kitchen (left), Maya in hers (right), facing each other across the line,
+    each holding a phone and checking it."""
     c = f.c
     c.drawColor(world.col(C.LINE_BG))
-    z = 1.0 + 0.03 * ease_in_out(u)
+    z = 1.55 * (1 + 0.02 * ease_in_out(u))
+    for side in (0, 1):
+        c.save()
+        c.clipRect(R(side * 960, 0, 960, C.H))
+        if side == 0:
+            f.cam = Cam(cx=850 + 480 / z, cy=540, zoom=z)
+            with f.layer(1.0):
+                kitchen(f)
+                kitchen_hero(f, t, CAUGHT, phone="held")
+        else:
+            f.cam = Cam(cx=MAYA_X - 30 - 480 / z, cy=540, zoom=z)
+            with f.layer(1.0):
+                maya_kitchen(f)
+                look = 0.55 + 0.45 * math.cos(t * 4.2)                  # she checks it, lowers it, checks again
+                p = stand_pose(MAYA_X - 30, t, X(brow=0.25, raise_=0.15, lid=0.1, mouth=-0.05), facing=-1, lean=0.06)
+                phone_glow_face(p, look)
+                ph = held_phone(f, MAYA, p, t, look)
+                f.character(MAYA, p, touch={"hand_near": ph.grip()})
+        c.restore()
+    c.drawRect(R(957, 0, 6, C.H), P(C.SYSTEM_CYAN, 0.9))
+    c.drawRect(R(950, 0, 20, C.H), P(C.SYSTEM_CYAN, 0.25, blur=10))
+    f.cam = Cam()
+
+
+def split(f, u, t, both):
+    """Left: his phone, Sam, Seen 10:32. Right: Maya's phone, 'little bro', Seen 15:10. The same layout; the camera
+    pushes in on both stamps until they fill the frame side by side."""
+    c = f.c
+    c.drawColor(world.col(C.LINE_BG))
+    z = 1.0 + 0.65 * ease_in_out(u)
     for side, (name, msgs, st, bg) in enumerate([
             ("Sam", ["coffee later?", "btw no rush on coffee :)"], "Seen 10:32", C.LINE_SKY_NIGHT),
-            ("little bro", ["sunday lunch at mum's?", "1 or 2?", "?"], "Seen 15:10", C.LINE_SKY_DAWN)]):
+            ("little bro", ["sunday lunch at mum's?", "1 or 2?", "?"], "Seen 15:10", C.LINE_SKY_NIGHT)]):
         cx = 480 + side * 960
         c.save()
         c.clipRect(R(side * 960, 0, 960, C.H))
         c.drawRect(R(side * 960, 0, 960, C.H), P(C.mix(C.LINE_BG, bg, 0.5)))
-        if side:                                              # her kitchen: a window, a shelf
-            c.drawRect(R(1580, 160, 260, 200), P(C.LINE_SKY_DAWN))
-            c.drawRect(R(1580, 160, 260, 200), P(C.LINE_INK, stroke=3))
-            c.drawLine(1000, 820, 1300, 820, P(C.LINE_INK, stroke=3))
         pool_of_light(c, (cx, 640), 520, C.SCREEN_GLOW, 0.14)
+        x, y, w, h = cx - 340, 110, 680, 1000
+        yy = y + 180
+        for m in msgs:
+            yy += 36 + 40 + 12
+        focus = (x + w - 150, yy - 10)                       # the stamp: where the push lands
         c.translate(cx, 540)
         c.scale(z, z)
-        c.translate(-cx, -540)
-        x, y, w, h = cx - 340, 110, 680, 1000
+        c.translate(-(cx + (focus[0] - cx) * (z - 1) / z * 1.2), -(540 + (focus[1] - 540) * (z - 1) / z * 1.2))
         lined(c, R(x, y, w, h), r=66, fill=C.LINE_PROP_DARK, width=3)
         c.drawRoundRect(R(x + 20, y + 20, w - 40, h - 40), 50, 50, P(C.mix(C.LINE_FILL_COOL, C.SCREEN_GLOW, 0.1)))
         header(c, x + 20, y + 20, w - 40, name)
@@ -1236,7 +1285,10 @@ def s14(f):
         hud(f)
         return
     if i == 2:
-        both = win(t, ev(f, "both Seen stamps"), ev(f, "both Seen stamps") + 0.3)
+        split_people(f, u, t)
+        return
+    if i == 3:
+        both = win(t, ev(f, "push in"), ev(f, "push in") + 0.3)
         split(f, u, t, both)
         return
     cam(f, 920, 470, 3.2, u, push_of(f, i))
@@ -1260,7 +1312,7 @@ def s15(f):
                     ("1pm. see you sunday", True, win(t, s1t, s1t + 0.2)), ("yay. see u x", False, win(t, rep, rep + 0.2))]
             thread(f, u, "maya", msgs, draft=draft, cursor=t < s1t, sent=1.0 - win(t, s1t, s1t + 0.4) if t >= s1t else 0)
         elif t < sam:
-            thread(f, u, "friday crew", [("who's in friday?", False, 1.0), ("in", True, win(t, jo + 0.3, jo + 0.5))])
+            thread(f, u, "friday crew", [("who's in friday?", False, 1.0), ("in. see you fri", True, win(t, jo + 0.1, jo + 0.3))])
         else:
             thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                    stamp_txt="Seen 10:32")

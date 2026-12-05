@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **STOP B** (Concept Pack done, plan qa clean). Direction A, "one day, five places", picked at STOP A.
+Status: **animatic locked** (STOP C fixes applied 2026-12-05); next: build batch 1. Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -42,3 +42,14 @@ Status: **STOP B** (Concept Pack done, plan qa clean). Direction A, "one day, fi
 ## Open at STOP B (resolved above)
 - The 86-121 s sag; the thesis over the last shot vs on black; caption 99.4 "He'll answer her later." (explains the clue).
 - Sam needs a design (not cyan, crimson or gold). Director rule "caption for every action" vs silent + ≤10 captions.
+
+## STOP C (director 2026-12-05: "Fix all")
+Panel (scroller, target viewer, veteran director) on contact sheets + words only. Applied:
+- The split is human: him (left) and Maya (right, light blue-grey tee, her own kitchen) facing each other across
+  the cyan line, each checking a phone; then a push-in until "Seen 10:32 | Seen 15:10" fill the frame together.
+- Tighter: morning bus 12 -> 9 s, drawer 10 -> 7 s (his head in frame), relapse 8 -> 6 s (two shots), walk 8 -> 5 s.
+  Runtime 165.5 s. The turn still peaks in the window (66-76%).
+- Stat card: "54 CHECKS / 0 WORDS OUT LOUD". Sam's photo labelled "posted 9:58". His group-chat reply reads
+  "in. see you fri" and lands at once. The double's first line: "busy? sure."
+- Not applied: the panel asked to show why Sam was silent. The seed keeps Sam's motives ambiguous; Sam stays unreadable.
+- qa --animatic clean; frame checks clean on the preview; exposure film 0.174, darkest shot 0.101.

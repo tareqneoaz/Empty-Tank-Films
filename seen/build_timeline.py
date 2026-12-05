@@ -35,7 +35,7 @@ S("s1", 0.0, 9.0, 1, "bedroom", "his bedroom, morning",
   [(0.2, "send"), (1.2, "the seen pop"), (6.6, "the lock click")],
   [(0.2, "tick", 0.7), (1.2, "click", 0.6), (6.6, "click", 0.5)],
   [(0.3, 3.4, "Sent 8:01. Seen 8:02.")],
-  [(6.7, 2.3, "they've seen it.")],
+  [(6.7, 2.3, "busy? sure.")],
   "quiet", "hook",
   [(0.0, "insert", "his phone, face on", "push-in 3%", "the send, Delivered, Seen"),
    (3.0, "medium", "eye level, side on", "push-in 3%", "him in bed, the phone at his chest"),
@@ -105,7 +105,7 @@ S("s5", 40.0, 50.0, 2, "office", "his desk at work",
   [(43.4, 3.0, "Phone in the drawer.")],
   [], "warm", "dip-fix",
   [(40.0, "wide", "eye level", "push-in 3%", "the office, his desk by a window"),
-   (41.4, "insert", "the drawer", "hold", "the phone dropped in, the drawer shut"),
+   (41.4, "close", "side on, low", "hold", "the phone dropped in, the drawer shut"),
    (44.4, "medium", "side on", "push-in 3%", "he works, at ease")],
   (10, "OFFICE, 9:11"), ambience=["room_tone"], props=["desk", "drawer", "monitor", "mug"])
 
@@ -113,15 +113,14 @@ S("s6", 50.0, 58.0, 2, "office", "his desk at work",
   "Eleven minutes. His eyes drift to the drawer. The relapse: the drawer slides open; the phone; Seen 8:02.",
   "but", "the desk lamp and the monitor", "neutral", 4, "itchy, then caught again", 3,
   "Seen 8:02 in the open drawer", "What is Sam doing instead?", "How long can he leave it?",
-  [(50.0, "close: his eyes drift down"), (52.0, "insert: the drawer"), (53.4, "relapse: the drawer slides open after eleven minutes"),
+  [(50.0, "close: his eyes drift down"), (52.0, "medium: the drawer"), (53.4, "relapse: the drawer slides open after eleven minutes"),
    (55.0, "the phone: Seen 8:02"), (56.6, "check eleven")],
   [(53.4, "the drawer"), (56.6, "check")],
   [(53.4, "paper_rustle", 0.5), (56.6, "click", 0.4)],
   [(51.0, 3.0, "Eleven minutes.")],
   [], "tired", "pain",
   [(50.0, "close", "eye level", "push-in 3%", "his eyes slide to the drawer"),
-   (52.0, "insert", "the drawer", "push-in 4%", "his hand, the drawer sliding open"),
-   (55.0, "medium", "side on", "hold", "the phone back in his hand")],
+   (52.0, "medium", "side on", "push-in 3%", "his hand, the drawer sliding open, the phone back in his hand")],
   (11, "OFFICE, 9:22"), ambience=["room_tone"], props=["drawer", "phone"])
 
 S("s7", 58.0, 70.0, 2, "office", "his desk at work",
@@ -207,7 +206,7 @@ S("s12", 113.0, 119.0, 2, "kitchen", "his kitchen, night",
   "Dinner going cold. The phone face up beside the plate: Seen 8:02. The stat card.",
   "therefore", "the cooker hood light (neutral)", "cool", 2, "flat", 2,
   "Seen 8:02 next to a cold plate", "What is all this checking costing him?", "Will he ever stop checking?",
-  [(113.0, "wide: the kitchen, one plate"), (114.6, "stat: 54 CHECKS / 0 WORDS SAID"), (117.4, "the phone glows again")],
+  [(113.0, "wide: the kitchen, one plate"), (114.6, "stat: 54 CHECKS / 0 WORDS OUT LOUD"), (117.4, "the phone glows again")],
   [(113.0, "the kitchen hum"), (114.6, "the stat card")],
   [(114.6, "heartbeat", 0.35)],
   [], [], "quiet", "pain",
@@ -234,13 +233,14 @@ S("s14", 121.0, 136.0, 3, "kitchen", "his kitchen, night",
   "his own Seen under Maya's message", None, ["Why is Sam online and not answering?", "What will he do in the silence?"],
   [(121.0, "the phone turned back over: maya at the top"), (122.6, "he opens Maya's thread"),
    (124.0, "he types 'sorry!! saw it, got busy'"), (126.6, "the cursor blinks after 'got busy'"),
-   (128.6, "split: his phone and Maya's, the same layout"), (130.6, "both Seen stamps land on the same frame"), (133.0, "close: he looks from one to the other")],
+   (128.6, "split: him and Maya, each in a kitchen, each checking a phone"), (130.6, "push in: both Seen stamps on the same frame"), (133.0, "close: he looks from one to the other")],
   [(121.0, "the turn-over"), (128.6, "the split")],
   [(121.0, "thud", 0.9), (124.0, "pencil", 0.3), (128.6, "shimmer", 0.6)],
   [], [], "open", "turn",
   [(121.0, "insert", "his phone, face on", "hold", "maya at the top of the list; the typed excuse"),
    (126.4, "close", "eye level", "push-in 4%", "his eyes on 'got busy'"),
-   (128.6, "wide", "split screen", "push-in 3%", "left: his phone, Sam, Seen 10:32; right: Maya's phone in her hand, his name in the header, Seen 15:10"),
+   (128.6, "medium", "split screen", "hold", "left: him in his kitchen, phone up; right: Maya in hers, facing him across the line, checking her phone"),
+   (130.6, "insert", "split screen", "push-in 30%", "both phones face on, the same layout: Seen 10:32 | Seen 15:10, landing together"),
    (133.0, "close", "eye level", "push-in 3%", "his face, between the two")],
   (54, "KITCHEN, 21:49"), ambience=["room_tone"], props=["phone", "Maya's phone"], accent=["system"],
   share=True, comment=True)
@@ -339,8 +339,18 @@ TL = {
 }
 
 def warp(t):
-    """STOP B (2026-12-05): the bus home cut 7 -> 3.5 s; the split held 2 s longer (6.4 s). Times above are pre-STOP-B."""
-    return t if t < 113.0 else (t - 3.5 if t < 133.0 else t - 1.5)
+    """Times above are the Concept Pack plan; this maps them to the cut.
+    STOP B (2026-12-05): the bus home cut 7 -> 3.5 s; the split held 2 s longer (6.4 s).
+    STOP C (2026-12-05): the morning bus 12 -> 9 s, the drawer 10 -> 7 s, the relapse 8 -> 6 s, the walk 8 -> 5 s."""
+    for a, b, c, d in SEGMENTS:
+        if a <= t < b:
+            return c + (t - a) * (d - c) / (b - a)
+    return 165.5 if t >= 178.0 else t
+
+
+SEGMENTS = [(0, 18, 0, 18), (18, 30, 18, 27), (30, 40, 27, 37), (40, 50, 37, 44), (50, 58, 44, 50),
+            (58, 109.5, 50, 101.5), (109.5, 113, 101.5, 101.5), (113, 133, 101.5, 121.5), (133, 146, 123.5, 136.5),
+            (146, 154, 136.5, 141.5), (154, 178, 141.5, 165.5)]
 
 
 for sc in SCENES:
