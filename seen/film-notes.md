@@ -62,4 +62,5 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
   s1 presses send; s2/s3 rest on the glass. Batch 2/3 inserts (s7, s8 typing, s11, s15) get it when built.
 - Captions: Caveat Bold (OFL, toolkit/assets/fonts) at 88 px via C.CAPTION_FONT, captions only. Engine: new
   C.CAPTION_FONT and C.LINE_VOICE_SIZE (the line look tied the voices' size to captions; the double stays Plex 60).
-- Open: at "Sam works here." (~29.5 s) his head passes over Sam's in the window: not in the notes, not changed.
+- Sam overlap (director: "Fix the Sam overlap"): the cafe door now stands LEFT of the window (as inside, s17); he
+  reaches it before he is near Sam, who works at the far end, back turned; he walks on slowly after. qa s4 clean.

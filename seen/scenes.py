@@ -744,10 +744,11 @@ def riders(f, t, jolt=0.0, dim=0.6):
         f.character(RIDER_POLE, p, touch={"hand_near": grip})
 
 
-CAFE_WIN = (760, 360, 480, 400)
-DOOR = (1260, 400, 150, 460)
-HANDLE = (1284, 650)
-COUNTER_OUT = (800, 640, 420, 120)
+CAFE_WIN = (900, 360, 400, 400)    # the door on the left, the window right of it (as the inside, s17): he reaches
+DOOR = (720, 400, 150, 460)         # the door before he is ever in front of Sam, who works at the window's far end
+HANDLE = (744, 650)
+COUNTER_OUT = (940, 640, 350, 120)
+SAM_FRONT_X = 1180
 
 
 def cafe_front(f, t):
@@ -755,7 +756,7 @@ def cafe_front(f, t):
     c.drawColor(world.col(C.LINE_BG))
     pool_of_light(c, (1000, 560), 760, C.LAMP_LIGHT, 0.20)
     floor(c, C.LINE_FILL, C.LINE_PROP)
-    lined(c, R(700, 260, 760, 600), r=6)                        # the facade
+    lined(c, R(690, 260, 660, 600), r=6)                        # the facade
     x, y, w, h = CAFE_WIN
     c.drawRect(R(x, y, w, h), P(C.mix(C.LINE_FILL, C.LAMP_LIGHT, 0.10)))
     c.save()
@@ -764,9 +765,9 @@ def cafe_front(f, t):
     cx, cy, cw, ch = COUNTER_OUT
     for k in range(3):
         lined(c, R(cx + 40 + k * 70, cy - 46, 40, 46), r=6, fill=C.LINE_PROP)
-    p = stand_pose(880, t, NEUTRAL, lean=0.14, facing=1, look=(1, 0.6))
-    wipe = (965 + 30 * math.sin(t * 2.4), cy - rig.HAND - 1)
-    f.character(SAM, p, touch={"hand_near": wipe, "hand_far": (930, cy - rig.HAND - 1)})
+    p = stand_pose(SAM_FRONT_X, t, NEUTRAL, lean=0.14, facing=1, look=(1, 0.6))     # back turned to the street door
+    wipe = (SAM_FRONT_X + 85 + 22 * math.sin(t * 2.4), cy - rig.HAND - 1)
+    f.character(SAM, p, touch={"hand_near": wipe, "hand_far": (SAM_FRONT_X + 50, cy - rig.HAND - 1)})
     lined(c, R(cx, cy, cw, ch), r=4)                          # the counter, in front of Sam
     # no f.solid here: the counter stands behind the glass, out of reach of anyone on the street
     c.restore()
@@ -1044,13 +1045,13 @@ def s4(f):
     t = f.time()
     slow, lift, stop, out = ev(f, "he slows"), ev(f, "his hand lifts"), ev(f, "the hand stops"), ev(f, "phone out")
     if t < slow:
-        x = 300 + 860 * (t / slow)
+        x = 620 - 200 * (slow - t)                          # in from the left: the door comes before the window
     elif t < stop:
-        x = 1160 + 30 * win(t, slow, lift)
+        x = 620 + 30 * win(t, slow, lift)
     else:
-        x = 1190 + 140 * (t - stop)
+        x = 650 + 100 * (t - stop)                          # he walks on slowly, reading: still clear of Sam at the cut
     walking = 1.0 if (t < slow or t > stop) else 0.0
-    camx = {0: x + 120, 1: 1230, 2: x + 60}[i]
+    camx = {0: 700 + 0.15 * (x - 650), 1: HANDLE[0] - 54, 2: x + 60}[i]
     zoom = {0: 1.35, 1: 2.6, 2: 1.8}[i]
     cam(f, camx, {0: 560, 1: 600, 2: 560}[i], zoom, u, push_of(f, i))
     with f.layer(1.0):
