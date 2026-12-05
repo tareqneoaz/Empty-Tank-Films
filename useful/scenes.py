@@ -1436,8 +1436,8 @@ def s16(f):
     cam(f, *{0: (CRACK[0] + 50, CRACK[1] + 50, 2.8), 1: (880, 480, 1.7), 2: (960, 540, 1.0)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
-        kx = 1180 - 330 * win(t, slides, slides + 0.8)
-        Kit(kx, FLOOR, open_=1.0).draw(f.c, [], 0, wet=win(t, slides + 1.0, 8.0))
+        kx = KIT_LEFT[0] + (CRACK[0] - KIT_LEFT[0]) * win(t, slides, slides + 0.8)     # along the desk, under the leak
+        Kit(kx, DESK[1], open_=1.0).draw(f.c, [], 0, wet=win(t, slides + 1.0, 8.0))
         p = tiptoe(stand_pose(BESIDE, t, blend(STRAIN, CLEAR, win(t, lets, lets + 0.6)), facing=-1, lean=-0.05,
                               look=(-0.8, -0.8)), 20)
         hip = HERO.skeleton(p, t)["hip"]
@@ -1453,9 +1453,12 @@ def s16(f):
                      "hand_far": aim(HERO, p, t, (CRACK[0] + 24, CRACK[1] - wind), side="hand_far")}
             f.character(HERO, p, touch=touch)
         else:
-            p = low_kneel_pose(kx + 150, t, CLEAR, facing=-1, lean=0.8, look=(-1, 0.8))
-            if t < slides + 1.0:
-                f.character(HERO, p, touch={"hand_near": aim(HERO, p, t, (kx + Kit.W / 2 - 4, FLOOR - 40))})
+            p = stand_pose(BESIDE + 40, t, CLEAR, facing=-1, lean=0.1, look=(-1, 0.5))
+            if slides - 0.6 <= t < slides + 1.0:                 # his hand on the kit's end, drawing it under the leak
+                grab = (kx + Kit.W / 2 - 4, DESK[1] - 40)
+                k = HERO.skeleton(p, t)
+                rest = (k["sh"][0] - 10, DESK[1] - 60)               # in from above the desk
+                f.character(HERO, p, touch={"hand_near": aim(HERO, p, t, lerp(rest, grab, win(t, slides - 0.6, slides)))})
             else:
                 f.character(HERO, p)
 
@@ -1466,12 +1469,12 @@ def s17(f):
     t = f.time()
     turns, rises, stops, back, strain, gives = (ev(f, "he stands and turns"), ev(f, "his hand rises"), ev(f, "he stops"),
                                                 ev(f, "he turns back"), ev(f, "raw hands"), ev(f, "it gives a little"))
-    cam(f, *{0: (1300, 520, 1.7), 1: (LATCH[0] - 100, 560, 2.2), 2: (1100, 540, 1.1), 3: (VALVE[0] - 40, VALVE[1] - 20, 3.2)}[i],
+    cam(f, *{0: (1300, 520, 1.7), 1: (LATCH[0] - 100, 560, 2.2), 2: (1100, 540, 1.1), 3: (VALVE[0] - 60, VALVE[1] - 70, 2.6)}[i],
         u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
         patch(f.c)
-        Kit(850, FLOOR, open_=1.0).draw(f.c, [], 0, wet=0.5)
+        Kit(CRACK[0], DESK[1], open_=1.0).draw(f.c, [], 0, wet=0.5)                # the catch-tray, under the leak
         if t < back:
             x = 1180 + 220 * win(t, turns, rises)
             p = stand_pose(x, t, blend(CLEAR, PULLED, win(t, 0.0, 0.5)), walk=1.0 if turns < t < rises else 0.0,
@@ -1499,23 +1502,36 @@ def s18(f):
     i, ts, u = shot(f)
     t = f.time()
     home, last, passes = ev(f, "the valve turns all"), ev(f, "the last drop"), ev(f, "the umbrella neighbour passes")
-    cam(f, *{0: (960, 540, 1.0), 1: (VALVE[0] - 40, VALVE[1] - 20, 3.0), 2: (RISER_X - 60, 500, 2.6),
-             3: (980, 540, 1.4)}[i], u, push_of(f, i))
+    cam(f, *{0: (960, 540, 1.0), 1: (VALVE[0] - 60, VALVE[1] - 70, 2.6), 2: (RISER_X - 60, 500, 2.6),
+             3: (930, 540, 1.12)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
         patch(f.c)
-        Kit(850, FLOOR, open_=1.0).draw(f.c, [], 0, wet=0.6)
+        Kit(CRACK[0], DESK[1], open_=1.0).draw(f.c, [], 0, wet=0.6)
         if t >= passes - 0.5:                                    # the umbrella neighbour outside the window, managing
-            ux = WIN[0] - 40 + 320 * win(t, passes - 0.5, passes + 3.0)
+            ux = WIN[0] + 10 + 280 * win(t, passes - 0.5, passes + 3.6)
             f.c.save()
             f.c.clipRect(R(*WIN))
-            f.c.drawCircle(ux, WIN[1] + 110, 26, P(C.STICK_CONTOUR, 0.7))
-            arc = skia.Path()
-            arc.moveTo(ux - 70, WIN[1] + 80)
-            arc.quadTo(ux - 10, WIN[1] + 10, ux + 40, WIN[1] + 50)
-            arc.lineTo(ux + 80, WIN[1] + 100)
-            f.c.drawPath(arc, P(C.STICK_CONTOUR, 0.7, stroke=6))
+            ink = P(C.STICK_CONTOUR, 0.75, stroke=6)
+            hy = WIN[1] + 150 + 4 * math.sin(t * 7)                   # a walking bob
+            f.c.drawCircle(ux, hy, 24, P(C.STICK_CONTOUR, 0.75))       # head, in silhouette
+            f.c.drawLine(ux, hy + 24, ux - 4, WIN[1] + WIN[3], ink)     # body
+            f.c.drawLine(ux, hy + 50, ux + 26, hy + 30, ink)            # arm up to the handle
+            f.c.drawLine(ux + 26, hy + 30, ux + 22, hy - 70, P(C.STICK_CONTOUR, 0.75, stroke=4))   # the shaft
+            can = skia.Path()                                          # the bent canopy: one side folded down
+            can.moveTo(ux - 60, hy - 50)
+            can.quadTo(ux + 10, hy - 120, ux + 80, hy - 70)
+            can.lineTo(ux + 70, hy - 30)
+            f.c.drawPath(can, ink)
             f.c.restore()
+        front = WIN[0] + 300 + (VALVE[0] - 340 - WIN[0]) * win(t, 0.0, home)          # first light creeps across the floor
+        beam = skia.Path()
+        beam.moveTo(WIN[0] + 40, FLOOR)
+        beam.lineTo(front, FLOOR)
+        beam.lineTo(front + 120, FLOOR + 90)
+        beam.lineTo(WIN[0] + 140, FLOOR + 90)
+        beam.close()
+        f.c.drawPath(beam, P(C.FIRST_LIGHT, 0.16))
         up = home + 2.6                                          # across the cut he is up, standing by the riser
         if t < up:
             p = low_kneel_pose(VALVE[0] - 110, t, blend(STRAIN, QUIET, win(t, home + 1.0, home + 2.0)), lean=0.3,
@@ -1544,19 +1560,22 @@ def s19(f):
     with f.layer(1.0):
         flat(f, papers="ruined", drip=False)
         patch(f.c)
-        Kit(CRACK[0] + 10, FLOOR, open_=1.0).draw(f.c, [], 0, wet=0.6)
+        Kit(CRACK[0], DESK[1], open_=1.0).draw(f.c, [], 0, wet=0.6)
         if t < lastd - ev(f, "the final image"):
             pass
         if lastd - 0.8 <= t < lastd:
-            yy = PIPE_Y + 20 + (FLOOR - 60 - PIPE_Y) * win(t, lastd - 0.8, lastd)
-            f.c.drawCircle(CRACK[0] + 10, yy, 7, P(C.LINE_LIGHT_GREY))
+            yy = CRACK[1] + 20 + (DESK[1] - 50 - CRACK[1] - 20) * win(t, lastd - 0.8, lastd)
+            drop(f.c, CRACK[0], yy, 8, P(C.FIRST_LIGHT))                                   # gold, into the tray
         ease = win(t, ev(f, "his hands ease"), ev(f, "his hands ease") + 1.0)
         p = tiptoe(stand_pose(BESIDE, t, blend(CLEAR, QUIET, win(t, 0.0, 3.0)), facing=-1, lean=-0.05,
                               look=(-0.8, -0.8)), 20)
         touch = {"hand_near": aim(HERO, p, t, (CRACK[0] - 18, CRACK[1] - 2)),
                  "hand_far": aim(HERO, p, t, (CRACK[0] + 18, CRACK[1] - 2), side="hand_far")}
-        if ease > 0.5:
-            touch = {"hand_near": touch["hand_near"]}
+        if ease > 0:                                             # his hands come down to rest on the desk; the patch holds
+            k = HERO.skeleton(p, t)
+            touch = {"hand_near": aim(HERO, p, t, lerp(touch["hand_near"], (k["sh"][0] - 30, DESK[1] - 2), ease)),
+                     "hand_far": aim(HERO, p, t, lerp(touch["hand_far"], (k["sh"][0] + 20, DESK[1] - 2), ease),
+                                     side="hand_far")}
         f.character(HERO, p, touch=touch)
         k = HERO.skeleton(p, t)
         pool_of_light(f.c, (CRACK[0], CRACK[1] + 10), 220, C.FIRST_LIGHT, 0.3)

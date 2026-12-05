@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: batch 2 (s5-s15, 35-140 s) built, waiting at the batch 2 STOP. Next: batch 3 (s16-s19, to the end). Director picked **B, no HUD, no villain figure**.
+Status: batch 3 (s16-s19, 140-180 s) built, waiting at the batch 3 STOP. Next: sound (step 6), then the final render. Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -132,3 +132,13 @@ Rubric (clarity/acting/staging/continuity): s5 4/4/4/4, s6 4/4/4/4, s7 4/4/4/4, 
 s10 4/4/4/4, s11 4/4/4/4, s12 4/4/4/4, s13-s14 4/4/4/4 (short bridges), s15 4/4/4/4. Weakest: 59.6 s thumbs-up (a
 small stub at medium size), 112.6 s wring (a grey coil, the water barely shows), 129.6 s reach (reads half as
 shielding his face).
+
+## Batch 3 (s16-s19), built
+Continuity fix: s15 leaves the kit on the desk, but s16-s19 had it on the floor under the desk, so the drip fell on
+the desk. Now he slides it along the desk under the crack (hand in from above), and it stays there to the end; the
+last drop (gold) lands in it. s17/s18 valve closes reframed so his face is in shot. s18: first light creeps across
+the floor to his knees; the medium holds the window and the closed door; the neighbour reads as a walking figure
+under a bent umbrella. s19: his hands come down off the pipe to rest on the desk; the patch holds.
+qa --scenes s16-s19: 0 FAIL. Rubric (clarity/acting/staging/continuity): s16 4/4/4/4, s17 4/4/4/4, s18 4/4/4/4,
+s19 4/4/4/4. Weakest: 141.4 s belt carried up (his head hides the patch), 152.6 s the stop at the latch (a held
+pose; the silence carries it), 165.8 s the neighbour in the window (small at phone size).
