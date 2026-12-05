@@ -383,6 +383,12 @@ def hello_hand(fig, p, t, since, slow=1.0):
     return (root[0] + fd * (reach * math.cos(a) + sway), root[1] - reach * math.sin(a))
 
 
+def nods(t, times, depth=0.08):
+    """A check on a phone already up: the thumb pulls to refresh and the phone dips, bottom at each time
+    (the click lands there)."""
+    return depth * max([math.exp(-((t - c) / 0.07) ** 2) for c in times] + [0.0])
+
+
 def drift(fig, p, t, side=1, dx=0, dy=0):
     k = fig.skeleton(p, t)
     sh = k["sh"]
@@ -1114,8 +1120,9 @@ def s3(f):
         p = sit_pose(SEAT_HIP, t, blend(blend(PUZZLED, X(brow=0.5, raise_=0.4, lid=0.0), fast), CAUGHT, late),
                      lean=0.10 + 0.28 * jolt, look=(1, 0.8 * (1 - late) - 0.3 * late))
         p.screen_glow = 0.6 * (1 - late)
-        tap = 0.08 * math.sin(t * 14) * fast * (1 - late)
-        ph = held_phone(f, HERO, p, t, 1.0 - 0.6 * late + tap)
+        six = ev(f, "checks six")
+        tap = nods(t, [ev(f, "check four"), ev(f, "check five")] + [six + 0.45 * k for k in range(4)])   # six to nine
+        ph = held_phone(f, HERO, p, t, 1.0 - 0.6 * late - tap * (1 - late))
         f.character(HERO, p, touch={"hand_near": ph.grip()})
     hud(f)
 
@@ -1353,7 +1360,8 @@ def s7(f):
         ghost(f, form, (OFFICE_HIP[0] - 170, FLOOR - 172), t, facing=1, lean=0.35,
               hand_to=sh if t >= hand_at else None)
         phone_glow_face(p, 1.0)
-        ph = held_phone(f, HERO, p, t, 1.0)
+        c12 = ev(f, "checks twelve")
+        ph = held_phone(f, HERO, p, t, 1.0 - nods(t, [c12 + 0.6 * k for k in range(4)]))   # twelve to fifteen
         f.character(HERO, p, touch={"hand_near": ph.grip()})
     hud(f)
 

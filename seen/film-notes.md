@@ -110,3 +110,15 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
 - v2 (director: "Fix the Maya look, padlock pocket and cropped heads"): Maya has a dark bob and an olive top (she read
   as him in a paler shirt); the pocket phone stands upright, lit (it read as a padlock); the 2:37 counter insert frames
   from under the chins (y 548). qa on the mp4 0 FAIL, same one WARN. Before/after: qa/batch3/director_fixes.png.
+
+## Sound pass (director: "sounds are not matching with actions")
+- Cause: the cues were planned at the animatic and never re-timed to the animation (qa 7 SYNC only checks that a cue
+  plays at its timeline time, not that it lands on the action). Many actions had no sound; some sounds were metaphors
+  (pencil for typing, paper tearing for a delete, a tick for a door bell).
+- Now foley.py writes every cue: taps and keys from the render's real touch-downs (frame log), drumming likewise,
+  footsteps on the walk cycle's foot plants (k*pi/6), the rest from events + the offsets scenes.py animates with.
+  New kit sounds (toolkit/tools/make_foley.py): screen/key taps, desk keys, finger taps, drawer, door latch/creak/bell,
+  cloth, chair creak, phone slide. s3 and s7 checks got a visible refresh dip (nods) so their clicks have an action.
+- Mix: foley lifted, the score at 0.6; every foley sound measured over score+ambience at its peak: +5 to +24 dB
+  (phone keys +6.7 median; held-backspace repeats softer by design). 269 cues.
+- After a picture change: render, then python foley.py, then audio.mix (the taps follow the new frame log).

@@ -20,6 +20,7 @@ CLOSE = [(69, 0.5), (67, 0.5), (65, 0.5), (62, 2.0)]  # Act III: down to D, the 
 HOME = [(69, 0.5), (67, 0.5), (66, 2.5)]              # A G F#: over D major
 HOME_CHORD = [50, 57, 62, 66]
 TEMPO = 76
+SCORE_LEVEL = 0.6                                      # the score under the foley: actions are heard (-4.4 dB)
 
 
 def _motif(bus, notes, t, spb, inst, gain, pan=0.1):
@@ -71,7 +72,7 @@ def score(tl):
             _motif(bus, HOME, t0 + 0.4, spb, piano, 0.45)
             if card is None:
                 bus.place(bell(86, 3.0, 0.25), t0 + 0.4 + spb, 0.25, pan=-0.2)
-    out = bus.trim(total)
+    out = bus.trim(total) * SCORE_LEVEL
     for s in tl["scenes"]:                              # the breath: a hard stop, a beat of nothing, one low bell
         card = _black_card(s)
         if card is None:
