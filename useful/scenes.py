@@ -1579,12 +1579,15 @@ def s19(f):
             drop(f.c, CRACK[0], CRACK[1] + 20 + (DESK[1] - 50 - CRACK[1] - 20) * win(t, first - 0.4, first), 7,
                  P(C.LINE_LIGHT_GREY))
         elif t < lastd - 0.8:
-            drop(f.c, CRACK[0], CRACK[1] + 22, 3 + 5 * win(t, first + 0.5, lastd - 0.8), P(C.FIRST_LIGHT))
+            sw = win(t, first + 0.5, lastd - 0.8)                # the last drop swells, wobbling on the cloth
+            drop(f.c, CRACK[0] + 1.5 * math.sin(t * 5), CRACK[1] + 22 + 4 * sw + 1.5 * math.sin(t * 3.1), 3 + 6 * sw,
+                 P(C.FIRST_LIGHT))
         if lastd - 0.8 <= t < lastd:
             yy = CRACK[1] + 20 + (DESK[1] - 50 - CRACK[1] - 20) * win(t, lastd - 0.8, lastd)
             drop(f.c, CRACK[0], yy, 8, P(C.FIRST_LIGHT))                                   # gold, into the tray
         ease = win(t, ev(f, "his hands ease"), ev(f, "his hands ease") + 1.0)
-        p = tiptoe(stand_pose(BESIDE, t, blend(CLEAR, QUIET, win(t, 0.0, 3.0)), facing=-1, lean=-0.05,
+        p = tiptoe(stand_pose(BESIDE, t, blend(CLEAR, QUIET, win(t, 0.0, 3.0)), facing=-1,
+                              lean=-0.05 + 0.03 * math.sin(t * 1.4),          # a slow breath: the picture never freezes
                               look=(-0.8, -0.8)), 20)
         touch = {"hand_near": aim(HERO, p, t, (CRACK[0] - 18, CRACK[1] - 2)),
                  "hand_far": aim(HERO, p, t, (CRACK[0] + 18, CRACK[1] - 2), side="hand_far")}
