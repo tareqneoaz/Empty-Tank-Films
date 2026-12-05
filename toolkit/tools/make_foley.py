@@ -8,6 +8,8 @@ Writes 48 kHz mono 16-bit wavs into assets/sfx/. Run from toolkit/:  python tool
     door_bell    a shop-door bell                cloth        fabric: a jacket, a pocket
     chair_creak  an office chair turning         mug_down     a ceramic mug set on a desk
     mug_lift     a mug lifted off a desk         phone_slide  a phone slid over wood
+USEFUL: drip, toolbox_snap, squeak, tape_rip, valve_creak, wrench_lift, hiss, sign_bang, clamp_ratchet, squelch,
+    rattle_hollow, plaster_crack, knock, pipe_groan, pipe_burst, spray, toolbox_scrape
 """
 from pathlib import Path
 
@@ -177,6 +179,156 @@ def phone_slide():
 KIT = dict(screen_tap=screen_tap, key_tap=key_tap, kbd_key=kbd_key, finger_tap=finger_tap, drawer_open=drawer_open,
            drawer_shut=drawer_shut, door_latch=door_latch, door_creak=door_creak, door_bell=door_bell, cloth=cloth,
            chair_creak=chair_creak, mug_down=mug_down, mug_lift=mug_lift, phone_slide=phone_slide)
+
+
+# ------------------------------------------------------------------ USEFUL (2026-12-05): water, pipes and tools
+def drip():
+    d = 0.35
+    t = t_of(d)
+    f0 = 900 + 1400 * np.exp(-t / 0.02)                           # the bloop: a bubble's pitch sweeping up from a plip
+    x = np.sin(2 * np.pi * np.cumsum(1800 - f0 + 900) / SR) * decay(d, 0.04)
+    x = 0.7 * x + 0.5 * band(noise(d), 2500, 9000) * decay(d, 0.002)
+    return norm(fade(x, 10), 0.45)
+
+
+def toolbox_snap():
+    d = 0.4
+    latch = band(noise(0.03), 1500, 8000) * decay(0.03, 0.002) + 0.5 * sine(2900, 0.03, 0.01)
+    lid = sine(180, 0.3, 0.04) + 0.6 * sine(510, 0.3, 0.03) + 0.4 * sine(1330, 0.3, 0.02)  # a tin lid closing
+    x = at(lid, 0.0, d) + at(latch, 0.06, d) + at(0.8 * latch, 0.11, d)
+    return norm(fade(x), 0.6)
+
+
+def squeak():
+    d = 0.55
+    t = t_of(d)
+    f0 = 1100 + 500 * np.sin(np.pi * t / d)                        # a dry hinge: a stick-slip whine up and down
+    phase = np.cumsum(f0) / SR
+    x = band(((phase % 1.0) < 0.25).astype(float) - 0.25, 600, 5000) * np.sin(np.pi * t / d) ** 1.2
+    return norm(fade(x, 15), 0.35)
+
+
+def tape_rip():
+    d = 0.45
+    t = t_of(d)
+    x = band(noise(d), 800, 7000) * (0.6 + 0.4 * (np.sin(2 * np.pi * 60 * t) > 0))  # the adhesive letting go
+    x *= np.sin(np.pi * np.minimum(1, t / d)) ** 0.6
+    return norm(fade(x, 20), 0.4)
+
+
+def valve_creak():
+    d = 0.9
+    t = t_of(d)
+    phase = np.cumsum(70 + 25 * t / d) / SR                         # a rusted wheel: low, grinding stick-slip
+    x = band(((phase % 1.0) < 0.12).astype(float) - 0.12, 60, 1500) * np.sin(np.pi * t / d) ** 0.8
+    x += 0.3 * band(noise(d), 300, 2500) * np.sin(np.pi * t / d)
+    return norm(fade(x, 20), 0.4)
+
+
+def wrench_lift():
+    d = 0.5
+    ring = sine(1630, d, 0.12) + 0.6 * sine(2470, d, 0.08) + 0.3 * sine(3910, d, 0.05)   # steel on steel
+    scrape = band(noise(0.1), 1500, 7000) * decay(0.1, 0.02)
+    x = at(0.5 * scrape, 0.0, d) + at(0.5 * ring, 0.05, d)
+    return norm(fade(x, 20), 0.4)
+
+
+def hiss():
+    d = 1.2
+    t = t_of(d)
+    x = band(noise(d), 3000, 12000) * np.minimum(1, t / 0.15) * np.minimum(1, (d - t) / 0.4)
+    return norm(fade(x, 20), 0.3)
+
+
+def sign_bang():
+    d = 0.7
+    hit = sine(95, d, 0.15) + 0.7 * sine(240, d, 0.1) + 0.5 * sine(615, d, 0.07) + 0.3 * sine(1490, d, 0.05)
+    x = hit + 0.8 * band(noise(d), 100, 5000) * decay(d, 0.01)      # a metal sign against a brick wall
+    return norm(fade(x, 20), 0.75)
+
+
+def clamp_ratchet():
+    d = 0.5
+    x = np.zeros(int(d * SR))
+    for k in range(6):                                              # six teeth of a ratchet
+        click = band(noise(0.015), 2000, 9000) * decay(0.015, 0.0015) + 0.4 * sine(3300, 0.015, 0.004)
+        x += at((1 - 0.08 * k) * click, 0.06 * k, d)
+    x += 0.3 * sine(820, d, 0.06)
+    return norm(fade(x, 10), 0.5)
+
+
+def squelch():
+    d = 0.4
+    t = t_of(d)
+    x = band(noise(d), 150, 1800) * np.sin(np.pi * t / d) ** 2
+    x *= 1 + 0.8 * np.sin(2 * np.pi * (18 + 30 * t) * t)            # wet suction: a wobble in the noise
+    x += 0.4 * np.sin(2 * np.pi * np.cumsum(300 + 500 * t / d) / SR) * decay(d, 0.08)
+    return norm(fade(x, 15), 0.4)
+
+
+def rattle_hollow():
+    d = 0.6
+    x = np.zeros(int(d * SR))
+    for k, t0 in enumerate((0.0, 0.09, 0.17, 0.3, 0.38)):          # one tool knocking round an empty tin box
+        hit = sine(420 + 60 * k, 0.2, 0.05) + 0.6 * sine(1150 + 90 * k, 0.2, 0.03) + 0.4 * band(noise(0.2), 400, 4000) * decay(0.2, 0.006)
+        x += at((1 - 0.12 * k) * hit, t0, d)
+    return norm(fade(x, 15), 0.55)
+
+
+def plaster_crack():
+    d = 0.8
+    x = np.zeros(int(d * SR))
+    for k in range(9):                                              # small dry crackles spreading
+        t0 = 0.08 * k + 0.03 * rng.random()
+        x += at((0.5 + 0.5 * rng.random()) * band(noise(0.03), 1200, 8000) * decay(0.03, 0.003), t0, d)
+    return norm(fade(x, 15), 0.4)
+
+
+def knock():
+    d = 0.3
+    x = sine(120, d, 0.04) + 0.8 * sine(260, d, 0.025) + 0.6 * band(noise(d), 100, 3000) * decay(d, 0.006)
+    return norm(fade(x), 0.7)
+
+
+def pipe_groan():
+    d = 1.4
+    t = t_of(d)
+    f0 = 55 + 12 * np.sin(2 * np.pi * 0.7 * t)                      # the pipe under pressure: a low metal moan
+    x = np.sin(2 * np.pi * np.cumsum(f0) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(f0 * 2.7) / SR)
+    x *= np.sin(np.pi * t / d) ** 1.5
+    x += 0.15 * band(noise(d), 200, 1200) * np.sin(np.pi * t / d)
+    return norm(fade(x, 30), 0.55)
+
+
+def pipe_burst():
+    d = 1.6
+    t = t_of(d)
+    bang = sine(60, d, 0.25) + 0.8 * sine(140, d, 0.15) + 0.5 * sine(480, d, 0.08)
+    gush = band(noise(d), 400, 9000) * np.minimum(1, t / 0.05) * np.exp(-t / 1.2)
+    x = bang + 1.2 * gush + 0.8 * band(noise(d), 80, 3000) * decay(d, 0.03)
+    return norm(fade(x, 40), 0.9)
+
+
+def spray():
+    d = 3.0
+    t = t_of(d)
+    x = band(noise(d), 600, 10000) * (0.8 + 0.2 * np.sin(2 * np.pi * 3.1 * t))   # a steady jet, a loop-friendly bed
+    x *= np.minimum(1, t / 0.2) * np.minimum(1, (d - t) / 0.3)
+    return norm(fade(x, 30), 0.35)
+
+
+def toolbox_scrape():
+    d = 0.6
+    t = t_of(d)
+    x = band(noise(d), 500, 4500) * np.sin(np.pi * t / d) ** 0.8 * (1 + 0.4 * np.sin(2 * np.pi * 31 * t))
+    x += 0.3 * sine(640, d, 0.2)                                    # a tin box over wet boards
+    return norm(fade(x, 15), 0.4)
+
+
+KIT.update(drip=drip, toolbox_snap=toolbox_snap, squeak=squeak, tape_rip=tape_rip, valve_creak=valve_creak,
+           wrench_lift=wrench_lift, hiss=hiss, sign_bang=sign_bang, clamp_ratchet=clamp_ratchet, squelch=squelch,
+           rattle_hollow=rattle_hollow, plaster_crack=plaster_crack, knock=knock, pipe_groan=pipe_groan,
+           pipe_burst=pipe_burst, spray=spray, toolbox_scrape=toolbox_scrape)
 
 if __name__ == "__main__":
     for name, fn in KIT.items():
