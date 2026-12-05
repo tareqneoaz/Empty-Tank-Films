@@ -366,6 +366,34 @@ def kit_insert(f, tools, notes, u=0.0, push=0.04, hilite=None, wet=0.0, lift=0.0
     c.restore()
 
 
+INSERT_AT = {"tape": (536, 776), "clamp": (902, 790), "wrench": (1240, 846), "tape_rim": (536, 776)}   # near rims
+
+
+def kit_hand(f, u, target, push=0.04, lift=0.0, touching=True, s=12.5):
+    """His hand in a kit insert: the real rig drawn huge, the shoulder and head off the nearer side of frame, so only
+    the forearm and the round hand come in over the tray. The camera repeats kit_insert's push and lift so hand and kit
+    move together. Touches go through f.character (qa CONTACT)."""
+    z = 1 + push * ease_in_out(u)
+    f.cam = Cam(cx=960, cy=560 - (20 + 30 * lift) / z, zoom=z)
+    t = f.time()
+    side = 1 if target[0] < 960 else -1                      # in from the left facing right, or from the right
+    p = Pose(hip=(0, 0), facing=side, lean=0.0, expr=NEUTRAL, look=(side, 0.0), scale=s)
+    k = HERO.skeleton(p, t)
+    sh, head = k["sh"], k["head"]
+    off = C.HEAD_R * s + abs(sh[0] - head[0]) + 40
+    sx = (960 - 980 / z - off) if side == 1 else (960 + 980 / z + off)
+    sy = 700 + 0.4 * target[1]
+    want = (sx + 6 * math.sin(t * 1.3), sy + 4 * math.sin(t * 0.9))
+    p.hip = (want[0] - sh[0], want[1] - sh[1])
+    p.hand_far = (want[0] - side * 300, want[1] + 900)
+    with f.layer(1.0):
+        if touching:
+            f.character(HERO, p, touch={"hand_near": target})
+        else:
+            p.hand_near = target
+            f.character(HERO, p)
+
+
 # ----------------------------------------------------------------- the flat: pipe, desk, water
 PIPE_Y = 400
 RISER_X = 1300
@@ -518,8 +546,15 @@ def flat(f, papers="spread", mug=False, door_open=0.0, drip=True):
             c.drawRect(R(px + k * 56, y - 8 - k * 2, 120, 6), P(C.LINE_PAPER, 0.55 if ruined else 0.9))
             if ruined:
                 c.drawLine(px + k * 56 + 20, y - 8, px + k * 56 + 50, y + 30, P(C.LINE_HAND_INK, 0.8, stroke=3))
-    if mug:
+    if mug:                                                    # the mug under the drip: full, running over
         lined(c, R(CRACK[0] - 22, y - 46, 44, 46), r=5, fill=C.LINE_PROP)
+        c.drawArc(R(CRACK[0] - 24, y - 54, 48, 18), 180, 180, True, P(C.LINE_SKY_DAY, 0.95))   # bulging over the brim
+        for k, sx in enumerate((-25, 25)):                         # running down both sides
+            run = (T * 0.9 + k * 0.5) % 1.0
+            c.drawLine(CRACK[0] + sx, y - 46, CRACK[0] + sx * 1.04, y - 46 + 44 * min(1.0, run * 2),
+                       P(C.LINE_LIGHT_GREY, 0.9, stroke=5))
+            c.drawLine(CRACK[0] + sx, y - 46, CRACK[0] + sx * 1.04, y - 4, P(C.LINE_SKY_DAY, 0.6, stroke=3))
+        c.drawOval(R(CRACK[0] - 70, y - 5, 140, 8), P(C.LINE_SKY_DAWN, 0.8))           # the pool round its foot
     # water on the desk, the floor, the stream, the drips
     if w["desk"] > 0:
         c.drawRect(R(CRACK[0] - 260 * w["desk"], y - 3, 520 * w["desk"], 5), P(C.LINE_SKY_DAWN, 0.9))
@@ -636,9 +671,10 @@ def lobby(f):
 HINGE = (1000, 668)              # the hanging mailbox door's loose hinge (bottom row, kneeling height)
 
 
-def hanging_door(c, fixed, swing=0.0):
-    """The squeaky mailbox door: hanging off one hinge until it is taped; then it swings true on the tape."""
-    ang = -55 * swing if fixed else 28 + 4 * math.sin(fixed * 0 + 1.0)
+def hanging_door(c, fixed, swing=0.0, lift=0.0):
+    """The squeaky mailbox door: hanging off one hinge until it is taped (lift: pushed up shut by a hand);
+    then it swings true on the tape."""
+    ang = -55 * swing if fixed else 28 * (1 - lift) + 4 * math.sin(1.0)
     c.save()
     c.rotate(ang, 1000, 620)
     lined(c, R(1000, 620, 92, 72), r=3, fill=C.LINE_PROP)
@@ -711,7 +747,12 @@ def s1(f):
                  ("wrench", VALVE, ev(f, "the wrench, match"))]
         name, fault, t0 = [p for p in pairs if t >= p[2] - 1e-6][-1]
         if t < t0 + 0.7:
-            kit_insert(f, tools, notes, push=0.02, hilite=name, u=win(t, t0, t0 + 0.7))
+            uu = win(t, t0, t0 + 0.7)
+            kit_insert(f, tools, notes, push=0.02, hilite=name, u=uu)
+            reach = win(t, t0, t0 + 0.35)                    # his finger comes in and lands on the tool
+            tgt = INSERT_AT[name]
+            side = 1 if tgt[0] < 960 else -1
+            kit_hand(f, uu, lerp((tgt[0] - side * 260, tgt[1] + 220), tgt, reach), push=0.02, touching=reach >= 1)
         else:
             cam(f, fault[0], fault[1] + 10, 3.4, win(t, t0 + 0.7, t0 + 1.4), 0.04)
             with f.layer(1.0):
@@ -735,9 +776,13 @@ def s1(f):
         expr = blend(blend(X(brow=0.5, raise_=0.5, lid=0.0, mouth=-0.1), FIRM, win(t, 1.0, 2.4)), BRISK,
                      win(t, squeak, squeak + 0.4))
         look = (0.3, -1.0) if hitt < t < squeak else ((1.0, 0.1) if t >= squeak else (1.0, 0.8))
+        flinch = math.exp(-((t - hitt - 0.12) / 0.16) ** 2) if t > hitt - 0.1 else 0.0
+        if flinch > 0.05:                                        # the drop: eyes screwed shut, head ducked
+            expr = blend(expr, X(brow=-0.6, lid=0.95, mouth=-0.4, open=0.0), flinch)
         if t < up:
             p = Pose(hip=(STOOL[0], STOOL[1] - 4 + 1.2 * math.sin(t * 0.8)), facing=1, sitting=True, expr=expr,
-                     lean=0.22 + 0.02 * math.sin(t * 0.7), look=look)
+                     lean=0.22 + 0.02 * math.sin(t * 0.7) + 0.08 * flinch, look=look)
+            p.head_tilt = 0.25 * flinch
             p.foot_near, p.foot_far = seated(p.hip, FLOOR, 1)
         else:
             x = STOOL[0] + 30 + 740 * win(t, bolt + 0.3, 10.0)
@@ -747,7 +792,13 @@ def s1(f):
         if t < bolt:                                             # the kit on the desk, open; his hands on it
             kit = Kit(*S1_KIT, open_=1.0 - win(t, bolt - 0.3, bolt))
             kit.draw(f.c, tools, notes)
-            touch = {"hand_near": kit.grip("lid")} if t > up else {"hand_near": (STOOL[0] + 110, DESK[1] - 6)}
+            if t > up:
+                touch = {"hand_near": kit.grip("lid")}
+            else:                                                # the pencil: small strokes on the drawing till the hit
+                stroke = 16 * math.sin(t * 9) * (t < hitt) + 6 * math.sin(t * 0.6)
+                pen = (STOOL[0] + 110 + stroke, DESK[1] - 6)
+                f.c.drawLine(pen[0] - 6, pen[1] - 34, pen[0] + 4, pen[1] + 2, P(C.LINE_HAND_INK, stroke=4))
+                touch = {"hand_near": pen}
             f.character(HERO, p, touch=touch)
         else:
             hand = carry_point(HERO, p, t)
@@ -814,20 +865,25 @@ def s3(f):
         hk = held_kit(HERO, kneel_pose(920, t, GLOW, lean=0.3, look=(1, 0.3)), t)[1]
         cam(f, hk.x + 40, hk.y - Kit.H, 3.0, u, push_of(f, i))
     else:
-        cam(f, *{0: (1060, 600, 1.6), 1: (1000, 712, 4.0), 2: (1060, 520, 1.9)}[i], u, push_of(f, i))
+        cam(f, *{0: (1060, 600, 1.6), 1: (1000, 745, 4.0), 2: (1060, 520, 1.9)}[i], u, push_of(f, i))
     with f.layer(1.0):
         lobby(f)
         fixed = t >= holds
         shut = nod                                               # the test: it swings open and clicks shut on the nod
-        hanging_door(f.c, fixed, swing=win(t, holds + 0.2, holds + 0.6) * (1 - win(t, shut - 0.4, shut)))
+        lift = win(t, 0.05, 0.3) * (1 - win(t, 0.4, 0.5))     # the neighbour pushes it shut; it drops back, squeaking
+        hanging_door(f.c, fixed, swing=win(t, holds + 0.2, holds + 0.6) * (1 - win(t, shut - 0.4, shut)), lift=lift)
         if t >= roll:                                            # the tape round the hinge, turn on turn
             turns = int(10 * clamp((t - roll) / (holds - roll)))
             for k in range(turns):
                 f.c.drawLine(992, 650 + k * 3, 1012, 650 + k * 3, P(C.LINE_SMUDGE, stroke=5))
-        nx = 1230
-        np_ = stand_pose(nx, t, blend(PULLED, SMILE, win(t, nod, nod + 0.5)), facing=-1, look=(-1, 0.4 + 0.3 * (t < nod)))
+        nx = 1140 + 90 * win(t, 0.8, 1.4)                        # at the door, then a step back to make room
+        np_ = stand_pose(nx, t, blend(blend(PULLED, STUNG, win(t, 0.45, 0.7)), SMILE, win(t, nod, nod + 0.5)), facing=-1,
+                         walk=1.0 if 0.8 < t < 1.4 else 0.0, look=(-1, 0.4 + 0.3 * (t < nod)))
         np_.head_tilt = 0.1 * math.exp(-((t - nod - 0.3) / 0.25) ** 2)      # the nod
         ntouch = {}
+        if t < 0.55:                                             # their hand on the door's free corner
+            a = math.radians(28 * (1 - lift) + 4 * math.sin(1.0))
+            ntouch["hand_near"] = aim(MAILER, np_, t, (1000 + 90 * math.cos(a), 620 + 90 * math.sin(a)))
         kit = Kit(1080, FLOOR, open_=win(t, kneel, kneel + 0.4))
         if t < kneel:
             hx = 860 + 60 * win(t, 0.0, kneel)
@@ -841,14 +897,28 @@ def s3(f):
             touch = {}
             if roll - 0.4 <= t < holds:                          # both hands at the hinge, winding the roll
                 wobble = 6 * math.sin(t * 9)
-                touch = {"hand_near": (HINGE[0] + 4, HINGE[1] - 14 + wobble), "hand_far": (HINGE[0] - 6, HINGE[1] + 8)}
+                rp = (HINGE[0] + 4 + 10 * math.cos(t * 9), HINGE[1] - 14 + wobble)
+                left = 1 - clamp((t - roll) / (holds - roll))   # the roll shrinks as it goes on
+                f.c.drawLine(rp[0], rp[1], HINGE[0] - 4, HINGE[1] - 8, P(C.LINE_SMUDGE, stroke=6))
+                f.c.drawCircle(rp[0] + 14, rp[1] - 10, 10 + 14 * left, P(C.LINE_SMUDGE))
+                f.c.drawCircle(rp[0] + 14, rp[1] - 10, 8, P(C.LINE_FILL))
+                touch = {"hand_near": rp, "hand_far": (HINGE[0] - 6, HINGE[1] + 8)}
             if t >= nod - 0.2:                                   # he holds the kit up open; the note goes in the lid
                 hand, kit = held_kit(HERO, p, t)
                 touch["hand_near"] = hand
-                if note - 0.6 <= t < note + 0.3:
-                    ntouch["hand_near"] = aim(MAILER, np_, t, kit.grip("lid"))
+                if note - 1.2 <= t < note + 0.3:                 # the note, carried from their chest into the lid
+                    k = MAILER.skeleton(np_, t)
+                    chest = (k["sh"][0] - 36, k["sh"][1] + 50)
+                    nh = aim(MAILER, np_, t, lerp(chest, kit.grip("lid"), win(t, note - 1.0, note - 0.3)))
+                    ntouch["hand_near"] = nh
             kit.draw(f.c, tools, notes)
             f.character(MAILER, np_, touch=ntouch)
+            if note - 1.2 <= t < note:
+                f.c.save()
+                f.c.rotate(-8, nh[0], nh[1])
+                f.c.drawRect(R(nh[0] - 18, nh[1] - 30, 36, 28), P(C.FMM_NOTE))
+                f.c.drawLine(nh[0] - 12, nh[1] - 18, nh[0] + 12, nh[1] - 18, P(C.LINE_HAND_INK, stroke=2))
+                f.c.restore()
             f.character(HERO, p, touch=touch)
 
 
@@ -860,6 +930,9 @@ def s4(f):
     opens, empty = ev(f, "he opens the kit"), ev(f, "the tape cutout")
     if i == 2:
         kit_insert(f, tools, notes, push=push_of(f, i), u=u, hilite="tape" if t > empty else None)
+        reach = win(t, empty - 0.5, empty) * (1 - win(t, empty + 1.4, empty + 1.9))     # his finger finds the empty cutout
+        if reach > 0:
+            kit_hand(f, u, lerp((360, 900), INSERT_AT["tape_rim"], reach), push=push_of(f, i), touching=reach >= 1)
         return
     cam(f, *{0: (1000, 540, 1.0), 1: (CRACK[0], DESK[1] - 80, 3.2), 3: (900, 500, 1.6)}[i], u, push_of(f, i))
     with f.layer(1.0):

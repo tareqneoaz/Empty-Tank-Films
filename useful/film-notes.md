@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: animatic locked (director: "yes, apply all 5 fixes" at STOP C). Next: step 5, build in 3 batches. Director picked **B, no HUD, no villain figure**.
+Status: batch 1 (s1-s4, 0-35 s) built, waiting at the batch 1 STOP. Next: batch 2 (s5-s15, to the turn). Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -109,3 +109,13 @@ crack (BESIDE), cloth winds, belt travels to the pipe; s18 162 s close: both pal
 s19 beside the crack. (5) score dips 6 dB under each planned sound change; SCORE_LEVEL 0.45; quiet foley lifted.
 qa --animatic, --audio, preview mp4: 0 FAIL, 0 WARN (18: 18/20; the two short clicks peak +5-6 dB over the bed).
 Still weak (build stage): 64 s shoe insert is still feet only; s10 bottom caption crosses their legs.
+
+## Batch 1 (s1-s4), built
+kit_hand(): his real rig drawn huge in the kit inserts, in from the nearer side, the fingertip on each tool's near
+rim (INSERT_AT) so the tool stays visible; touches logged. s1: pencil strokes till the drop, a flinch (eyes shut,
+head ducked), finger on each tool before its match-cut. s3: the neighbour pushes the hanging door up, it drops back
+squeaking; a shrinking tape roll in his hand; the note carried from their chest to the lid; hinge close lowered off
+his head. s4: the mug bulges over its brim and runs down; his finger finds the empty tape cutout.
+qa --scenes s1-s4: 0 FAIL. Rubric (clarity/acting/staging/continuity): s1 4/4/4/4, s2 4/4/4/4 (a plain transit),
+s3 4/4/4/4, s4 4/4/4/4. Weakest: 19 s hinge close (busy), 27.6 s mug close (he stands smiling at the water),
+25.4 s wide (small figure at the door).
