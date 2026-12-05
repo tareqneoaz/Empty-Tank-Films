@@ -26,6 +26,19 @@ Status: **STOP B** (Concept Pack done, plan qa clean). Direction A, "one day, fi
 - Maya's "?" banner on the bus home (108.8) so she is fresh at the turn; Maya's phone at the split is in her hand
   with his name in the header, both stamps land on the same frame.
 
-## Open at STOP B
+## STOP B decisions (director 2026-12-05: "Proceed with your recommendations")
+- Bus home cut 7 → 3.5 s (Maya's "?" banner kept); the split held 6.4 s with both Seen stamps on one frame.
+- Ending: at the counter, his pocket glows, his hands stay flat, Sam's face unreadable, cut to black; thesis on black.
+- Caption "He'll answer her later." cut (9 captions). Packaging B. Runtime 176.5 s.
+- Blocking changes of mine: Sam wipes the counter at closing (not stacking chairs); Maya's reply is text
+  ("yay. see u x"), not a thumbs-up emoji (the font has no emoji); Maya's phone header reads "little bro".
+
+## Step 4 (2026-12-05)
+- scenes.py at blocking level: 7 sets (bedroom, bus, cafe front, office, kitchen, night street, cafe inside), phone
+  inserts face on (no thumb: a drawn thumb would be a faked touch), the split, reflections in black glass.
+- Sam = the stick build in LINE_COAT (muted rose-brown). sound.py is a placeholder score (step 6 sets it).
+- qa --animatic clean; frame checks clean on the 30 fps preview; exposure: film 0.175, no shot under 0.10.
+
+## Open at STOP B (resolved above)
 - The 86-121 s sag; the thesis over the last shot vs on black; caption 99.4 "He'll answer her later." (explains the clue).
 - Sam needs a design (not cyan, crimson or gold). Director rule "caption for every action" vs silent + ≤10 captions.
