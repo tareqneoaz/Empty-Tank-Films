@@ -75,3 +75,6 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
   the phone slides out, the other hand knocks the drawer shut; s9 leans back, hand behind his head, the screen dims,
   snaps forward; s10 swivels his chair to the window, his back to her message; s14 freezes, eases back; looks up.
 - qa --scenes s5-s14 clean; batch exposure 0.183, darkest shot 0.102.
+- Weak three fixed (director: "Fix all three"): the banner tap comes late (the message reads 1.2 s clear) with the
+  arm straight and level off the words; the same level arm swipes Maya's '?' on the bus; the photo zoom is 1.22x
+  and slides the three cups to the middle so all three hands stay whole. qa s5-s14 clean.

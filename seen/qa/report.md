@@ -3,7 +3,7 @@
 | # | Check | Result | Time | Scene | Reason |
 |---|---|---|---|---|---|
 | 0 | 0 TIMELINE | PASS |  |  | timeline.json is valid |
-| 1 | 1 CONTACT | PASS |  |  | 2354 contact frames checked, 0 misses over 2 px |
+| 1 | 1 CONTACT | PASS |  |  | 2323 contact frames checked, 0 misses over 2 px |
 | 2 | 2 CAPTION SAFETY | PASS |  |  | no caption over a face, hand, villain, HUD, letterbox or other text; villain lines on screen |
 | 4 | 4 COLOUR RULE | PASS |  |  | sunrise gold only in Act IV |
 | 20 | 20 SILHOUETTE | PASS |  |  | no lost limbs, no covered faces |

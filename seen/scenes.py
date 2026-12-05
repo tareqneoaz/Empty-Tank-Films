@@ -596,7 +596,7 @@ SEND_BTN = (SCR[0] + 22 + SCR[2] - 44 - 72, 902)      # the send button's centre
 THUMB_REST = (1252, 1072)                            # his thumb resting on the glass, low right
 
 
-def thumb(f, u, target, touching=True, push=0.04, jacket=None, s=10.5):
+def thumb(f, u, target, touching=True, push=0.04, jacket=None, s=10.5, sy=None):
     """His thumb in a phone insert: the real rig, drawn huge (scale 10) with the shoulder, head and body off the
     right edge of frame, so only the forearm and the round hand come in and press the glass. The camera repeats
     phone_frame's push-in so the hand and the screen move together. Touches go through f.character (qa CONTACT)."""
@@ -610,7 +610,11 @@ def thumb(f, u, target, touching=True, push=0.04, jacket=None, s=10.5):
     sh, head = k["sh"], k["head"]
     edge = 960 + 980 / z                                 # the right edge of frame, in this world
     sx = max(2600.0, edge + 40 + C.HEAD_R * s + (sh[0] - head[0]))      # the head stays wholly off the right edge
-    sy = 1000 if s <= 10.5 else 500 + 0.5 * target[1]   # a bigger reach: the shoulder rides with the hand's height
+    if sy == "level":                                   # the arm lies straight and level, in from the right edge
+        sx = max(sx, target[0] + 0.97 * (HERO.UPPER_ARM + HERO.FORE_ARM) * s + 6 * s)
+        sy = target[1] - 16 * s
+    elif sy is None:                                    # a bigger reach: the shoulder rides with the hand's height
+        sy = 1000 if s <= 10.5 else 500 + 0.5 * target[1]
     want = (sx + 6 * math.sin(t * 1.3), sy + 4 * math.sin(t * 0.9))     # the shoulder: off frame, right
     p.hip = (want[0] - sh[0], want[1] - sh[1])
     p.hand_far = (want[0] + 300, want[1] + 900)
@@ -1262,10 +1266,12 @@ def photo_view(f, u, t, zoom=0.0):
     px, py, pw, ph = x + 30, y + 150, w - 60, 520
     c.save()
     c.clipRect(R(px, py, pw, ph))
-    zf = 1.0 + 0.7 * ease_in_out(zoom)                     # he zooms in: the cups, the hands round them
-    c.translate(CUP_TAP[0] - 170, CUP_TAP[1])
+    e = ease_in_out(zoom)                                 # he zooms in: all three cups and their hands stay
+    zf = 1.0 + 0.22 * e
+    gc = (996, py + 270)                                  # the middle of the three cups and their hands ...
+    c.translate(gc[0] + (px + pw / 2 - gc[0]) * e, gc[1])    # ... slides to the photo's middle as it grows
     c.scale(zf, zf)
-    c.translate(-(CUP_TAP[0] - 170), -CUP_TAP[1])
+    c.translate(-gc[0], -gc[1])
     c.drawRect(R(px, py, pw, ph), P(C.mix(C.LINE_PROP_DARK, C.LAMP_LIGHT, 0.12)))
     c.drawRect(R(px, py + 300, pw, 220), P(C.WOOD))
     for k, cx in enumerate((px + 140, px + 310, px + 480)):
@@ -1421,18 +1427,21 @@ def s10(f):
     if i == 0:
         opened = ev(f, "he opens it")
         y0 = ev(f, "he types 'y'")
-        ban_pt = (1150, 390)                                # on the banner
+        ban_pt = (1256, 392)                                # the banner's right end: the arm comes in level, off the words
         if t < opened:
             thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                    stamp_txt="Seen 10:32", ban=("maya", "sunday lunch at mum's? 1 or 2?", win(t, 0.0, 0.4)))
-            go = win(t, opened - 0.7, opened - 0.15)
-            thumb(f, u, lerp(THUMB_REST, ban_pt, go), touching=go <= 0 or go >= 1, s=11.5)
+            go = win(t, opened - 0.35, opened - 0.1)          # late: the message reads clear for 1.2 s first
+            thumb(f, u, lerp((1500, 520), ban_pt, go), touching=go >= 1, s=11.5, sy="level")
         else:
             thread(f, u, "maya", [("sunday lunch at mum's?", False, 1.0), ("1 or 2?", False, 1.0)],
                    draft="y" if t >= y0 + 0.15 else "", cursor=True, keys=True)
             k = key_of(7)
-            if t < y0 - 0.4:                                # from the banner down to the keys
-                thumb(f, u, lerp(ban_pt, (k[0] + 14, k[1] - 26), win(t, opened + 0.1, y0 - 0.4)), touching=t < opened + 0.1, s=11.5)
+            if t < opened + 0.15:                            # off the banner, out to the right
+                thumb(f, u, ban_pt if t < opened + 0.05 else lerp(ban_pt, (1500, 520), win(t, opened + 0.05, opened + 0.15)),
+                      touching=t < opened + 0.05, s=11.5, sy="level")
+            elif t < y0 - 0.4:                              # and in low, over the keys
+                thumb(f, u, lerp((1420, 1150), (k[0] + 14, k[1] - 26), win(t, opened + 0.4, y0 - 0.4)), touching=False, s=11.5)
             elif y0 <= t < y0 + 0.15:
                 thumb(f, u, k, s=11.5)                      # 'y'
             else:                                           # ... and it stops, lifted over the keys
@@ -1487,13 +1496,16 @@ def s11(f):
         thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                stamp_txt="Seen 10:32", ban=("maya", "?", slide))
         by = 330 - 200 * (1 - slide) + 60                     # the banner's middle
-        reach = win(t, b - 0.3, b + 0.3)
-        if t < b + 0.4:                                     # up to the banner
-            thumb(f, u, lerp(THUMB_REST, (1150, by), reach), touching=reach <= 0 or reach >= 1, s=11.5)
+        bx = 1256                                           # its right end: the arm comes in level above the thread
+        if t < b - 0.3:
+            thumb(f, u, THUMB_REST, s=10.5)
+        elif t < b + 0.4:                                   # out low, round, and onto the banner from the right
+            go = win(t, b + 0.05, b + 0.35)
+            thumb(f, u, lerp((1500, by + 60), (bx, by), go), touching=go >= 1, s=11.5, sy="level")
         elif t < b + 0.8:                                   # flicked up and away with it
-            thumb(f, u, (1150, by), s=11.5)
-        else:
-            thumb(f, u, lerp((1150, by), THUMB_REST, win(t, b + 0.8, b + 1.2)), touching=t >= b + 1.2, s=11.5)
+            thumb(f, u, (bx, by), s=11.5, sy="level")
+        else:                                               # back off to the right, and down to rest
+            thumb(f, u, lerp((1500, 300), THUMB_REST, win(t, b + 0.8, b + 1.3)), touching=t >= b + 1.3, s=10.5)
         hud(f)
         return
     form = win(t, ev(f, "the double in"), ev(f, "the double in") + 0.5)
