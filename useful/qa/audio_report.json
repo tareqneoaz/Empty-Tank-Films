@@ -1,0 +1,632 @@
+{
+ "cues": [
+  {
+   "id": "drip_0_2",
+   "sfx": "drip",
+   "t": 0.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_0_3",
+   "sfx": "drip",
+   "t": 0.3,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_2_6",
+   "sfx": "drip",
+   "t": 2.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_4_0",
+   "sfx": "drip",
+   "t": 4.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "valve_creak_5_4",
+   "sfx": "valve_creak",
+   "t": 5.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squeak_6_8",
+   "sfx": "squeak",
+   "t": 6.8,
+   "err_ms": 0.0
+  },
+  {
+   "id": "toolbox_snap_8_4",
+   "sfx": "toolbox_snap",
+   "t": 8.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "footstep_9_2",
+   "sfx": "footstep",
+   "t": 9.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "footstep_10_1",
+   "sfx": "footstep",
+   "t": 10.1,
+   "err_ms": 0.0
+  },
+  {
+   "id": "footstep_10_5",
+   "sfx": "footstep",
+   "t": 10.5,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squeak_11_4",
+   "sfx": "squeak",
+   "t": 11.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squeak_12_8",
+   "sfx": "squeak",
+   "t": 12.8,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squeak_14_4",
+   "sfx": "squeak",
+   "t": 14.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "toolbox_snap_15_4",
+   "sfx": "toolbox_snap",
+   "t": 15.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "tape_rip_16_8",
+   "sfx": "tape_rip",
+   "t": 16.8,
+   "err_ms": 0.0
+  },
+  {
+   "id": "tape_rip_17_8",
+   "sfx": "tape_rip",
+   "t": 17.8,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_19_4",
+   "sfx": "door_latch",
+   "t": 19.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "paper_slap_22_6",
+   "sfx": "paper_slap",
+   "t": 22.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_25_0",
+   "sfx": "door_latch",
+   "t": 25.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_26_0",
+   "sfx": "drip",
+   "t": 26.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "water_pour_27_0",
+   "sfx": "water_pour",
+   "t": 27.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "toolbox_snap_29_4",
+   "sfx": "toolbox_snap",
+   "t": 29.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_31_6",
+   "sfx": "drip",
+   "t": 31.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "paper_rustle_35_2",
+   "sfx": "paper_rustle",
+   "t": 35.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "cloth_37_0",
+   "sfx": "cloth",
+   "t": 37.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "valve_creak_39_0",
+   "sfx": "valve_creak",
+   "t": 39.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "wrench_lift_42_0",
+   "sfx": "wrench_lift",
+   "t": 42.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "hiss_45_0",
+   "sfx": "hiss",
+   "t": 45.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "sign_bang_46_0",
+   "sfx": "sign_bang",
+   "t": 46.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "sign_bang_47_0",
+   "sfx": "sign_bang",
+   "t": 47.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "toolbox_snap_47_6",
+   "sfx": "toolbox_snap",
+   "t": 47.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_49_6",
+   "sfx": "door_latch",
+   "t": 49.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "sign_bang_51_2",
+   "sfx": "sign_bang",
+   "t": 51.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "sign_bang_52_6",
+   "sfx": "sign_bang",
+   "t": 52.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "clamp_ratchet_55_4",
+   "sfx": "clamp_ratchet",
+   "t": 55.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "clamp_ratchet_56_2",
+   "sfx": "clamp_ratchet",
+   "t": 56.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "clamp_ratchet_57_6",
+   "sfx": "clamp_ratchet",
+   "t": 57.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "paper_slap_61_4",
+   "sfx": "paper_slap",
+   "t": 61.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squelch_64_0",
+   "sfx": "squelch",
+   "t": 64.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_66_0",
+   "sfx": "drip",
+   "t": 66.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "rattle_hollow_67_6",
+   "sfx": "rattle_hollow",
+   "t": 67.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "rattle_hollow_68_2",
+   "sfx": "rattle_hollow",
+   "t": 68.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "cloth_72_0",
+   "sfx": "cloth",
+   "t": 72.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "paper_rustle_74_0",
+   "sfx": "paper_rustle",
+   "t": 74.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_76_0",
+   "sfx": "drip",
+   "t": 76.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "cloth_77_4",
+   "sfx": "cloth",
+   "t": 77.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "plaster_crack_79_4",
+   "sfx": "plaster_crack",
+   "t": 79.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_82_0",
+   "sfx": "door_latch",
+   "t": 82.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "thud_82_4",
+   "sfx": "thud",
+   "t": 82.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "rattle_hollow_84_0",
+   "sfx": "rattle_hollow",
+   "t": 84.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_86_2",
+   "sfx": "door_latch",
+   "t": 86.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "wrench_lift_88_4",
+   "sfx": "wrench_lift",
+   "t": 88.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_90_0",
+   "sfx": "door_latch",
+   "t": 90.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_91_0",
+   "sfx": "door_latch",
+   "t": 91.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "paper_slap_94_4",
+   "sfx": "paper_slap",
+   "t": 94.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "footstep_96_0",
+   "sfx": "footstep",
+   "t": 96.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "door_latch_98_0",
+   "sfx": "door_latch",
+   "t": 98.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_99_0",
+   "sfx": "drip",
+   "t": 99.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "paper_tear_102_0",
+   "sfx": "paper_tear",
+   "t": 102.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "click_104_0",
+   "sfx": "click",
+   "t": 104.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_107_4",
+   "sfx": "drip",
+   "t": 107.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squelch_110_0",
+   "sfx": "squelch",
+   "t": 110.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squelch_111_0",
+   "sfx": "squelch",
+   "t": 111.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "water_pour_111_6",
+   "sfx": "water_pour",
+   "t": 111.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_113_4",
+   "sfx": "drip",
+   "t": 113.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "click_115_0",
+   "sfx": "click",
+   "t": 115.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "knock_117_0",
+   "sfx": "knock",
+   "t": 117.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "knock_117_4",
+   "sfx": "knock",
+   "t": 117.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "rattle_hollow_119_6",
+   "sfx": "rattle_hollow",
+   "t": 119.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "pipe_groan_120_4",
+   "sfx": "pipe_groan",
+   "t": 120.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "pipe_burst_123_0",
+   "sfx": "pipe_burst",
+   "t": 123.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "spray_123_2",
+   "sfx": "spray",
+   "t": 123.2,
+   "err_ms": 0.0
+  },
+  {
+   "id": "cloth_127_0",
+   "sfx": "cloth",
+   "t": 127.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "valve_creak_129_4",
+   "sfx": "valve_creak",
+   "t": 129.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "rattle_hollow_131_4",
+   "sfx": "rattle_hollow",
+   "t": 131.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "toolbox_snap_133_0",
+   "sfx": "toolbox_snap",
+   "t": 133.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "paper_rustle_135_0",
+   "sfx": "paper_rustle",
+   "t": 135.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "cloth_140_0",
+   "sfx": "cloth",
+   "t": 140.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "click_141_8",
+   "sfx": "click",
+   "t": 141.8,
+   "err_ms": 0.0
+  },
+  {
+   "id": "toolbox_scrape_144_8",
+   "sfx": "toolbox_scrape",
+   "t": 144.8,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_146_6",
+   "sfx": "drip",
+   "t": 146.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "squeak_148_0",
+   "sfx": "squeak",
+   "t": 148.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "footstep_149_4",
+   "sfx": "footstep",
+   "t": 149.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "footstep_153_6",
+   "sfx": "footstep",
+   "t": 153.6,
+   "err_ms": 0.0
+  },
+  {
+   "id": "valve_creak_155_0",
+   "sfx": "valve_creak",
+   "t": 155.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "valve_creak_157_0",
+   "sfx": "valve_creak",
+   "t": 157.0,
+   "err_ms": 0.0
+  },
+  {
+   "id": "valve_creak_159_4",
+   "sfx": "valve_creak",
+   "t": 159.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_161_4",
+   "sfx": "drip",
+   "t": 161.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_162_4",
+   "sfx": "drip",
+   "t": 162.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_168_4",
+   "sfx": "drip",
+   "t": 168.4,
+   "err_ms": 0.0
+  },
+  {
+   "id": "drip_173_6",
+   "sfx": "drip",
+   "t": 173.6,
+   "err_ms": 0.0
+  }
+ ],
+ "villain_lines": [],
+ "integrated_lufs": -15.0,
+ "true_peak_dbtp": -1.6,
+ "clipping": false,
+ "scenes_phone_lufs": {
+  "s1": {
+   "phone_lufs": -19.55,
+   "silent_planned": false
+  },
+  "s2": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  },
+  "s3": {
+   "phone_lufs": -19.65,
+   "silent_planned": false
+  },
+  "s4": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  },
+  "s5": {
+   "phone_lufs": -19.58,
+   "silent_planned": false
+  },
+  "s6": {
+   "phone_lufs": -19.85,
+   "silent_planned": false
+  },
+  "s7": {
+   "phone_lufs": -19.53,
+   "silent_planned": false
+  },
+  "s8": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  },
+  "s9": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  },
+  "s10": {
+   "phone_lufs": -19.62,
+   "silent_planned": false
+  },
+  "s11": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  },
+  "s12": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  },
+  "s13": {
+   "phone_lufs": -19.54,
+   "silent_planned": false
+  },
+  "s14": {
+   "phone_lufs": -39.16,
+   "silent_planned": true
+  },
+  "s15": {
+   "phone_lufs": -19.77,
+   "silent_planned": false
+  },
+  "s16": {
+   "phone_lufs": -19.54,
+   "silent_planned": false
+  },
+  "s17": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  },
+  "s18": {
+   "phone_lufs": -19.56,
+   "silent_planned": false
+  },
+  "s19": {
+   "phone_lufs": -19.52,
+   "silent_planned": false
+  }
+ }
+}

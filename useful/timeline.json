@@ -16,7 +16,7 @@
   "text": "Being needed felt easier than fixing what nobody claps for.",
   "t": 170.5,
   "dur": 6.5,
-  "y": 520
+  "y": 930
  },
  "hook_type": "the device in second one: a drop on his head under the crack, and he bolts with a full toolkit",
  "loop_or_bridge": {
@@ -434,9 +434,10 @@
    ],
    "captions": [
     {
-     "t": 17.6,
-     "dur": 3.0,
-     "text": "Waterproof tape. For a mailbox."
+     "t": 16.8,
+     "dur": 2.6,
+     "text": "Waterproof tape. For a mailbox.",
+     "y": 960
     }
    ],
    "villain_lines": [],
@@ -1811,6 +1812,12 @@
      "t": 119.6,
      "sfx": "rattle_hollow",
      "gain": 0.5
+    },
+    {
+     "id": "pipe_groan_120_4",
+     "t": 120.4,
+     "sfx": "pipe_groan",
+     "gain": 0.5
     }
    ],
    "captions": [],
@@ -1881,17 +1888,10 @@
    "audio_interrupts": [
     {
      "t": 121.0,
-     "what": "the groan, then nothing"
+     "what": "nothing: the groan dies away"
     }
    ],
-   "cues": [
-    {
-     "id": "pipe_groan_121_0",
-     "t": 121.0,
-     "sfx": "pipe_groan",
-     "gain": 0.7
-    }
-   ],
+   "cues": [],
    "captions": [],
    "villain_lines": [],
    "music_role": "silent",
@@ -1924,7 +1924,7 @@
    "act": 3,
    "environment": "room",
    "location": "his flat, 5:41 a.m.",
-   "beat": "The pipe bursts. Spray soaks his blue-grey sweater; under the door the neighbour's shadow leaves. He drops the kit, kneels and grips the pipe bare-handed. The valve won't turn. By reflex his free hand goes for the kit and lifts it: it weighs nothing. The lid swings open and the three thank-you notes peel off into the water and float away across the floor. He watches them go, then looks at his own hands on the pipe.",
+   "beat": "The pipe bursts. Spray soaks his blue-grey sweater; under the door the neighbour's shadow leaves. He drops the kit and grips the pipe bare-handed. His other hand stretches for the valve: out of reach while he holds the pipe. By reflex that free hand goes for the kit and lifts it: it weighs nothing. The lid swings open and the three thank-you notes peel off into the water and float away across the floor. He watches them go, then looks at his own hands on the pipe.",
    "link": "but",
    "light_source": "grey dawn at the window, in the spray",
    "colour_temp": "cool",
@@ -1958,7 +1958,7 @@
     },
     {
      "t": 129.4,
-     "what": "the valve won't turn"
+     "what": "the valve: out of reach while he holds the pipe"
     },
     {
      "t": 131.4,
@@ -2461,7 +2461,7 @@
    ],
    "captions": [
     {
-     "t": 161.6,
+     "t": 162.0,
      "dur": 3.4,
      "text": "6:10 a.m. Fixed at home: 1."
     }
