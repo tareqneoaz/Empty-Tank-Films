@@ -693,16 +693,6 @@ def s1(f):
             walking = 1.0 if t > bolt + 0.3 else 0.0
             p = stand_pose(x, t, expr, walk=walking, look=look, lean=0.04 + 0.1 * walking)
         hd = head_of(HERO, p, t)
-        if t < hitt + 0.4:                                       # the drop, from the crack onto his head
-            if t < hitt:
-                yy = CRACK[1] + (hd[1] - 40 - CRACK[1]) * win(t, -0.05, hitt)
-                f.c.drawCircle(CRACK[0], yy, 7, P(C.LINE_LIGHT_GREY))
-            else:
-                for k in (-1, 1):
-                    f.c.drawCircle(hd[0] + k * 22 * win(t, hitt, hitt + 0.3), hd[1] - 40, 4, P(C.LINE_LIGHT_GREY))
-        elif t >= up:
-            yy, uu = drop_y(t, 1.4, CRACK[1], DESK[1] - 4)
-            f.c.drawCircle(CRACK[0], yy, 6, P(C.LINE_LIGHT_GREY))
         if t < bolt:                                             # the kit on the desk, open; his hands on it
             kit = Kit(*S1_KIT, open_=1.0 - win(t, bolt - 0.3, bolt))
             kit.draw(f.c, tools, notes)
@@ -712,6 +702,19 @@ def s1(f):
             hand = carry_point(HERO, p, t)
             Kit(hand[0], hand[1] + (Kit.H + 26), open_=0.0).draw(f.c, tools, notes)
             f.character(HERO, p, touch={"hand_far": hand})
+        # the drop, drawn in front of him: from the crack onto the top of his head
+        if t < hitt + 0.4:                                       # straight down from the crack to his scalp
+            dx = min(abs(CRACK[0] - hd[0]), C.HEAD_R * 0.8)
+            top = hd[1] - math.sqrt(C.HEAD_R ** 2 - dx ** 2)
+            if t < hitt:
+                yy = CRACK[1] + (top - 8 - CRACK[1]) * win(t, -0.05, hitt)
+                f.c.drawCircle(CRACK[0], yy, 9, P(C.LINE_LIGHT_GREY))
+            else:
+                for k in (-1, 1):
+                    f.c.drawCircle(CRACK[0] + k * 22 * win(t, hitt, hitt + 0.3), top - 4, 5, P(C.LINE_LIGHT_GREY))
+        elif t >= up:
+            yy, uu = drop_y(t, 1.4, CRACK[1], DESK[1] - 4)
+            f.c.drawCircle(CRACK[0], yy, 6, P(C.LINE_LIGHT_GREY))
 
 
 def ghost_tool(c, name, at):
