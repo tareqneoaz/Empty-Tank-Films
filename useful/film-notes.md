@@ -68,3 +68,15 @@ hands only. Emotion curve: qa/emotion_curve.png (low s16, peak s17 at 68-78 %, e
 qa --animatic: 0 FAIL. Sound still to make (step 4): drip, toolbox_snap, squeak, tape_rip, valve_creak,
 wrench_lift, hiss, sign_bang, clamp_ratchet, squelch, rattle_hollow, plaster_crack, knock, pipe_groan,
 pipe_burst, spray.
+
+## Pre-mortem (fresh subagent, timeline.json + packaging only) and my read, for STOP B
+1. Turn (s17) reveals nothing: the audience knows the kit is empty from 92.6 s; third "The X was for the Y". Agree.
+2. 140-180 s static, no choice (hands stuck on the pipe); "It held." ambiguous after a burst. Agree.
+3. Middle sag in the room (s9, s12-s14 "more water"); the stat card repeats a count. Agree.
+4. Logic: why not buy tape (no shop shown); papers cleared at 35 s then ruined at 98 s; tool-to-fault links
+   unreadable at 1.4 s each in s1. Agree, all small.
+5. Packaging: F4 spoils the cutout reveal (same reason C1 was dropped: my inconsistency); F5 shows a flooded room
+   behind the hallway that is not in the film; D1 promises an explainer. Agree. Its "crimson words" idea breaks
+   the channel rule (words always white).
+Also: "it'll hold." 3x at one weight; s18 cue phone_slide should be a toolbox scrape; the squeak motive at 5.4 s.
+Nothing changed yet: fixes wait for the director at STOP B.
