@@ -589,13 +589,19 @@ def thread(f, u, name, msgs, status=None, stamp_txt=None, stamp_a=1.0, draft="",
     c.save()
     x, y, w = phone_frame(f, u, push)
     header(c, x, y, w, name, status)
+    vis = [m for m in msgs if m[2] > 0]                 # the thread scrolls up when a new bubble needs the room
+    room = 850 - (y + 160) - (30 if stamp_txt and stamp_a > 0 else 0)
+    full, prev = max(0, 90 * len(vis) - room), max(0, 90 * (len(vis) - 1) - room)
+    shift = prev + (full - prev) * min(1.0, vis[-1][2]) if vis else 0
+    c.save()
+    c.clipRect(R(x, y + 128, w, 852 - (y + 128)))
+    c.translate(0, -shift)
     yy = y + 160
-    for text, mine, a in msgs:
-        if a <= 0:
-            continue
+    for text, mine, a in vis:
         yy = bubble(c, x, yy + 18 * (1 - a), w, text, mine, a) + 14
     if stamp_txt and stamp_a > 0:
         stamp(c, x, yy - 20, w, stamp_txt, stamp_a)
+    c.restore()
     input_bar(c, x, w, draft, cursor, sent)
     if keys:
         keyboard(c, x, w)
@@ -1566,9 +1572,12 @@ def s12(f):
         f.solid("phone", ph.box())
         kitchen_hero(f, t, EMPTY, look=(1, 0.7))
     k = ev(f, "stat:")
-    if t >= k:
+    out = 1.0 - win(t, k + 2.4, k + 2.7)                    # the card reads, then the room is back for the glow
+    if t >= k and out > 0:
+        f.c.saveLayerAlpha(None, int(255 * out))
         f.c.drawRect(R(0, 0, C.W, C.H), P(C.LINE_BG, 0.7 * win(t, k, k + 0.5)))   # the room steps back
         world.stat_card(f.c, "54 CHECKS", "0 WORDS OUT LOUD", t - k)
+        f.c.restore()
     else:
         hud(f)
 
@@ -1746,6 +1755,8 @@ def s15(f):
                 typed(plain, t, 0.5, 20) if t < s1t else "")
             msgs = [("sunday lunch at mum's?", False, 1.0), ("1 or 2?", False, 1.0), ("?", False, 1.0),
                     ("1pm. see you sunday", True, win(t, s1t, s1t + 0.2)), ("yay. see u x", False, win(t, rep, rep + 0.2))]
+            if s1t + 0.5 <= t < rep:                        # she is typing: she answers in a second
+                msgs[-1] = ("." * (1 + int((t - s1t) / 0.16) % 3), False, win(t, s1t + 0.5, s1t + 0.65))
             thread(f, u, "maya", msgs, draft=draft, cursor=t < s1t, sent=1.0 - win(t, s1t, s1t + 0.4) if t >= s1t else 0,
                    keys=t < s1t + 0.3)
             end = 0.5 + len(plain) / 20
@@ -1758,7 +1769,9 @@ def s15(f):
                 thumb(f, u, lerp(key_of(len(plain)), SEND_BTN, go), touching=go >= 1, s=11.5)
             else:                                           # her answer lands; his thumb rests
                 back = win(t, s1t + 0.1, s1t + 0.5)
-                thumb(f, u, lerp(SEND_BTN, THUMB_REST, back), touching=back >= 1, s=11.5)
+                on = win(t, rep + 0.8, jo - 0.05)               # ... and on to Jo's chat, toward its send
+                thumb(f, u, lerp(lerp(SEND_BTN, THUMB_REST, back), SEND_BTN, ease_in_out(on)),
+                      touching=back >= 1 and on <= 0, s=11.5)
         elif t < sam:                                       # Jo answered too: one press on send
             thread(f, u, "friday crew", [("who's in friday?", False, 1.0), ("in. see you fri", True, win(t, jo + 0.1, jo + 0.3))],
                    draft="in. see you fri" if t < jo + 0.1 else "", sent=1.0 - win(t, jo + 0.1, jo + 0.5) if t >= jo + 0.1 else 0)

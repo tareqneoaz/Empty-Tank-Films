@@ -367,6 +367,12 @@
    "err_ms": 0.0
   },
   {
+   "id": "tick_155_5",
+   "sfx": "tick",
+   "t": 155.5,
+   "err_ms": 0.0
+  },
+  {
    "id": "buzz_155_5",
    "sfx": "phone_buzz",
    "t": 155.5,
@@ -391,19 +397,19 @@
  "clipping": false,
  "scenes_phone_lufs": {
   "s1": {
-   "phone_lufs": -19.45,
+   "phone_lufs": -19.44,
    "silent_planned": false
   },
   "s2": {
-   "phone_lufs": -19.51,
+   "phone_lufs": -19.5,
    "silent_planned": false
   },
   "s3": {
-   "phone_lufs": -19.76,
+   "phone_lufs": -19.75,
    "silent_planned": false
   },
   "s4": {
-   "phone_lufs": -19.7,
+   "phone_lufs": -19.69,
    "silent_planned": false
   },
   "s5": {
@@ -411,7 +417,7 @@
    "silent_planned": false
   },
   "s6": {
-   "phone_lufs": -19.43,
+   "phone_lufs": -19.42,
    "silent_planned": false
   },
   "s7": {
@@ -419,7 +425,7 @@
    "silent_planned": false
   },
   "s8": {
-   "phone_lufs": -19.46,
+   "phone_lufs": -19.45,
    "silent_planned": false
   },
   "s9": {
@@ -431,19 +437,19 @@
    "silent_planned": false
   },
   "s11": {
-   "phone_lufs": -19.41,
+   "phone_lufs": -19.4,
    "silent_planned": false
   },
   "s12": {
-   "phone_lufs": -19.5,
+   "phone_lufs": -19.49,
    "silent_planned": false
   },
   "s13": {
-   "phone_lufs": -53.52,
+   "phone_lufs": -53.51,
    "silent_planned": true
   },
   "s14": {
-   "phone_lufs": -19.5,
+   "phone_lufs": -19.49,
    "silent_planned": false
   },
   "s15": {
@@ -451,15 +457,15 @@
    "silent_planned": false
   },
   "s16": {
-   "phone_lufs": -19.42,
+   "phone_lufs": -19.41,
    "silent_planned": false
   },
   "s17": {
-   "phone_lufs": -19.75,
+   "phone_lufs": -19.74,
    "silent_planned": false
   },
   "s18": {
-   "phone_lufs": -19.41,
+   "phone_lufs": -19.46,
    "silent_planned": false
   }
  }

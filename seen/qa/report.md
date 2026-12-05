@@ -1,12 +1,12 @@
-# QA report: THE SILENCE AFTER SEEN (audio)
+# QA report: THE SILENCE AFTER SEEN (scenes)
 
 | # | Check | Result | Time | Scene | Reason |
 |---|---|---|---|---|---|
 | 0 | 0 TIMELINE | PASS |  |  | timeline.json is valid |
-| 6 | 6 LOUDNESS | PASS |  |  | integrated -15.0 LUFS (target -16..-14) |
-| 6 | 6 LOUDNESS | PASS |  |  | true peak -1.6 dBTP (must be below -1.0) |
-| 6 | 6 LOUDNESS | PASS |  |  | phone-simulated scenes within 0.4 dB (quietest: s5) |
+| 1 | 1 CONTACT | PASS |  |  | 2009 contact frames checked, 0 misses over 2 px |
+| 2 | 2 CAPTION SAFETY | PASS |  |  | no caption over a face, hand, villain, HUD, letterbox or other text; villain lines on screen |
+| 4 | 4 COLOUR RULE | PASS |  |  | sunrise gold only in Act IV |
 | 7 | 7 SYNC | PASS |  |  | 64 cues + 0 villain lines; worst offset 0.00 ms (1 frame = 33.3 ms) |
-| 8 | 8 SILENCE | PASS | 1:47.50 | s13 | 2.0 s of near-silence before the hit at 109.50 s; background -101.3 dB below the film's median level |
-| 18 | 18 AUDIO PATTERN INTERRUPTS | PASS |  |  | a planned sonic change at least every 5.4 s |
-| 18 | 18 AUDIO PATTERN INTERRUPTS | WARN |  |  | 15/22 planned changes are audible as a 3 dB+ jump |
+| 20 | 20 SILHOUETTE | PASS |  |  | no lost limbs, no covered faces |
+| 23 | 23 TEXT CONTRAST | PASS |  |  | 2 lines of text, lowest contrast 13.61:1 (needs 4.5:1); text 60 px, villain 60 px |
+| 24 | 24 CLIPPING | PASS |  |  | 4440 hand positions checked against solid props: none inside one |

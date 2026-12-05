@@ -1931,8 +1931,8 @@
      "start": 126.5,
      "size": "insert",
      "angle": "his phone, face on",
-     "move": "hold",
-     "note": "the delete, the plain yes, her thumbs-up"
+     "move": "push-in 4%",
+     "note": "the delete, the plain yes, her typing dots, her reply"
     },
     {
      "start": 134.4,
@@ -2249,6 +2249,12 @@
    ],
    "cues": [
     {
+     "id": "tick_155_5",
+     "t": 155.5,
+     "sfx": "tick",
+     "gain": 0.6
+    },
+    {
      "id": "buzz_155_5",
      "t": 155.5,
      "sfx": "phone_buzz",
@@ -2312,7 +2318,7 @@
      "start": 159.7,
      "size": "wide",
      "angle": "black card",
-     "move": "hold",
+     "move": "frozen",
      "note": "black; the thesis"
     }
    ],
