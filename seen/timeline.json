@@ -117,7 +117,7 @@
      "id": "click_1_2",
      "t": 1.2,
      "sfx": "click",
-     "gain": 0.6
+     "gain": 0.95
     },
     {
      "id": "click_6_6",
@@ -250,7 +250,7 @@
      "id": "click_10_5",
      "t": 10.5,
      "sfx": "click",
-     "gain": 0.4
+     "gain": 0.95
     },
     {
      "id": "click_12_4",
@@ -268,7 +268,7 @@
      "id": "click_16_6",
      "t": 16.6,
      "sfx": "click",
-     "gain": 0.4
+     "gain": 0.95
     }
    ],
    "captions": [
@@ -406,13 +406,13 @@
      "id": "tick_21_3",
      "t": 21.3,
      "sfx": "tick",
-     "gain": 0.5
+     "gain": 0.95
     },
     {
      "id": "click_24_15",
      "t": 24.15,
      "sfx": "click",
-     "gain": 0.35
+     "gain": 0.95
     },
     {
      "id": "click_24_6",
@@ -430,7 +430,7 @@
      "id": "whoosh_25_8",
      "t": 25.8,
      "sfx": "whoosh",
-     "gain": 0.4
+     "gain": 0.95
     }
    ],
    "captions": [
@@ -555,7 +555,7 @@
      "id": "footstep_27_0",
      "t": 27.0,
      "sfx": "footstep",
-     "gain": 0.4
+     "gain": 0.95
     },
     {
      "id": "footstep_27_6",
@@ -567,7 +567,7 @@
      "id": "breath_32_0",
      "t": 32.0,
      "sfx": "breath",
-     "gain": 0.35
+     "gain": 0.95
     },
     {
      "id": "footstep_34_0",
@@ -579,7 +579,7 @@
      "id": "click_35_4",
      "t": 35.4,
      "sfx": "click",
-     "gain": 0.4
+     "gain": 0.95
     }
    ],
    "captions": [
@@ -701,13 +701,13 @@
      "id": "paper_rustle_38_12",
      "t": 38.12,
      "sfx": "paper_rustle",
-     "gain": 0.4
+     "gain": 0.95
     },
     {
      "id": "thud_39_1",
      "t": 39.1,
      "sfx": "thud",
-     "gain": 0.45
+     "gain": 0.95
     },
     {
      "id": "click_40_22",
@@ -725,13 +725,13 @@
      "id": "tick_41_9",
      "t": 41.9,
      "sfx": "tick",
-     "gain": 0.3
+     "gain": 0.95
     },
     {
      "id": "chatter_43_58",
      "t": 43.58,
      "sfx": "chatter",
-     "gain": 0.3
+     "gain": 0.95
     }
    ],
    "captions": [
@@ -842,13 +842,13 @@
      "id": "paper_rustle_46_55",
      "t": 46.55,
      "sfx": "paper_rustle",
-     "gain": 0.5
+     "gain": 0.95
     },
     {
      "id": "click_48_95",
      "t": 48.95,
      "sfx": "click",
-     "gain": 0.4
+     "gain": 0.95
     }
    ],
    "captions": [
@@ -972,7 +972,7 @@
      "id": "click_58_6",
      "t": 58.6,
      "sfx": "click",
-     "gain": 0.35
+     "gain": 0.95
     },
     {
      "id": "click_59_2",
@@ -1858,7 +1858,7 @@
      "what": "Sam's thread: Seen 10:32"
     },
     {
-     "t": 134.9,
+     "t": 135.3,
      "what": "he locks the phone: no reflection"
     }
    ],
@@ -1872,7 +1872,7 @@
      "what": "the reply"
     },
     {
-     "t": 134.9,
+     "t": 135.3,
      "what": "the lock"
     }
    ],
@@ -1896,8 +1896,8 @@
      "gain": 0.35
     },
     {
-     "id": "click_134_9",
-     "t": 134.9,
+     "id": "click_135_3",
+     "t": 135.3,
      "sfx": "click",
      "gain": 0.5
     }
@@ -1935,11 +1935,11 @@
      "note": "the delete, the plain yes, her thumbs-up"
     },
     {
-     "start": 132.5,
+     "start": 134.4,
      "size": "medium",
      "angle": "eye level",
      "move": "push-in 3%",
-     "note": "him with the phone; it locks; the black glass shows only him"
+     "note": "him with the phone; it locks; the black glass shows only him (after Sam's thread, under the caption)"
     }
    ],
    "hud": {
@@ -2249,10 +2249,16 @@
    ],
    "cues": [
     {
-     "id": "tick_155_5",
+     "id": "buzz_155_5",
      "t": 155.5,
-     "sfx": "tick",
+     "sfx": "phone_buzz",
      "gain": 0.6
+    },
+    {
+     "id": "buzz_157_9",
+     "t": 157.9,
+     "sfx": "phone_buzz",
+     "gain": 0.4
     },
     {
      "id": "breath_159_5",

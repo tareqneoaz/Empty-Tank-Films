@@ -96,9 +96,10 @@ def mix(folder, scratch=False):
             report["cues"].append({"id": c.get("id"), "sfx": c["sfx"], "t": c["t"],
                                    "err_ms": round(float(abs(i / SR - c["t"]) * 1000), 3)})
         if s["music_role"] != "silent":
-            for name in s.get("ambience", []):
+            card = [sh["start"] for sh in s.get("shots", []) if "black" in sh.get("angle", "")]
+            for name in s.get("ambience", []):              # the room goes with the picture: none under a black card
                 x = sfx.get(name)
-                d = s["end"] - s["start"]
+                d = (card[0] if card else s["end"]) - s["start"]
                 k = int(np.ceil(d * SR / len(x))) + 1
                 loop = np.tile(x, k)[: int(d * SR)] * _ramp(int(d * SR), int(0.15 * SR))
                 amb.place(loop, s["start"], 0.35)

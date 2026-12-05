@@ -361,6 +361,18 @@ def within_reach(fig, p, t, target, side="hand_near", margin=4.0):
     return target if d <= reach else (root[0] + dx / d * reach, root[1] + dy / d * reach)
 
 
+def hello_hand(fig, p, t, since, slow=1.0):
+    """A raised hand that says hello: the arm out in front and up, the hand above the head line, a small sway
+    (not a bent arm by the ear, which reads as a scratch)."""
+    k = fig.skeleton(p, t)
+    s, fd, sh = k["s"], k["f"], k["sh"]
+    root = (sh[0] + fd * 6 * s, sh[1] + 16 * s)
+    reach = (fig.UPPER_ARM + fig.FORE_ARM) * s * 0.93
+    a = math.radians(30)
+    sway = 5 * s * math.sin(max(0.0, since) * 7.0 * slow) * win(since, 0.6, 0.9)
+    return (root[0] + fd * (reach * math.cos(a) + sway), root[1] - reach * math.sin(a))
+
+
 def drift(fig, p, t, side=1, dx=0, dy=0):
     k = fig.skeleton(p, t)
     sh = k["sh"]
@@ -1756,6 +1768,8 @@ def s15(f):
         else:
             thread(f, u, "Sam", [("coffee later?", True, 1.0), ("btw no rush on coffee :)", True, 1.0)],
                    stamp_txt="Seen 10:32")
+            near = win(t, sam + 0.5, sam + 0.9) * (1 - win(t, sam + 1.5, sam + 1.9))   # toward the box; he stops; back
+            thumb(f, u, lerp(THUMB_REST, (1190, 975), ease_in_out(near)), touching=near <= 0, s=11.5)
         hud(f)
         return
     lock = ev(f, "he locks the phone")
@@ -1831,7 +1845,7 @@ def s17(f):
     if t < t_open + 0.4:
         hx = 250 + 105 * opened
     else:
-        hx = 420 + 460 * win(t, walk_in, walk_in + 2.0) + 60 * win(t, t_open + 0.4, t_open + 1.4)
+        hx = 420 + 400 * win(t, walk_in, walk_in + 2.0) + 120 * win(t, t_open + 0.4, t_open + 1.4)  # in, clear of the door
     if i == 0:                                              # the same door, the same frame as the morning (s4) ...
         street_door(f, t, u, t_open)
         return
@@ -1849,7 +1863,7 @@ def s17(f):
             if wave <= 0:
                 f.character(SAM, sp, touch={"hand_near": counter_top(1160), "hand_far": counter_top(1200)})
             else:
-                sp.hand_near = lerp(counter_top(1160), (k["sh"][0] - 92, k["sh"][1] - 56), wave)
+                sp.hand_near = lerp(counter_top(1160), hello_hand(SAM, sp, t, t - lift_s, slow=0.5), wave)
                 f.character(SAM, sp, touch={"hand_far": counter_top(1200)})
         cafe_counter(f)
         hp = stand_pose(hx, t, blend(NERVY, OPEN, win(t, lift_s, lift_s + 1.0)),
@@ -1859,7 +1873,7 @@ def s17(f):
         else:
             k = HERO.skeleton(hp, t)
             lift = win(t, lift_h, lift_h + 0.8) * (1 - win(t, walk_in, walk_in + 0.6))
-            hp.hand_near = lerp((k["sh"][0] + 22, k["hip"][1] + 6), (k["sh"][0] + 92, k["sh"][1] - 56), lift)
+            hp.hand_near = lerp((k["sh"][0] + 22, k["hip"][1] + 6), hello_hand(HERO, hp, t, t - lift_h), lift)
             f.character(HERO, hp)
     hud(f)
 
@@ -1891,15 +1905,24 @@ def s18(f):
             touch["hand_near"] = counter_top(1030)
         with dim_layer(f.c, 0.5 if i == 2 else 1.0):             # over his shoulder: he is the dark shape in front
             f.character(HERO, hp, touch=touch)
-        if t >= glow and i != 2:                             # a notification through the jacket pocket: buzz, buzz, then a glow
+        if t >= glow and i != 2:                             # a notification through the jacket pocket: its three pulses with the buzz (cue every 2.4 s), then a glow
             k = HERO.skeleton(hp, t)
             px, py = pocket(HERO, hp, t)
             ph_ = (t - glow) % 2.4
-            a = max(0.55, max(math.exp(-((ph_ - c0) / 0.12) ** 2) for c0 in (0.15, 0.55)))
+            a = max(0.55, max(math.exp(-((ph_ - c0) / 0.09) ** 2) for c0 in (0.08, 0.35, 0.63)))   # the buzz sfx's 3 pulses
             sc = k["s"]
-            f.c.drawCircle(px, py - 6 * sc, 70 * sc, P(C.SCREEN_GLOW, 0.30 * a, blur=26 * sc))
-            f.c.drawRoundRect(R(px - 20 * sc, py - 10 * sc, 40 * sc, 6 * sc), 3, 3, P(C.SCREEN_GLOW, 0.95 * a, blur=2))
-            f.c.drawCircle(px, py - 6 * sc, 22 * sc, P(C.LINE_LIGHT_GREY, 0.35 * a, blur=8 * sc))
+            jx = 1.2 * sc * math.sin(t * 90) * (a > 0.6)          # the buzz shakes it in the pocket
+            lit = C.mix(C.SCREEN_GLOW, C.LINE_PAPER, 0.7)       # a lit screen: near white, cool
+            for rad, al, bl in ((110, 0.30, 34), (40, 0.45, 12)):  # light, not grey: screened over the gold
+                g = P(C.SCREEN_GLOW, al * a, blur=bl * sc)
+                g.setBlendMode(skia.BlendMode.kScreen)
+                f.c.drawCircle(px, py - 10 * sc, rad * sc, g)
+            top = R(px - 11 * sc + jx, py - 24 * sc, 22 * sc, 28 * sc)    # the phone's top edge, out of the pocket
+            f.c.drawRoundRect(top, 4 * sc, 4 * sc, P(C.LINE_FILL))
+            f.c.drawRoundRect(R(px - 8 * sc + jx, py - 21 * sc, 16 * sc, 25 * sc), 2 * sc, 2 * sc, P(lit, 0.55 + 0.45 * a))
+            f.c.drawRoundRect(top, 4 * sc, 4 * sc, P(C.STICK_CONTOUR, stroke=2 * sc))
+            f.c.drawRect(R(px - 15 * sc, py + 1 * sc, 30 * sc, 6 * sc), P(C.LINE_SMUDGE))      # the pocket's mouth
+            f.c.drawLine(px - 15 * sc, py + 1 * sc, px + 15 * sc, py + 1 * sc, P(C.STICK_CONTOUR, stroke=2 * sc))
     hud(f)
 
 

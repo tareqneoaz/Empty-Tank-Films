@@ -2,7 +2,7 @@
 
 Folder made 2026-12-04. No _template/ or docs/ in the repo, so the plan follows CLAUDE.md, the make-film skill,
 and what five-more-minutes and one-more established (LINE look, TeeHero + Double).
-Status: **batch 3 (s15-s18) built 2026-12-05; all 18 scenes animated**; next: sound (step 6) after the director's batch 3 stop. Direction A, "one day, five places", picked at STOP A.
+Status: **sound (step 6) done 2026-12-05**; next: the final render (step 7), then the director watches on the phone. Direction A, "one day, five places", picked at STOP A.
 
 ## Concept Pack (2026-12-04)
 - **Logline:** he texts Sam at 8:01, it is Seen at 8:02, and all day he reads Sam's silence as a verdict, while he
@@ -87,5 +87,16 @@ Panel (scroller, target viewer, veteran director) on contact sheets + words only
 - s18: the over-the-shoulder close (him dimmed), Sam blinks; the pocket buzzes twice per 2.4 s (glow + slit); one finger
   twitches at the glow and settles flat; he breathes in (lean, not a rise). Cut to the thesis.
 - qa --scenes s1-s18 clean (contact 5,621 frames); film exposure 0.179, darkest shot 0.102 (s12).
-- Weak three (open): 133.5 the Seen caption plays over a wide, Sam's thread itself is not on screen; 149.0 his wave is a
-  bent arm by his head (reads as a scratch) and the door edge line crosses his body; 156.2 the pocket glow is small.
+- Weak three fixed (director: "Fix all three and proceed to sound"): the s15 cut to him moves 132.5 -> 134.4 (the lock
+  and its click 134.9 -> 135.3) so the caption plays over Sam's thread, his thumb rising toward the box and stopping;
+  the wave is a raised hand out in front (Sam answers the same way), and he steps in clear of the door; the phone's
+  top shows lit in his pocket, screened light, shaking on the buzz.
+
+## Sound (step 6)
+- The motif A-G-F ("seen") changes by act: hangs (I), cut short (II), goes down to D when he answers people (III),
+  lands on F# over D major (IV). The drafting scene gets a kick and an off-beat hat.
+- The pocket notification is the day's phone_buzz (155.5, again 157.9), the glow pulses on its three pulses.
+- The end: the music stops on his breath, the room tone stops at the cut to black (engine: no ambience under a black
+  card), one low D bell under the thesis.
+- Phone clicks/ticks in the first minute raised to 0.95 so they read over the beds. qa --audio clean: -15.0 LUFS,
+  -1.6 dBTP, scenes within 0.4 dB, sync 0 ms. WARN: 15/22 early changes jump 3 dB (the rest are 40 ms clicks).
