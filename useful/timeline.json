@@ -8,7 +8,7 @@
  "boil": false,
  "silent_film": true,
  "promise": "A handyman lets his own pipe drip while he gives away the exact tools it needs for strangers' thank-yous, until it bursts and the kit is empty.",
- "logline": "A handyman with a cracked pipe over his desk spends the storm day fixing strangers' small breaks, giving away the tape, the clamp and the wrench his own pipe needs for a nod and a note, until it bursts at dawn: the valve won't turn, the kit is empty, and he holds the pipe with his bare hands.",
+ "logline": "A handyman with a cracked pipe over his desk spends the storm day fixing strangers' small breaks, giving away the tape, the clamp and the wrench his own pipe needs for a nod and a note, until it bursts at dawn and the kit is empty: with bare hands, the door shut, he does the repair nobody will clap for.",
  "want": "the thank-you",
  "need": "the repair nobody will ever see",
  "lie": "fixing their stuff is fixing stuff",
@@ -21,7 +21,7 @@
  "hook_type": "the device in second one: a drop on his head under the crack, and he bolts with a full toolkit",
  "loop_or_bridge": {
   "type": "mirror",
-  "note": "Opening: a drip lands on his head and he runs. End: the drip lands in his empty toolkit and he stays."
+  "note": "Opening: a drip lands on his head and he runs. End: the last drop lands in his empty toolkit and he stays."
  },
  "total_seconds": 180.0,
  "biggest_hit": 123.0,
@@ -58,11 +58,11 @@
   {
    "id": "s1",
    "start": 0.0,
-   "end": 8.0,
+   "end": 10.0,
    "act": 1,
    "environment": "room",
    "location": "his flat: the desk under the exposed pipe, morning",
-   "beat": "A cold drop hits his cream head. He looks up: a crack in the pipe over his desk, a weeping joint, and under the desk a rusted shut-off valve. A squeak outside. He snaps the pristine toolkit shut (every tool in its cutout) and bolts for the door.",
+   "beat": "A cold drop hits his cream head. He looks up: the pipe over his desk, his drawings spread under it. The open toolkit, every tool in its cutout, and each tool match-cut to its fault: the tape to the crack, the brass clamp to the weeping joint, the wrench to the rusted shut-off valve under the desk. A squeak echoes up the stairwell. He snaps the kit shut and bolts for the door.",
    "link": "start",
    "light_source": "the window, grey storm morning",
    "colour_temp": "cool",
@@ -83,22 +83,26 @@
     },
     {
      "t": 1.6,
-     "what": "he looks up: the crack"
+     "what": "he looks up: the pipe over his desk and his drawings"
     },
     {
-     "t": 3.2,
-     "what": "insert: the full toolkit, each tool in its cutout"
+     "t": 2.6,
+     "what": "the tape in its cutout, match-cut to the crack"
     },
     {
-     "t": 4.6,
-     "what": "the rusted valve under the desk"
+     "t": 4.0,
+     "what": "the clamp, match-cut to the weeping joint"
     },
     {
      "t": 5.4,
-     "what": "a squeak from outside"
+     "what": "the wrench, match-cut to the rusted valve"
     },
     {
-     "t": 6.4,
+     "t": 6.8,
+     "what": "a squeak echoes up the stairwell"
+    },
+    {
+     "t": 8.4,
      "what": "he snaps the kit shut and bolts"
     }
    ],
@@ -108,11 +112,11 @@
      "what": "the drip on his head"
     },
     {
-     "t": 5.4,
+     "t": 6.8,
      "what": "the squeak"
     },
     {
-     "t": 6.4,
+     "t": 8.4,
      "what": "the kit snaps shut"
     }
    ],
@@ -130,26 +134,38 @@
      "gain": 0.9
     },
     {
-     "id": "toolbox_snap_3_4",
-     "t": 3.4,
-     "sfx": "toolbox_snap",
+     "id": "drip_2_6",
+     "t": 2.6,
+     "sfx": "drip",
      "gain": 0.6
     },
     {
-     "id": "squeak_5_4",
+     "id": "drip_4_0",
+     "t": 4.0,
+     "sfx": "drip",
+     "gain": 0.6
+    },
+    {
+     "id": "valve_creak_5_4",
      "t": 5.4,
+     "sfx": "valve_creak",
+     "gain": 0.4
+    },
+    {
+     "id": "squeak_6_8",
+     "t": 6.8,
      "sfx": "squeak",
      "gain": 0.8
     },
     {
-     "id": "toolbox_snap_6_4",
-     "t": 6.4,
+     "id": "toolbox_snap_8_4",
+     "t": 8.4,
      "sfx": "toolbox_snap",
      "gain": 0.9
     },
     {
-     "id": "footstep_7_2",
-     "t": 7.2,
+     "id": "footstep_9_2",
+     "t": 9.2,
      "sfx": "footstep",
      "gain": 0.6
     }
@@ -163,7 +179,7 @@
    ],
    "villain_lines": [
     {
-     "t": 4.8,
+     "t": 7.0,
      "dur": 2.4,
      "text": "it'll hold.",
      "voice": false
@@ -183,7 +199,8 @@
     "pipe",
     "toolkit",
     "desk",
-    "valve"
+    "valve",
+    "papers"
    ],
    "layers": [
     "the room (1.0)"
@@ -201,28 +218,28 @@
      "size": "medium",
      "angle": "low, up at the pipe over the desk",
      "move": "tilt up",
-     "note": "the crack, the joint"
+     "note": "the pipe, the drawings under it"
     },
     {
-     "start": 3.2,
+     "start": 2.6,
      "size": "insert",
      "angle": "the open toolkit, top down",
      "move": "push-in 3%",
-     "note": "tape, clamp, wrench in cutouts; the valve"
+     "note": "tape > crack, clamp > joint, wrench > valve: three match-cuts, each pair 1.4 s, the tool's outline lands on its fault's outline"
     },
     {
-     "start": 5.4,
+     "start": 6.8,
      "size": "wide",
      "angle": "the room, side on",
      "move": "pan to the door",
-     "note": "he snaps it shut and bolts"
+     "note": "the squeak; he snaps it shut and bolts"
     }
    ]
   },
   {
    "id": "s2",
-   "start": 8.0,
-   "end": 13.0,
+   "start": 10.0,
+   "end": 14.0,
    "act": 1,
    "environment": "stairwell",
    "location": "the stairwell, going down",
@@ -238,50 +255,50 @@
    "closes_loop": null,
    "new_info_events": [
     {
-     "t": 8.0,
+     "t": 10.0,
      "what": "he takes the stairs two at a time"
     },
     {
-     "t": 9.8,
+     "t": 11.4,
      "what": "the squeak, louder"
     },
     {
-     "t": 11.4,
+     "t": 12.8,
      "what": "the last landing: the lobby below"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 8.0,
+     "t": 10.0,
      "what": "running footsteps"
     },
     {
-     "t": 11.4,
+     "t": 12.8,
      "what": "the squeak, close"
     }
    ],
    "cues": [
     {
-     "id": "footstep_8_1",
-     "t": 8.1,
+     "id": "footstep_10_1",
+     "t": 10.1,
      "sfx": "footstep",
      "gain": 0.7
     },
     {
-     "id": "footstep_8_5",
-     "t": 8.5,
+     "id": "footstep_10_5",
+     "t": 10.5,
      "sfx": "footstep",
      "gain": 0.7
-    },
-    {
-     "id": "squeak_9_8",
-     "t": 9.8,
-     "sfx": "squeak",
-     "gain": 0.9
     },
     {
      "id": "squeak_11_4",
      "t": 11.4,
+     "sfx": "squeak",
+     "gain": 0.9
+    },
+    {
+     "id": "squeak_12_8",
+     "t": 12.8,
      "sfx": "squeak",
      "gain": 0.8
     }
@@ -305,14 +322,14 @@
    ],
    "shots": [
     {
-     "start": 8.0,
+     "start": 10.0,
      "size": "wide",
      "angle": "down the stairwell",
      "move": "track down",
      "note": "him circling down"
     },
     {
-     "start": 10.4,
+     "start": 12.0,
      "size": "medium",
      "angle": "the last landing",
      "move": "push-in 3%",
@@ -322,7 +339,7 @@
   },
   {
    "id": "s3",
-   "start": 13.0,
+   "start": 14.0,
    "end": 25.0,
    "act": 1,
    "environment": "lobby",
@@ -339,11 +356,11 @@
    "closes_loop": "What is squeaking?",
    "new_info_events": [
     {
-     "t": 13.0,
+     "t": 14.0,
      "what": "the neighbour and the hanging mailbox door"
     },
     {
-     "t": 15.0,
+     "t": 15.4,
      "what": "he kneels and opens the kit"
     },
     {
@@ -365,7 +382,7 @@
    ],
    "audio_interrupts": [
     {
-     "t": 15.0,
+     "t": 15.4,
      "what": "the kit latches"
     },
     {
@@ -379,14 +396,14 @@
    ],
    "cues": [
     {
-     "id": "squeak_13_4",
-     "t": 13.4,
+     "id": "squeak_14_4",
+     "t": 14.4,
      "sfx": "squeak",
      "gain": 0.8
     },
     {
-     "id": "toolbox_snap_15_0",
-     "t": 15.0,
+     "id": "toolbox_snap_15_4",
+     "t": 15.4,
      "sfx": "toolbox_snap",
      "gain": 0.6
     },
@@ -442,7 +459,7 @@
    ],
    "shots": [
     {
-     "start": 13.0,
+     "start": 14.0,
      "size": "wide",
      "angle": "the mailbox wall",
      "move": "drift",
@@ -612,7 +629,7 @@
    "act": 2,
    "environment": "room",
    "location": "his flat, noon",
-   "beat": "He decides. Papers off the desk, sleeves up, on his knees at the shut-off valve. It won't turn by hand. He reaches into the kit for the wrench.",
+   "beat": "He decides. He pushes his drawings to the dry end of the desk, sleeves up, on his knees at the shut-off valve. It won't turn by hand. He reaches into the kit for the wrench.",
    "link": "therefore",
    "light_source": "the window, flat noon",
    "colour_temp": "neutral",
@@ -625,7 +642,7 @@
    "new_info_events": [
     {
      "t": 35.0,
-     "what": "he clears the desk"
+     "what": "he pushes his drawings to the dry end of the desk"
     },
     {
      "t": 37.0,
@@ -700,7 +717,8 @@
     "valve",
     "toolkit",
     "desk",
-    "wrench"
+    "wrench",
+    "papers"
    ],
    "layers": [
     "the room (1.0)"
@@ -711,7 +729,7 @@
      "size": "medium",
      "angle": "him at the desk",
      "move": "push-in 3%",
-     "note": "papers off, sleeves up"
+     "note": "drawings pushed aside, sleeves up"
     },
     {
      "start": 37.6,
@@ -815,7 +833,7 @@
     {
      "t": 46.6,
      "dur": 2.4,
-     "text": "it'll hold.",
+     "text": "it'll hold. go.",
      "voice": false
     }
    ],
@@ -868,7 +886,7 @@
    "act": 2,
    "environment": "street",
    "location": "the cafe street in the storm",
-   "beat": "The cafe's sign hangs from one bracket, banging the wall. He climbs, braces it with his brass pipe clamp, cranks it tight. The owner gives a thumbs-up and sticks a napkin on his lid: THANKS!!",
+   "beat": "The cafe's sign hangs from one bracket, banging the wall. Next door the hardware shop's shutter is down: CLOSED, STORM. He climbs, braces the sign with his brass pipe clamp, cranks it tight. The owner gives a thumbs-up and sticks a napkin on his lid: THANKS!!",
    "link": "therefore",
    "light_source": "the cafe window, a cool storm street",
    "colour_temp": "neutral",
@@ -884,7 +902,11 @@
      "what": "the sign banging from one bracket"
     },
     {
-     "t": 53.4,
+     "t": 52.6,
+     "what": "next door: the hardware shop shuttered, CLOSED, STORM"
+    },
+    {
+     "t": 54.0,
      "what": "he climbs the bin"
     },
     {
@@ -930,8 +952,8 @@
      "gain": 0.8
     },
     {
-     "id": "sign_bang_52_4",
-     "t": 52.4,
+     "id": "sign_bang_52_6",
+     "t": 52.6,
      "sfx": "sign_bang",
      "gain": 0.7
     },
@@ -975,7 +997,8 @@
     "toolkit",
     "sign",
     "clamp",
-    "note"
+    "note",
+    "shop_shutter"
    ],
    "layers": [
     "the room (1.0)"
@@ -984,9 +1007,9 @@
     {
      "start": 51.0,
      "size": "wide",
-     "angle": "the street, the cafe front",
+     "angle": "the street: the cafe front and the shuttered hardware shop",
      "move": "drift",
-     "note": "the sign banging"
+     "note": "the sign banging; CLOSED, STORM next door"
     },
     {
      "start": 55.0,
@@ -1127,19 +1150,19 @@
   {
    "id": "s9",
    "start": 72.0,
-   "end": 80.0,
+   "end": 86.0,
    "act": 2,
    "environment": "room",
-   "location": "his flat, evening",
-   "beat": "Towels on the floor. He sits with the kit on his knees and reads the two notes on the lid. A drop lands on one; he wipes it off gently, not the pipe.",
+   "location": "his flat, evening into night",
+   "beat": "Towels on the floor. He sits with the kit on his knees and reads the two notes on the lid. A drop lands on one; he wipes it off gently, not the pipe. Above him the plaster blisters round the pipe: the wall is going now. A rattle and a thump from the hallway: someone fighting a door. He takes the kit.",
    "link": "therefore",
    "light_source": "the desk lamp",
    "colour_temp": "cool",
    "brightness": 3,
-   "emotion": "soothed",
-   "emotion_intensity": 4,
-   "device_state": "two notes on the lid; the stream wider",
-   "open_loop": "How long can the pipe hold?",
+   "emotion": "soothed, then relieved to go",
+   "emotion_intensity": 3,
+   "device_state": "two notes on the lid; the blister swelling; the kit, one tool left, in his hand",
+   "open_loop": "Who is at the hall door?",
    "closes_loop": null,
    "new_info_events": [
     {
@@ -1151,12 +1174,24 @@
      "what": "the notes on the lid"
     },
     {
-     "t": 76.4,
+     "t": 76.0,
      "what": "a drop lands on a note"
     },
     {
-     "t": 78.0,
+     "t": 77.4,
      "what": "he wipes the note, not the pipe"
+    },
+    {
+     "t": 79.4,
+     "what": "the plaster blisters round the pipe"
+    },
+    {
+     "t": 82.0,
+     "what": "a rattle and a thump outside"
+    },
+    {
+     "t": 84.0,
+     "what": "he takes the kit"
     }
    ],
    "audio_interrupts": [
@@ -1165,8 +1200,16 @@
      "what": "towels"
     },
     {
-     "t": 76.4,
+     "t": 76.0,
      "what": "the drop on paper"
+    },
+    {
+     "t": 79.4,
+     "what": "plaster crackles"
+    },
+    {
+     "t": 82.0,
+     "what": "the thump"
     }
    ],
    "cues": [
@@ -1183,110 +1226,20 @@
      "gain": 0.5
     },
     {
-     "id": "drip_76_4",
-     "t": 76.4,
+     "id": "drip_76_0",
+     "t": 76.0,
      "sfx": "drip",
      "gain": 0.9
     },
     {
-     "id": "cloth_78_0",
-     "t": 78.0,
+     "id": "cloth_77_4",
+     "t": 77.4,
      "sfx": "cloth",
      "gain": 0.4
-    }
-   ],
-   "captions": [],
-   "villain_lines": [],
-   "music_role": "quiet",
-   "retention_role": "grind",
-   "share_moment": false,
-   "comment_moment": false,
-   "accent_allowed": [],
-   "ambience": [
-    "rain",
-    "room_tone"
-   ],
-   "props": [
-    "toolkit",
-    "note",
-    "towel"
-   ],
-   "layers": [
-    "the room (1.0)"
-   ],
-   "shots": [
-    {
-     "start": 72.0,
-     "size": "medium",
-     "angle": "him on the floor by the desk",
-     "move": "drift",
-     "note": "towels, the kit on his knees"
     },
     {
-     "start": 74.0,
-     "size": "insert",
-     "angle": "the lid",
-     "move": "push-in 3%",
-     "note": "thank you! / THANKS!!"
-    },
-    {
-     "start": 77.0,
-     "size": "close",
-     "angle": "his face",
-     "move": "push-in 3%",
-     "note": "wiping the note"
-    }
-   ]
-  },
-  {
-   "id": "s10",
-   "start": 80.0,
-   "end": 86.0,
-   "act": 2,
-   "environment": "room",
-   "location": "his flat, night",
-   "beat": "The plaster blisters round the pipe. A rattle and a thump from the hallway: someone fighting a door. He takes the kit.",
-   "link": "but",
-   "light_source": "the desk lamp",
-   "colour_temp": "cool",
-   "brightness": 3,
-   "emotion": "relieved to go",
-   "emotion_intensity": 3,
-   "device_state": "the blister swelling; the kit, one tool left, in his hand",
-   "open_loop": "Who is at the hall door?",
-   "closes_loop": null,
-   "new_info_events": [
-    {
-     "t": 80.0,
-     "what": "the plaster blisters"
-    },
-    {
-     "t": 82.0,
-     "what": "a rattle and a thump outside"
-    },
-    {
-     "t": 84.0,
-     "what": "he takes the kit"
-    }
-   ],
-   "audio_interrupts": [
-    {
-     "t": 80.0,
-     "what": "plaster crackles"
-    },
-    {
-     "t": 82.0,
-     "what": "the thump"
-    },
-    {
-     "t": 84.0,
-     "what": "the kit"
-    }
-   ],
-   "cues": [
-    {
-     "id": "plaster_crack_80_0",
-     "t": 80.0,
+     "id": "plaster_crack_79_4",
+     "t": 79.4,
      "sfx": "plaster_crack",
      "gain": 0.7
     },
@@ -1312,14 +1265,14 @@
    "captions": [],
    "villain_lines": [
     {
-     "t": 83.0,
+     "t": 82.8,
      "dur": 2.4,
-     "text": "it'll hold.",
+     "text": "it'll hold till morning.",
      "voice": false
     }
    ],
-   "music_role": "tired",
-   "retention_role": "stakes",
+   "music_role": "quiet",
+   "retention_role": "grind",
    "share_moment": false,
    "comment_moment": false,
    "accent_allowed": [
@@ -1330,16 +1283,39 @@
     "room_tone"
    ],
    "props": [
+    "toolkit",
+    "note",
+    "towel",
     "pipe",
-    "wall",
-    "toolkit"
+    "wall"
    ],
    "layers": [
     "the room (1.0)"
    ],
    "shots": [
     {
-     "start": 80.0,
+     "start": 72.0,
+     "size": "medium",
+     "angle": "him on the floor by the desk",
+     "move": "drift",
+     "note": "towels, the kit on his knees"
+    },
+    {
+     "start": 74.0,
+     "size": "insert",
+     "angle": "the lid",
+     "move": "push-in 3%",
+     "note": "thank you! / THANKS!!; the drop lands"
+    },
+    {
+     "start": 77.0,
+     "size": "close",
+     "angle": "his face",
+     "move": "push-in 3%",
+     "note": "wiping the note"
+    },
+    {
+     "start": 79.2,
      "size": "close",
      "angle": "the wall round the pipe",
      "move": "push-in 4%",
@@ -1350,19 +1326,12 @@
      "size": "medium",
      "angle": "him turning to the door",
      "move": "hold",
-     "note": "the thump"
-    },
-    {
-     "start": 84.0,
-     "size": "wide",
-     "angle": "the room",
-     "move": "drift",
-     "note": "out with the kit"
+     "note": "the thump; out with the kit"
     }
    ]
   },
   {
-   "id": "s11",
+   "id": "s10",
    "start": 86.0,
    "end": 98.0,
    "act": 2,
@@ -1461,6 +1430,11 @@
      "t": 87.0,
      "dur": 3.0,
      "text": "11:40 p.m. A stuck lock."
+    },
+    {
+     "t": 92.8,
+     "dur": 3.2,
+     "text": "The wrench was for the valve."
     }
    ],
    "villain_lines": [],
@@ -1514,26 +1488,26 @@
    ]
   },
   {
-   "id": "s12",
+   "id": "s11",
    "start": 98.0,
-   "end": 104.0,
+   "end": 110.0,
    "act": 2,
    "environment": "room",
    "location": "his flat, night",
-   "beat": "Back inside: the water has reached the papers on his desk, his work. The ink runs.",
+   "beat": "Back inside: the water has found the dry end of the desk. His drawings, his work, are soaked; the ink runs. He lifts a page and it tears. The stat card lands over the torn page: what he fixed today, out there and in here.",
    "link": "but",
    "light_source": "the desk lamp",
    "colour_temp": "cool",
    "brightness": 2,
    "emotion": "deflated",
    "emotion_intensity": 2,
-   "device_state": "the kit empty; the desk soaked",
-   "open_loop": "What is it costing him?",
+   "device_state": "the kit empty, three notes on its lid; the drawings ruined",
+   "open_loop": "What will he do now?",
    "closes_loop": "What did the wrench cost him?",
    "new_info_events": [
     {
      "t": 98.0,
-     "what": "the door: water across the desk"
+     "what": "the door: water across the whole desk"
     },
     {
      "t": 100.0,
@@ -1542,6 +1516,14 @@
     {
      "t": 102.0,
      "what": "he lifts a page: it tears"
+    },
+    {
+     "t": 104.0,
+     "what": "stat: FIXED FOR OTHERS 3 / FIXED AT HOME 0"
+    },
+    {
+     "t": 107.4,
+     "what": "the empty kit on the wet desk, three notes on its lid"
     }
    ],
    "audio_interrupts": [
@@ -1552,6 +1534,10 @@
     {
      "t": 102.0,
      "what": "the page tears"
+    },
+    {
+     "t": 104.0,
+     "what": "the card"
     }
    ],
    "cues": [
@@ -1572,6 +1558,18 @@
      "t": 102.0,
      "sfx": "paper_tear",
      "gain": 0.7
+    },
+    {
+     "id": "click_104_0",
+     "t": 104.0,
+     "sfx": "click",
+     "gain": 0.6
+    },
+    {
+     "id": "drip_107_4",
+     "t": 107.4,
+     "sfx": "drip",
+     "gain": 0.8
     }
    ],
    "captions": [],
@@ -1588,7 +1586,8 @@
    "props": [
     "desk",
     "papers",
-    "pipe"
+    "pipe",
+    "toolkit"
    ],
    "layers": [
     "the room (1.0)"
@@ -1604,109 +1603,41 @@
     {
      "start": 100.0,
      "size": "insert",
-     "angle": "the papers",
+     "angle": "the drawings",
      "move": "push-in 3%",
      "note": "the ink running; the page tears"
-    }
-   ]
-  },
-  {
-   "id": "s13",
-   "start": 104.0,
-   "end": 110.0,
-   "act": 2,
-   "environment": "room",
-   "location": "his flat, night",
-   "beat": "The stat card over the ruined desk: what he fixed today, out there and in here.",
-   "link": "therefore",
-   "light_source": "the desk lamp",
-   "colour_temp": "cool",
-   "brightness": 2,
-   "emotion": "flat",
-   "emotion_intensity": 2,
-   "device_state": "three notes on an empty kit",
-   "open_loop": "What will he do now?",
-   "closes_loop": "What is it costing him?",
-   "new_info_events": [
-    {
-     "t": 104.0,
-     "what": "stat: FIXED FOR OTHERS 3 / FIXED AT HOME 0"
     },
     {
-     "t": 107.0,
-     "what": "the kit on the desk, the notes on its lid"
-    }
-   ],
-   "audio_interrupts": [
-    {
-     "t": 104.0,
-     "what": "the card"
-    }
-   ],
-   "cues": [
-    {
-     "id": "click_104_0",
-     "t": 104.0,
-     "sfx": "click",
-     "gain": 0.6
-    },
-    {
-     "id": "drip_107_0",
-     "t": 107.0,
-     "sfx": "drip",
-     "gain": 0.8
-    }
-   ],
-   "captions": [],
-   "villain_lines": [],
-   "music_role": "quiet",
-   "retention_role": "pain",
-   "share_moment": false,
-   "comment_moment": false,
-   "accent_allowed": [],
-   "ambience": [
-    "rain",
-    "room_tone"
-   ],
-   "props": [
-    "desk",
-    "toolkit"
-   ],
-   "layers": [
-    "the room (1.0)"
-   ],
-   "shots": [
-    {
-     "start": 104.0,
-     "size": "medium",
-     "angle": "the desk",
-     "move": "push-in 3%",
-     "note": "the stat card"
+     "start": 103.6,
+     "size": "close",
+     "angle": "the torn page in his hand",
+     "move": "hold",
+     "note": "the stat card over it"
     },
     {
      "start": 107.0,
-     "size": "close",
-     "angle": "the kit and its notes",
+     "size": "medium",
+     "angle": "the desk",
      "move": "drift",
-     "note": ""
+     "note": "the kit and its notes"
     }
    ]
   },
   {
-   "id": "s14",
+   "id": "s12",
    "start": 110.0,
    "end": 117.0,
    "act": 2,
    "environment": "room",
    "location": "his flat, 3 a.m.",
-   "beat": "He mops. He wrings the towel, mops again, never looks up at the pipe. The stream outruns him.",
+   "beat": "He mops. He wrings the towel, mops again, never looks up at the pipe. The stream outruns him; it reaches the lamp's cord and the desk lamp flickers and dies. Only the storm-grey window is left.",
    "link": "therefore",
-   "light_source": "the desk lamp",
+   "light_source": "the desk lamp, then only the window",
    "colour_temp": "cool",
    "brightness": 2,
    "emotion": "grinding",
    "emotion_intensity": 2,
-   "device_state": "the floor wet wall to wall",
+   "device_state": "the floor wet wall to wall; the lamp dead",
    "open_loop": "Can the mop keep up?",
    "closes_loop": "What will he do now?",
    "new_info_events": [
@@ -1715,12 +1646,16 @@
      "what": "he mops"
     },
     {
-     "t": 112.0,
+     "t": 111.6,
      "what": "wrings the towel into the mug"
     },
     {
-     "t": 114.4,
+     "t": 113.4,
      "what": "the stream outruns him"
+    },
+    {
+     "t": 115.0,
+     "what": "the lamp flickers and dies"
     },
     {
      "t": 116.0,
@@ -1733,12 +1668,12 @@
      "what": "the mop"
     },
     {
-     "t": 112.0,
+     "t": 111.6,
      "what": "wringing"
     },
     {
-     "t": 114.4,
-     "what": "the stream"
+     "t": 115.0,
+     "what": "the lamp buzzes out"
     }
    ],
    "cues": [
@@ -1755,16 +1690,22 @@
      "gain": 0.6
     },
     {
-     "id": "water_pour_112_0",
-     "t": 112.0,
+     "id": "water_pour_111_6",
+     "t": 111.6,
      "sfx": "water_pour",
      "gain": 0.6
     },
     {
-     "id": "drip_114_4",
-     "t": 114.4,
+     "id": "drip_113_4",
+     "t": 113.4,
      "sfx": "drip",
      "gain": 0.9
+    },
+    {
+     "id": "click_115_0",
+     "t": 115.0,
+     "sfx": "click",
+     "gain": 0.7
     }
    ],
    "captions": [],
@@ -1781,7 +1722,8 @@
    "props": [
     "towel",
     "mug",
-    "floor"
+    "floor",
+    "lamp"
    ],
    "layers": [
     "the room (1.0)"
@@ -1795,23 +1737,23 @@
      "note": "him mopping, the pipe above"
     },
     {
-     "start": 112.0,
+     "start": 111.6,
      "size": "close",
      "angle": "his hands wringing",
      "move": "push-in 3%",
      "note": ""
     },
     {
-     "start": 114.4,
+     "start": 113.4,
      "size": "medium",
      "angle": "him on his knees",
      "move": "push-in 3%",
-     "note": "the stream outruns him"
+     "note": "the stream outruns him; the lamp dies"
     }
    ]
   },
   {
-   "id": "s15",
+   "id": "s13",
    "start": 117.0,
    "end": 121.0,
    "act": 2,
@@ -1819,7 +1761,7 @@
    "location": "his flat, 5:40 a.m.",
    "beat": "A knock. Through the peephole: a neighbour holding a bent umbrella. He reaches for the kit's handle.",
    "link": "but",
-   "light_source": "the desk lamp, first grey at the window",
+   "light_source": "first grey at the window",
    "colour_temp": "cool",
    "brightness": 2,
    "emotion": "pulled again",
@@ -1914,7 +1856,7 @@
    ]
   },
   {
-   "id": "s16",
+   "id": "s14",
    "start": 121.0,
    "end": 123.0,
    "act": 2,
@@ -1922,7 +1864,7 @@
    "location": "his flat, 5:41 a.m.",
    "beat": "Silence. The pipe groans once above him. His hand stays on the handle.",
    "link": "therefore",
-   "light_source": "the desk lamp",
+   "light_source": "first grey at the window",
    "colour_temp": "cool",
    "brightness": 1,
    "emotion": "frozen",
@@ -1976,24 +1918,23 @@
    ]
   },
   {
-   "id": "s17",
+   "id": "s15",
    "start": 123.0,
    "end": 140.0,
    "act": 3,
    "environment": "room",
    "location": "his flat, 5:41 a.m.",
-   "beat": "The pipe bursts. Spray soaks his blue-grey sweater; under the door the neighbour's shadow leaves. He drops the kit, kneels and grips the pipe bare-handed. The valve won't turn. One-handed, he opens the kit for an easy save: only empty cutouts, and three thank-you notes on the lid.",
+   "beat": "The pipe bursts. Spray soaks his blue-grey sweater; under the door the neighbour's shadow leaves. He drops the kit, kneels and grips the pipe bare-handed. The valve won't turn. By reflex his free hand goes for the kit and lifts it: it weighs nothing. The lid swings open and the three thank-you notes peel off into the water and float away across the floor. He watches them go, then looks at his own hands on the pipe.",
    "link": "but",
-   "light_source": "the desk lamp in the spray",
+   "light_source": "grey dawn at the window, in the spray",
    "colour_temp": "cool",
    "brightness": 3,
    "emotion": "shock, then clarity",
    "emotion_intensity": 7,
-   "device_state": "the kit open and empty: three cutouts, three notes",
+   "device_state": "the kit open and empty; the three notes floating away",
    "open_loop": "How will he stop it with nothing?",
    "closes_loop": [
     "Will he fix it now?",
-    "How long can the pipe hold?",
     "Will he answer the knock?",
     "What is that groan?",
     "How much is left in the kit?"
@@ -2021,15 +1962,19 @@
     },
     {
      "t": 131.4,
-     "what": "he flips the kit open"
+     "what": "his free hand lifts the kit: it weighs nothing"
     },
     {
-     "t": 132.6,
-     "what": "the empty cutouts; three notes"
+     "t": 133.0,
+     "what": "the lid swings open: the notes peel off"
     },
     {
-     "t": 136.0,
-     "what": "he looks from the notes to his hands on the pipe"
+     "t": 135.0,
+     "what": "the three notes float away across the floor"
+    },
+    {
+     "t": 137.6,
+     "what": "he looks at his own hands on the pipe"
     }
    ],
    "audio_interrupts": [
@@ -2043,7 +1988,11 @@
     },
     {
      "t": 131.4,
-     "what": "the empty tray"
+     "what": "the light kit"
+    },
+    {
+     "t": 133.0,
+     "what": "paper on water"
     }
    ],
    "cues": [
@@ -2072,25 +2021,25 @@
      "gain": 0.7
     },
     {
-     "id": "toolbox_snap_131_4",
+     "id": "rattle_hollow_131_4",
      "t": 131.4,
-     "sfx": "toolbox_snap",
-     "gain": 0.8
-    },
-    {
-     "id": "rattle_hollow_132_0",
-     "t": 132.0,
      "sfx": "rattle_hollow",
      "gain": 0.6
-    }
-   ],
-   "captions": [
+    },
     {
+     "id": "toolbox_snap_133_0",
      "t": 133.0,
-     "dur": 3.2,
-     "text": "The wrench was for the valve."
+     "sfx": "toolbox_snap",
+     "gain": 0.5
+    },
+    {
+     "id": "paper_rustle_135_0",
+     "t": 135.0,
+     "sfx": "paper_rustle",
+     "gain": 0.4
     }
    ],
+   "captions": [],
    "villain_lines": [],
    "music_role": "open",
    "retention_role": "turn",
@@ -2143,12 +2092,19 @@
     {
      "start": 131.0,
      "size": "insert",
-     "angle": "the open kit",
+     "angle": "the kit in his hand",
      "move": "push-in 4%",
-     "note": "empty cutouts, three notes"
+     "note": "it lifts too easily; the lid swings"
     },
     {
-     "start": 135.4,
+     "start": 133.0,
+     "size": "insert",
+     "angle": "the floor",
+     "move": "drift",
+     "note": "three notes floating away"
+    },
+    {
+     "start": 136.4,
      "size": "close",
      "angle": "his face over his hands",
      "move": "push-in 3%",
@@ -2157,78 +2113,86 @@
    ]
   },
   {
-   "id": "s18",
+   "id": "s16",
    "start": 140.0,
-   "end": 152.0,
+   "end": 148.0,
    "act": 3,
    "environment": "room",
    "location": "his flat, 5:45 a.m.",
-   "beat": "He slides the empty kit under the leak as a catch-tray, wraps a cloth round the crack and holds it with both hands. The spray drops to a slow drip into the tray.",
+   "beat": "He wraps a cloth round the crack, cinches it with his belt and lets go: it holds. He slides the empty kit under the leak as a catch-tray. The spray drops to a slow drip into the tray. His hands are free.",
    "link": "therefore",
-   "light_source": "the desk lamp, the window paling",
+   "light_source": "grey dawn, the window paling",
    "colour_temp": "neutral",
    "brightness": 3,
    "emotion": "steady",
    "emotion_intensity": 5,
-   "device_state": "the empty kit under the leak, catching",
-   "open_loop": "Can he hold it till morning?",
+   "device_state": "the empty kit under the leak, catching; the cloth belted round the crack",
+   "open_loop": "Can it hold till morning?",
    "closes_loop": "How will he stop it with nothing?",
    "new_info_events": [
     {
      "t": 140.0,
-     "what": "he slides the kit under the leak"
-    },
-    {
-     "t": 142.6,
      "what": "a cloth round the crack"
     },
     {
-     "t": 145.0,
-     "what": "both hands, holding"
+     "t": 141.8,
+     "what": "his belt cinched over it"
     },
     {
-     "t": 148.0,
+     "t": 143.4,
+     "what": "he lets go: it holds"
+    },
+    {
+     "t": 144.8,
+     "what": "he slides the kit under the leak"
+    },
+    {
+     "t": 146.6,
      "what": "the spray drops to a drip into the tray"
     }
    ],
    "audio_interrupts": [
     {
      "t": 140.0,
-     "what": "the kit slides"
-    },
-    {
-     "t": 142.6,
      "what": "the cloth"
     },
     {
-     "t": 148.0,
+     "t": 141.8,
+     "what": "the belt buckle"
+    },
+    {
+     "t": 144.8,
+     "what": "the kit scrapes"
+    },
+    {
+     "t": 146.6,
      "what": "drip into the tray"
     }
    ],
    "cues": [
     {
-     "id": "phone_slide_140_0",
+     "id": "cloth_140_0",
      "t": 140.0,
-     "sfx": "phone_slide",
-     "gain": 0.6
-    },
-    {
-     "id": "cloth_142_6",
-     "t": 142.6,
      "sfx": "cloth",
      "gain": 0.7
     },
     {
-     "id": "drip_148_0",
-     "t": 148.0,
-     "sfx": "drip",
-     "gain": 0.9
+     "id": "click_141_8",
+     "t": 141.8,
+     "sfx": "click",
+     "gain": 0.7
     },
     {
-     "id": "drip_150_0",
-     "t": 150.0,
+     "id": "toolbox_scrape_144_8",
+     "t": 144.8,
+     "sfx": "toolbox_scrape",
+     "gain": 0.6
+    },
+    {
+     "id": "drip_146_6",
+     "t": 146.6,
      "sfx": "drip",
-     "gain": 0.8
+     "gain": 0.9
     }
    ],
    "captions": [],
@@ -2245,6 +2209,7 @@
    "props": [
     "toolkit",
     "cloth",
+    "belt",
     "pipe"
    ],
    "layers": [
@@ -2253,103 +2218,252 @@
    "shots": [
     {
      "start": 140.0,
+     "size": "close",
+     "angle": "his hands, the cloth and the belt",
+     "move": "push-in 3%",
+     "note": "cinched"
+    },
+    {
+     "start": 143.4,
      "size": "medium",
      "angle": "him under the pipe",
      "move": "push-in 3%",
-     "note": "the kit slid under"
-    },
-    {
-     "start": 142.6,
-     "size": "close",
-     "angle": "his hands and the cloth",
-     "move": "push-in 3%",
-     "note": ""
+     "note": "he lets go; the kit slides under"
     },
     {
      "start": 146.0,
      "size": "wide",
      "angle": "the room",
      "move": "drift",
-     "note": "him holding the pipe, the kit catching"
+     "note": "the drip into the tray"
     }
    ]
   },
   {
-   "id": "s19",
-   "start": 152.0,
-   "end": 166.0,
-   "act": 4,
+   "id": "s17",
+   "start": 148.0,
+   "end": 158.0,
+   "act": 3,
    "environment": "room",
-   "location": "his flat, 6:10 a.m.",
-   "beat": "First light. Gold across the floor reaches his wet hands on the cloth. Outside the window the umbrella neighbour walks by under the bent umbrella, managing. A squeak somewhere outside; he doesn't move. The door stays closed.",
-   "link": "therefore",
-   "light_source": "first light through the window (gold)",
-   "colour_temp": "warm",
-   "brightness": 6,
-   "emotion": "quiet, holding",
+   "location": "his flat, 6:05 a.m.",
+   "beat": "A squeak outside, close: the umbrella neighbour again. He stands, turns to the door, takes a step, his hand comes up toward the latch. He stops. He turns back, kneels at the valve and grips it with raw, wet hands. He strains. It gives a little.",
+   "link": "but",
+   "light_source": "grey dawn, the window paling",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "the choice",
    "emotion_intensity": 6,
-   "device_state": "the kit catching slow drips; his hands on the pipe",
-   "open_loop": null,
-   "closes_loop": "Can he hold it till morning?",
+   "device_state": "the door shut, his hand off the latch; both hands on the valve",
+   "open_loop": "Will the valve turn?",
+   "closes_loop": null,
    "new_info_events": [
     {
-     "t": 152.0,
-     "what": "gold reaches the floor"
+     "t": 148.0,
+     "what": "a squeak outside, close"
     },
     {
-     "t": 154.0,
-     "what": "the light on his hands"
+     "t": 149.4,
+     "what": "he stands and turns to the door"
+    },
+    {
+     "t": 151.0,
+     "what": "his hand rises toward the latch"
+    },
+    {
+     "t": 152.4,
+     "what": "he stops"
+    },
+    {
+     "t": 153.6,
+     "what": "he turns back to the valve"
+    },
+    {
+     "t": 155.0,
+     "what": "raw hands on the wheel: he strains"
     },
     {
      "t": 157.0,
-     "what": "the umbrella neighbour passes the window"
-    },
-    {
-     "t": 160.0,
-     "what": "a squeak outside; he stays"
+     "what": "it gives a little"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 152.0,
-     "what": "the rain stops"
+     "t": 148.0,
+     "what": "the squeak"
     },
     {
-     "t": 160.0,
-     "what": "the squeak"
+     "t": 152.4,
+     "what": "the hand stops: silence"
+    },
+    {
+     "t": 155.0,
+     "what": "the valve groans"
     }
    ],
    "cues": [
     {
-     "id": "drip_152_4",
-     "t": 152.4,
-     "sfx": "drip",
-     "gain": 0.7
-    },
-    {
-     "id": "drip_156_0",
-     "t": 156.0,
-     "sfx": "drip",
-     "gain": 0.7
-    },
-    {
-     "id": "squeak_160_0",
-     "t": 160.0,
+     "id": "squeak_148_0",
+     "t": 148.0,
      "sfx": "squeak",
-     "gain": 0.6
+     "gain": 0.8
     },
     {
-     "id": "drip_163_0",
-     "t": 163.0,
+     "id": "footstep_149_4",
+     "t": 149.4,
+     "sfx": "footstep",
+     "gain": 0.5
+    },
+    {
+     "id": "footstep_153_6",
+     "t": 153.6,
+     "sfx": "footstep",
+     "gain": 0.5
+    },
+    {
+     "id": "valve_creak_155_0",
+     "t": 155.0,
+     "sfx": "valve_creak",
+     "gain": 0.8
+    },
+    {
+     "id": "valve_creak_157_0",
+     "t": 157.0,
+     "sfx": "valve_creak",
+     "gain": 0.9
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "fight",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "rain",
+    "room_tone"
+   ],
+   "props": [
+    "door",
+    "valve",
+    "toolkit",
+    "pipe"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 148.0,
+     "size": "medium",
+     "angle": "him and the door",
+     "move": "push-in 3%",
+     "note": "the squeak; he turns"
+    },
+    {
+     "start": 151.0,
+     "size": "close",
+     "angle": "his hand by the latch",
+     "move": "hold",
+     "note": "it stops"
+    },
+    {
+     "start": 153.6,
+     "size": "wide",
+     "angle": "the room",
+     "move": "drift",
+     "note": "he turns back and kneels"
+    },
+    {
+     "start": 155.0,
+     "size": "close",
+     "angle": "his hands on the valve",
+     "move": "push-in 4%",
+     "note": "straining; it gives"
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "start": 158.0,
+   "end": 168.0,
+   "act": 4,
+   "environment": "room",
+   "location": "his flat, 6:10 a.m.",
+   "beat": "First light. Gold across the floor reaches his hands as the valve turns all the way. The drip slows. The last drop falls into the empty kit. Outside the window the umbrella neighbour walks by under the bent umbrella, managing. The door stays closed.",
+   "link": "therefore",
+   "light_source": "first light through the window (gold)",
+   "colour_temp": "warm",
+   "brightness": 6,
+   "emotion": "quiet, done",
+   "emotion_intensity": 6,
+   "device_state": "the valve shut; the kit catching the last drop",
+   "open_loop": null,
+   "closes_loop": [
+    "Will the valve turn?",
+    "Can it hold till morning?"
+   ],
+   "new_info_events": [
+    {
+     "t": 158.0,
+     "what": "gold reaches the floor"
+    },
+    {
+     "t": 159.4,
+     "what": "the valve turns all the way, in the light"
+    },
+    {
+     "t": 161.4,
+     "what": "the drip slows"
+    },
+    {
+     "t": 162.4,
+     "what": "the last drop falls into the kit"
+    },
+    {
+     "t": 164.6,
+     "what": "the umbrella neighbour passes the window, managing"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 158.0,
+     "what": "the rain stops"
+    },
+    {
+     "t": 159.4,
+     "what": "the valve turns home"
+    },
+    {
+     "t": 162.4,
+     "what": "the last drop"
+    }
+   ],
+   "cues": [
+    {
+     "id": "valve_creak_159_4",
+     "t": 159.4,
+     "sfx": "valve_creak",
+     "gain": 0.9
+    },
+    {
+     "id": "drip_161_4",
+     "t": 161.4,
      "sfx": "drip",
      "gain": 0.7
+    },
+    {
+     "id": "drip_162_4",
+     "t": 162.4,
+     "sfx": "drip",
+     "gain": 0.8
     }
    ],
    "captions": [
     {
-     "t": 154.4,
-     "dur": 3.0,
-     "text": "6:10 a.m. It held."
+     "t": 161.6,
+     "dur": 3.4,
+     "text": "6:10 a.m. Fixed at home: 1."
     }
    ],
    "villain_lines": [],
@@ -2366,6 +2480,7 @@
     "pipe",
     "cloth",
     "toolkit",
+    "valve",
     "window"
    ],
    "layers": [
@@ -2373,48 +2488,55 @@
    ],
    "shots": [
     {
-     "start": 152.0,
+     "start": 158.0,
      "size": "wide",
      "angle": "the room at dawn",
      "move": "push-in 3%",
      "note": "the gold arrives"
     },
     {
-     "start": 155.0,
+     "start": 159.4,
      "size": "close",
-     "angle": "his hands on the cloth",
+     "angle": "his hands on the valve",
      "move": "push-in 3%",
-     "note": "gold on wet hands"
+     "note": "gold on wet hands; it turns home"
     },
     {
-     "start": 158.0,
+     "start": 162.0,
+     "size": "insert",
+     "angle": "the kit",
+     "move": "hold",
+     "note": "the last drop"
+    },
+    {
+     "start": 164.0,
      "size": "medium",
      "angle": "him and the window",
      "move": "drift",
-     "note": "the neighbour passes; the squeak; he stays"
+     "note": "the neighbour passes; he stays"
     }
    ]
   },
   {
-   "id": "s20",
-   "start": 166.0,
+   "id": "s19",
+   "start": 168.0,
    "end": 180.0,
    "act": 4,
    "environment": "room",
    "location": "his flat, morning",
-   "beat": "The final image: wet hands holding the cloth-wrapped pipe over the empty toolkit, a slow drip into it, in gold. The thesis.",
+   "beat": "The final image: his wet hands resting on the cloth-wrapped pipe over the empty toolkit, a last drop hanging, then falling into it, in gold. The thesis.",
    "link": "therefore",
    "light_source": "first light (gold)",
    "colour_temp": "warm",
    "brightness": 6,
    "emotion": "warm, aching",
    "emotion_intensity": 5,
-   "device_state": "the empty kit catching the last drips",
+   "device_state": "the empty kit holding a little water; the pipe dry",
    "open_loop": null,
    "closes_loop": "Will he fix his own pipe?",
    "new_info_events": [
     {
-     "t": 166.0,
+     "t": 168.0,
      "what": "the final image"
     },
     {
@@ -2423,37 +2545,31 @@
     },
     {
      "t": 173.6,
-     "what": "a drip lands in the tray: gold on the water"
+     "what": "a last drop lands in the tray: gold on the water"
     },
     {
      "t": 177.0,
-     "what": "his thumbs ease on the cloth; it holds"
+     "what": "his hands ease off the pipe; it holds"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 166.0,
+     "t": 168.0,
      "what": "one drip into the tray"
     }
    ],
    "cues": [
     {
-     "id": "drip_166_4",
-     "t": 166.4,
+     "id": "drip_168_4",
+     "t": 168.4,
      "sfx": "drip",
      "gain": 0.8
     },
     {
-     "id": "drip_171_0",
-     "t": 171.0,
+     "id": "drip_173_6",
+     "t": 173.6,
      "sfx": "drip",
      "gain": 0.6
-    },
-    {
-     "id": "drip_176_0",
-     "t": 176.0,
-     "sfx": "drip",
-     "gain": 0.5
     }
    ],
    "captions": [],
@@ -2477,14 +2593,14 @@
    ],
    "shots": [
     {
-     "start": 166.0,
+     "start": 168.0,
      "size": "close",
      "angle": "his hands, the pipe, the kit below",
      "move": "push-in 3%",
      "note": "the final image"
     },
     {
-     "start": 170.0,
+     "start": 172.0,
      "size": "wide",
      "angle": "the room, gold",
      "move": "pull-out 4%",
