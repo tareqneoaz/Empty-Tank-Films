@@ -1449,7 +1449,8 @@
     {
      "t": 87.0,
      "dur": 3.0,
-     "text": "11:40 p.m. A stuck lock."
+     "text": "11:40 p.m. A stuck lock.",
+     "y": 960
     },
     {
      "t": 92.8,
@@ -1487,8 +1488,8 @@
     },
     {
      "start": 88.4,
-     "size": "insert",
-     "angle": "the latch",
+     "size": "close",
+     "angle": "the latch and both of them",
      "move": "push-in 3%",
      "note": "the wrench works it"
     },

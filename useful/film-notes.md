@@ -2,7 +2,7 @@
 
 Folder made 2026-12-05 from the director's seed (seed.md, verbatim). No _template/ in the repo: built from what
 seen established (LINE look, TeeHero, the A/B/C packaging in docs/packaging.md).
-Status: batch 1 (s1-s4, 0-35 s) built, waiting at the batch 1 STOP. Next: batch 2 (s5-s15, to the turn). Director picked **B, no HUD, no villain figure**.
+Status: batch 2 (s5-s15, 35-140 s) built, waiting at the batch 2 STOP. Next: batch 3 (s16-s19, to the end). Director picked **B, no HUD, no villain figure**.
 
 ## STOP A: three directions (2026-12-05)
 - Seed risks: (1) a burst pipe makes every viewer think "turn off the water": a fixer who doesn't reads as a plot
@@ -119,3 +119,11 @@ his head. s4: the mug bulges over its brim and runs down; his finger finds the e
 qa --scenes s1-s4: 0 FAIL. Rubric (clarity/acting/staging/continuity): s1 4/4/4/4, s2 4/4/4/4 (a plain transit),
 s3 4/4/4/4, s4 4/4/4/4. Weakest: 19 s hinge close (busy), 27.6 s mug close (he stands smiling at the water),
 25.4 s wide (small figure at the door).
+
+## Batch 2 (s5-s15), built
+s5: his hand closes on the wrench and draws it out of the insert (it stays in its cutout till he pulls). s7: bracket
+close lowered; the owner steps back while he climbs; the clamp shows on the sign once he cranks it; a thumbs-up held
+out at chest height; the napkin carried from their chest to the lid. s8: finger on the empty clamp cutout's rim, the
+cutout clear. s10: latch shot is a close of both men at the neighbour's lock plate (caption moved low); the LIFESAVER
+note carried into the lid. s11: close reframed on his whole figure; the torn page hangs soaked in front of him, half
+left on the desk. s12: a lighter towel; kneeling, he wrings it between his fists.

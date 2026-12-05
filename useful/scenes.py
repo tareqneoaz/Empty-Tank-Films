@@ -366,7 +366,27 @@ def kit_insert(f, tools, notes, u=0.0, push=0.04, hilite=None, wet=0.0, lift=0.0
     c.restore()
 
 
-INSERT_AT = {"tape": (536, 776), "clamp": (902, 790), "wrench": (1240, 846), "tape_rim": (536, 776)}   # near rims
+INSERT_AT = {"tape": (536, 776), "clamp": (902, 790), "wrench": (1240, 846), "tape_rim": (536, 776), "clamp_rim": (846, 872)}   # near rims
+
+
+def carried_note(c, at, text_k=0):
+    """A thank-you note in someone's fingers, on its way to the lid."""
+    c.save()
+    c.rotate(-8, at[0], at[1])
+    c.drawRect(R(at[0] - 18, at[1] - 30, 36, 28), P(C.FMM_NOTE))
+    c.drawLine(at[0] - 12, at[1] - 18, at[0] + 12, at[1] - 18, P(C.LINE_HAND_INK, stroke=2))
+    c.restore()
+
+
+def insert_draw(c, push, u, fn):
+    """Draw in kit_insert's own screen space (its push about (960, 560))."""
+    z = 1 + push * ease_in_out(u)
+    c.save()
+    c.translate(960, 560)
+    c.scale(z, z)
+    c.translate(-960, -560)
+    fn(c)
+    c.restore()
 
 
 def kit_hand(f, u, target, push=0.04, lift=0.0, touching=True, s=12.5):
@@ -708,7 +728,7 @@ def street(f):
 BRACKET = (1180, 330)
 
 
-def cafe_sign(c, T, fixed):
+def cafe_sign(c, T, fixed, clamp_on=False):
     """The sign on its bracket: swinging and banging from one bracket until the clamp holds it."""
     swing = 0.0 if fixed else 14 * math.sin(T * 3.4)
     c.save()
@@ -717,8 +737,9 @@ def cafe_sign(c, T, fixed):
     lined(c, R(BRACKET[0] - 20, BRACKET[1] + 10, 220, 80), r=6, fill=C.LINE_PROP)
     world.text(c, "CAFE", BRACKET[0] + 90, BRACKET[1] + 66, 40, h=C.LINE_LIGHT_GREY, align="center")
     c.restore()
-    if fixed:
+    if fixed or clamp_on:                                      # the brass clamp, on from the moment it is fitted
         c.drawRoundRect(R(BRACKET[0] - 14, BRACKET[1] - 12, 34, 30), 6, 6, P(C.FMM_BRASS))
+        c.drawLine(BRACKET[0] + 20, BRACKET[1] + 3, BRACKET[0] + 34, BRACKET[1] + 3, P(C.FMM_BRASS, stroke=5))   # its screw
 
 
 def hallway(f, light=1.0):
@@ -730,6 +751,9 @@ def hallway(f, light=1.0):
     for dx in (250, 1150):
         lined(c, R(dx, 360, 170, 500), r=6)
         c.drawCircle(dx + 24, 640, 7, P(C.LINE_INK))
+    lined(c, R(NB_LATCH[0] - 14, NB_LATCH[1] - 34, 28, 68), r=5, fill=C.LINE_PROP)   # the neighbour's lock plate
+    c.drawCircle(NB_LATCH[0], NB_LATCH[1] - 8, 6, P(C.LINE_INK))
+    c.drawRect(R(NB_LATCH[0] - 2.5, NB_LATCH[1] - 6, 5, 18), P(C.LINE_INK))
     c.drawRect(R(1500, 560, 30, 40), P(C.LINE_INK, stroke=2))           # the timer switch
 
 
@@ -956,9 +980,21 @@ def s5(f):
     t = f.time()
     tools, notes = kit_state(f)
     knees, stiff, wrench = ev(f, "sleeves up"), ev(f, "the valve: stiff"), ev(f, "his hand closes")
-    if i == 2:
-        kit_insert(f, tools if t < wrench + 0.3 else [x for x in tools if x != "wrench"] , notes, push=push_of(f, i),
-                   u=u, hilite="wrench" if t > wrench else None, lift=win(t, wrench, wrench + 0.4))
+    if i == 2:                                                   # his hand closes on the wrench and draws it out
+        pu = push_of(f, i)
+        kit_insert(f, [x for x in tools if x != "wrench"], notes, push=pu, u=u, hilite="wrench" if t > wrench + 0.3 else None)
+        grip = (1300, 705)
+        reach = win(t, wrench - 0.9, wrench)
+        out = win(t, wrench + 0.3, wrench + 1.3)
+        hand = lerp(lerp((1700, 980), grip, reach), (1480, 120), out)
+        held = lerp(grip, (1480, 120), out)                       # the wrench stays in its cutout till he pulls
+        dx, dy = held[0] - grip[0], held[1] - grip[1]
+
+        def wr(c):
+            c.drawLine(1235 + dx, 840 + dy, 1365 + dx, 570 + dy, P(C.LINE_LIGHT_GREY, stroke=36))
+            c.drawCircle(1385 + dx, 540 + dy, 40, P(C.LINE_LIGHT_GREY, stroke=24))
+        insert_draw(f.c, pu, u, wr)
+        kit_hand(f, u, hand, push=pu, touching=reach >= 1)
         return
     cam(f, *{0: (960, 520, 1.4), 1: (VALVE[0] - 60, VALVE[1] - 100, 2.4)}[i], u, push_of(f, i))
     with f.layer(1.0):
@@ -1022,18 +1058,23 @@ def s7(f):
         hk = held_kit(HERO, stand_pose(1130, t, GLOW, look=(1, 0.1)), t)[1]
         cam(f, hk.x + 50, hk.y - Kit.H, 2.8, u, push_of(f, i))
     else:
-        cam(f, *{0: (900, 520, 1.0), 1: (BRACKET[0], BRACKET[1] + 20, 3.2), 2: (1150, 520, 1.6)}[i], u, push_of(f, i))
+        cam(f, *{0: (900, 520, 1.0), 1: (BRACKET[0] - 60, BRACKET[1] + 10, 3.2), 2: (1150, 520, 1.6)}[i], u, push_of(f, i))
     with f.layer(1.0):
         street(f)
-        cafe_sign(f.c, TT(f), t >= tight)
+        cafe_sign(f.c, TT(f), t >= tight, clamp_on=t >= clamp_t)
         on_bin = climb + 0.6 <= t < thumbs - 0.4
         kit = Kit(980, FLOOR, open_=1.0 if t >= climb - 0.4 else 0.0)
-        ox = 1380
-        op = stand_pose(ox, t, blend(PULLED, SMILE, win(t, thumbs, thumbs + 0.4)), facing=-1, look=(-1, -0.6 if t < tight else 0.1))
+        back = win(t, climb - 0.2, climb + 0.4) * (1 - win(t, thumbs - 1.0, thumbs - 0.4))    # out of his way, then back
+        ox = 1380 + 120 * back
+        moving = (climb - 0.2 < t < climb + 0.4) or (thumbs - 1.0 < t < thumbs - 0.4)
+        op = stand_pose(ox, t, blend(PULLED, SMILE, win(t, thumbs, thumbs + 0.4)), facing=-1, walk=1.0 if moving else 0.0,
+                        look=(-1, -0.6 if t < tight else 0.1))
         otouch = {}
-        if thumbs <= t < note - 0.4:
+        thumb_at = None
+        if thumbs <= t < note - 1.2:
             k = OWNER.skeleton(op, t)
-            op.hand_near = (k["sh"][0] - 40, k["sh"][1] - 20)              # the thumbs-up
+            op.hand_near = (k["sh"][0] - 72, k["sh"][1] + 34)              # the thumbs-up, held out at chest height
+            thumb_at = op.hand_near
         if t < climb - 0.4:
             x = 600 + 380 * win(t, 0.0, climb - 0.6)
             p = stand_pose(x, t, BRISK, walk=1.0, look=(1, -0.6))
@@ -1057,9 +1098,17 @@ def s7(f):
                 hand, hk = held_kit(HERO, p, t)
                 touch["hand_near"] = hand
                 hk.draw(f.c, tools, notes)
-                if note - 0.5 <= t < note + 0.3:
-                    otouch["hand_near"] = aim(OWNER, op, t, hk.grip("lid"))
+                if note - 1.2 <= t < note + 0.3:                 # the napkin, from their chest into the lid
+                    k = OWNER.skeleton(op, t)
+                    chest = (k["sh"][0] - 36, k["sh"][1] + 50)
+                    nh = aim(OWNER, op, t, lerp(chest, hk.grip("lid"), win(t, note - 1.0, note - 0.3)))
+                    otouch["hand_near"] = nh
             f.character(OWNER, op, touch=otouch)
+            if thumb_at is not None:                             # the thumb, up
+                f.c.drawRoundRect(R(thumb_at[0] - 7, thumb_at[1] - 44, 14, 38), 7, 7, P(C.STICK_CREAM))
+                f.c.drawRoundRect(R(thumb_at[0] - 7, thumb_at[1] - 44, 14, 38), 7, 7, P(C.STICK_CONTOUR, stroke=3))
+            if note - 1.2 <= t < note and t >= thumbs:
+                carried_note(f.c, nh)
             f.character(HERO, p, touch=touch)
 
 
@@ -1071,6 +1120,8 @@ def s8(f):
     shake = ev(f, "he shakes the kit")
     if i == 2:
         kit_insert(f, tools, notes, push=push_of(f, i), u=u, hilite="clamp")
+        reach = win(ts, 0.3, 0.8)                                # his finger finds the empty clamp cutout
+        kit_hand(f, u, lerp((420, 1000), INSERT_AT["clamp_rim"], reach), push=push_of(f, i), touching=reach >= 1)
         return
     cam(f, *{0: (VALVE[0] + 40, FLOOR - 70, 3.0), 1: (1150, 560, 1.8)}[i], u, push_of(f, i))
     with f.layer(1.0):
@@ -1140,7 +1191,7 @@ def s10(f):
     works, click, gives, note, go = (ev(f, "the wrench in the latch"), ev(f, "click: it locks"),
                                      ev(f, "he gives them the wrench"), ev(f, "a note: LIFESAVER"),
                                      ev(f, "they go, with the wrench"))
-    cam(f, *{0: (960, 540, 1.0), 1: (NB_LATCH[0], NB_LATCH[1], 3.6), 2: (1150, 600, 2.2), 3: (960, 540, 1.0)}[i], u,
+    cam(f, *{0: (960, 540, 1.0), 1: (1170, 580, 2.4), 2: (1150, 600, 2.2), 3: (960, 540, 1.0)}[i], u,
         push_of(f, i))
     with f.layer(1.0):
         hallway(f)
@@ -1172,9 +1223,15 @@ def s10(f):
             wp = carry_point(TRAVELLER, tp, t)
             ttouch["hand_far"] = wp
             f.c.drawLine(wp[0], wp[1], wp[0] + 6, wp[1] + 60, P(C.LINE_LIGHT_GREY, stroke=9))
-        if note - 0.5 <= t < note + 0.3:
-            ttouch["hand_near"] = aim(TRAVELLER, tp, t, kit.grip("lid"))
+        nh = None
+        if note - 1.2 <= t < note + 0.3:                           # the note, from their chest into the lid
+            k = TRAVELLER.skeleton(tp, t)
+            chest = (k["sh"][0] + 36, k["sh"][1] + 50)
+            nh = aim(TRAVELLER, tp, t, lerp(chest, kit.grip("lid"), win(t, note - 1.0, note - 0.3)))
+            ttouch["hand_near"] = nh
         f.character(TRAVELLER, tp, touch=ttouch)
+        if nh is not None and t < note:
+            carried_note(f.c, nh)
         f.character(HERO, hp, touch=htouch)
 
 
@@ -1184,23 +1241,33 @@ def s11(f):
     t = f.time()
     tools, notes = kit_state(f)
     tears = ev(f, "he lifts a page")
-    cam(f, *{0: (1000, 540, 1.0), 1: (680, DESK[1] - 10, 3.4), 2: (780, 560, 2.4), 3: (900, 560, 1.7)}[i], u,
+    cam(f, *{0: (1000, 540, 1.0), 1: (830, 500, 2.2), 2: (780, 560, 2.4), 3: (900, 560, 1.7)}[i], u,
         push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
         kit = Kit(*DESK_KIT, open_=1.0)
         kit.draw(f.c, tools, notes)
-        x = 1500 - 620 * win(t, 0.0, 1.8)
+        x = 1500 - 590 * win(t, 0.0, 1.8)
         p = stand_pose(x, t, blend(NEUTRAL, FLAT, win(t, 1.8, 3.0)), walk=1.0 if t < 1.8 else 0.0,
                        facing=-1, look=(-1, 0.7))
         touch = {}
-        if t >= tears:                                           # the torn page in his hand
-            k = HERO.skeleton(p, t)
-            pg = (k["sh"][0] - 60, k["sh"][1] + 20)
+        k = HERO.skeleton(p, t)
+        desk_pt, hold = (806, DESK[1] - 8), (k["sh"][0] - 60, k["sh"][1] + 20)
+        if tears - 0.8 <= t:                                     # he lifts a page off the wet desk; it tears in two
+            lift = win(t, tears, tears + 0.9)
+            pg = lerp(desk_pt, hold, lift) if t >= tears else lerp(lerp(hold, desk_pt, 0.5), desk_pt, win(t, tears - 0.8, tears))
             touch["hand_near"] = pg
-            f.c.drawRect(R(pg[0] - 10, pg[1] - 70, 90, 120), P(C.LINE_PAPER, 0.7))
-            f.c.drawLine(pg[0] + 40, pg[1] - 70, pg[0] + 20, pg[1] + 50, P(C.LINE_BG, stroke=4))
         f.character(HERO, p, touch=touch)
+        if tears <= t:                                           # the page in front of him, so the tear reads
+            lift = win(t, tears, tears + 0.9)
+            pg = touch["hand_near"]
+            f.c.drawRect(R(desk_pt[0] - 90, desk_pt[1] - 4, 70, 5), P(C.LINE_PAPER, 0.8))              # the half left behind
+            f.c.save()
+            f.c.rotate(-70 * lift, pg[0], pg[1])
+            f.c.drawRect(R(pg[0] - 10, pg[1] - 6, 70, 8 + 80 * lift), P(C.LINE_PAPER, 0.8))
+            f.c.drawLine(pg[0] - 10, pg[1] - 6, pg[0] - 18, pg[1] + 2 + 80 * lift, P(C.LINE_HAND_INK, 0.8, stroke=3))   # the ragged edge
+            f.c.drawLine(pg[0] + 10, pg[1] + 10, pg[0] + 40, pg[1] + 30 + 60 * lift, P(C.LINE_HAND_INK, 0.6, stroke=3))  # running ink
+            f.c.restore()
     st = f.film.tl["stat_card"]
     if st["t"] <= TT(f) < st["t"] + 3.4:                          # the card, then back to the room
         f.c.drawRect(R(-200, -200, C.W + 400, C.H + 400), P(C.LINE_BG, 0.35 * win(TT(f), st["t"], st["t"] + 0.5)))
@@ -1211,17 +1278,31 @@ def s12(f):
     """3 a.m.: he mops, wrings, mops; the stream outruns him; the lamp dies; he never looks up."""
     i, ts, u = shot(f)
     t = f.time()
-    cam(f, *{0: (960, 540, 1.0), 1: (700, FLOOR - 60, 3.2), 2: (760, 620, 1.8)}[i], u, push_of(f, i))
+    cam(f, *{0: (960, 540, 1.0), 1: (760, FLOOR - 170, 2.5), 2: (760, 620, 1.8)}[i], u, push_of(f, i))
     with f.layer(1.0):
         flat(f, papers="ruined")
         lined(f.c, R(CRACK[0] - 22, DESK[1] - 46, 44, 46), r=5, fill=C.LINE_PROP)
+        cloth = C.mix(C.LINE_CLOTH, C.LINE_LIGHT_GREY, 0.45)
+        if i == 1:                                               # he kneels up and wrings the towel out: water pours
+            p = kneel_pose(720, t, FLAT, lean=0.15, look=(1, 0.6))
+            top, bot = (800, FLOOR - 190), (800, FLOOR - 120)
+            tw = 6 * math.sin(t * 6)
+            for k in range(5):                                   # the twisted towel between his fists
+                y0 = top[1] + k * 14
+                f.c.drawLine(top[0] - 14 + tw, y0, top[0] + 14 - tw, y0 + 14, P(cloth, stroke=14))
+            for k in range(4):                                   # the water running out of it
+                yy = bot[1] + 10 + ((t * 260 + k * 30) % (FLOOR - bot[1] - 10))
+                f.c.drawLine(bot[0] + 2, yy, bot[0] + 2, yy + 12, P(C.LINE_LIGHT_GREY, 0.8, stroke=3))
+            f.character(HERO, p, touch={"hand_near": aim(HERO, p, t, (top[0] + tw, top[1])),
+                                        "hand_far": aim(HERO, p, t, (bot[0] - tw, bot[1]), side="hand_far")})
+            return
         x = 700 + 40 * math.sin(t * 2.2)
         p = low_kneel_pose(x, t, FLAT, lean=0.9, look=(1, 1.0))
         root = reach_root(HERO, p, t)
         sw = 30 * math.sin(t * 4.4)
         towel = (root[0] + 70 + sw, FLOOR - 8)
-        f.c.drawRoundRect(R(towel[0] - 40, towel[1] - 6, 80, 14), 6, 6, P(C.LINE_CLOTH))
-        f.character(HERO, p, touch={"hand_near": aim(HERO, p, t, towel), "hand_far": aim(HERO, p, t, (towel[0] - 30, towel[1]), side="hand_far")})
+        f.c.drawRoundRect(R(towel[0] - 60, towel[1] - 8, 120, 18), 6, 6, P(cloth))
+        f.character(HERO, p, touch={"hand_near": aim(HERO, p, t, towel), "hand_far": aim(HERO, p, t, (towel[0] - 40, towel[1]), side="hand_far")})
 
 
 def s13(f):
