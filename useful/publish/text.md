@@ -27,14 +27,13 @@ Search note: none of the three holds "people pleaser" (196k/month) or "people pl
 tags and the description's second line. If (4) were tested it would win on search but promise an explainer.
 
 ## Thumbnails (Test & Compare: upload all three; thumb_C is THUMBNAIL_MAIN if testing is off)
-- **A** thumb_A.png, freeze-frame before the collision: IT'LL HOLD (his own words). A fat drop hangs mid-air
-  under the bulging crack, over his papers. He walks out with the shut kit, waving back at it: it's fine.
-- **B** thumb_B.png, evidence close-up: 3 THANK-YOUS (quantifier). The inside of the kit's lid, his hand holding
-  it open, three notes (thank you! / THANKS!! / LIFESAVER) and a drop landing on the middle one, its ink running.
-  The weakest of the three: no face, and the cost is only implied. It stays as the evidence framework in the test.
-- **C** thumb_C.png, cutaway: WRONG FLOOR (judgement). The building cut open. Downstairs, in a warm lobby, he
-  beams as he tapes a stranger's mailbox. Upstairs, in his cold flat, the pipe drips onto his desk.
-  MAIN: the whole film in one picture, readable at 160x90.
+- **A** thumb_A.png, freeze-frame before the collision: IT'LL HOLD (his own words). A fat drop leaves the bulging
+  crack a hand's width over his head. He squints up at it, smug, waves it off, kit in hand on his way out.
+- **B** thumb_B.png, evidence close-up: 3 THANK-YOUS (quantifier). He holds the kit's lid open and stares, sweating,
+  at three notes (thank you! / THANKS!! / LIFESAVER) as a drop lands on the middle one and its ink runs.
+- **C** thumb_C.png, cutaway: WRONG FLOOR (danger). The building cut open. Downstairs, in a warm lobby, he beams as
+  he tapes a stranger's mailbox. Straight above his head his own pipe drips onto his desk and the wet comes
+  through the floor, a drop forming over him. MAIN: the whole film in one picture, readable at 160x90.
 
 Checks: `python thumbnails.py` 0 FAIL (rules 3, 4, 5, 9, 12, 13, 14); board: thumbnails_board.png, checked by eye.
 Re-run on Windows for the real headline font (Berlin Sans).
