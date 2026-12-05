@@ -182,25 +182,25 @@ S("s10", 94.0, 106.0, 2, "office", "his desk at work, afternoon",
    (99.0, "phone face down"), (101.0, "medium: his eyes on the window"), (104.0, "he turns it back over: Sam's thread")],
   [(94.0, "the message buzz"), (99.0, "phone down"), (104.0, "check")],
   [(94.0, "phone_buzz", 0.5), (99.0, "thud", 0.3), (104.0, "click", 0.35)],
-  [(99.4, 3.0, "He'll answer her later.")],
+  [],
   [], "tired", "stakes",
   [(94.0, "insert", "his phone, face on", "hold", "maya: sunday lunch at mum's? 1 or 2?"),
    (99.0, "medium", "side on", "push-in 3%", "the phone face down, his eyes elsewhere"),
    (103.6, "close", "eye level", "hold", "his face as he turns it over")],
   (24, "OFFICE, 15:10"), ambience=["room_tone"], props=["phone", "desk"])
 
-S("s11", 106.0, 113.0, 2, "bus", "the bus home, dusk",
-  "The bus home. Checks 25 to 31 against the dark window. A banner slides down: maya: ? He swipes it away. In the "
-  "glass, the double's reflection beside his.",
+S("s11", 106.0, 109.5, 2, "bus", "the bus home, dusk",
+  "The bus home, short. A banner slides down: maya: ? He swipes it away. In the dark glass, the double's "
+  "reflection beside his.",
   "therefore", "the bus strip lights, dusk outside", "cool", 2, "worn", 2,
-  "Seen 8:02 at every stop", "Will he ever stop checking?", None,
-  [(106.0, "wide: the bus at dusk"), (107.6, "checks 25 to 31"), (108.8, "banner: maya: ? swiped away"), (110.4, "the double in the window glass"),
-   (111.6, "he rests his head on the glass")],
-  [(106.0, "the bus"), (109.6, "the double's reflection")],
-  [(106.0, "whoosh", 0.3), (107.6, "click", 0.3), (108.2, "click", 0.3), (108.8, "click", 0.3)],
+  "Maya's '?' swiped away; Seen at every stop", "Will he ever stop checking?", None,
+  [(106.0, "insert: his thumb on the phone"), (107.0, "banner: maya: ? swiped away"),
+   (108.2, "the double in the window glass")],
+  [(106.0, "the bus"), (107.0, "the banner buzz")],
+  [(106.0, "whoosh", 0.3), (107.0, "phone_buzz", 0.4), (107.6, "click", 0.3)],
   [], [], "tired", "grind",
-  [(106.0, "wide", "side on, the bus interior", "drift left", "him by the dark window"),
-   (109.4, "close", "the window glass", "push-in 3%", "his reflection and the double's")],
+  [(106.0, "insert", "his phone, face on", "hold", "maya: ? slides down; his thumb swipes it away"),
+   (108.0, "close", "the window glass", "push-in 3%", "his reflection and the double's")],
   (31, "BUS, 18:40"), ambience=["street_air"], props=["phone", "bus window"], accent=["villain"])
 
 S("s12", 113.0, 119.0, 2, "kitchen", "his kitchen, night",
@@ -234,23 +234,23 @@ S("s14", 121.0, 136.0, 3, "kitchen", "his kitchen, night",
   "his own Seen under Maya's message", None, ["Why is Sam online and not answering?", "What will he do in the silence?"],
   [(121.0, "the phone turned back over: maya at the top"), (122.6, "he opens Maya's thread"),
    (124.0, "he types 'sorry!! saw it, got busy'"), (126.6, "the cursor blinks after 'got busy'"),
-   (128.6, "split: his phone and Maya's, the same Seen"), (133.0, "close: he looks from one to the other")],
+   (128.6, "split: his phone and Maya's, the same layout"), (130.6, "both Seen stamps land on the same frame"), (133.0, "close: he looks from one to the other")],
   [(121.0, "the turn-over"), (128.6, "the split")],
   [(121.0, "thud", 0.9), (124.0, "pencil", 0.3), (128.6, "shimmer", 0.6)],
   [], [], "open", "turn",
   [(121.0, "insert", "his phone, face on", "hold", "maya at the top of the list; the typed excuse"),
    (126.4, "close", "eye level", "push-in 4%", "his eyes on 'got busy'"),
-   (128.6, "wide", "split screen", "hold", "left: his phone, Sam, Seen 10:32; right: Maya's phone in her hand, his name in the header, Seen 15:10"),
+   (128.6, "wide", "split screen", "push-in 3%", "left: his phone, Sam, Seen 10:32; right: Maya's phone in her hand, his name in the header, Seen 15:10"),
    (133.0, "close", "eye level", "push-in 3%", "his face, between the two")],
   (54, "KITCHEN, 21:49"), ambience=["room_tone"], props=["phone", "Maya's phone"], accent=["system"],
   share=True, comment=True)
 
 S("s15", 136.0, 146.0, 3, "kitchen", "his kitchen, night",
-  "He deletes 'got busy' and sends Maya a plain yes: '1pm. see you sunday'. She answers in a second: a thumbs-up. "
-  "He answers Jo too. Then Sam's thread: Seen 10:32. Still no reply. He does not type.",
+  "He deletes 'got busy' and sends Maya a plain yes: '1pm. see you sunday'. "
+  "She answers in a second. He answers Jo too. Then Sam's thread: Seen 10:32. Still no reply. He does not type.",
   "therefore", "the phone, the cooker light", "neutral", 4, "quieter", 5,
   "Sam's thread, still Seen, read differently", "Will he talk to Sam?", ["Will he answer Maya?", "Will he answer the group chat?"],
-  [(136.0, "insert: 'got busy' deleted"), (137.6, "'1pm. see you sunday' sent"), (139.0, "Maya's thumbs-up"),
+  [(136.0, "insert: 'got busy' deleted"), (137.6, "'1pm. see you sunday' sent"), (139.0, "Maya's reply: 'yay. see u x'"),
    (140.4, "he answers Jo"), (142.2, "Sam's thread: Seen 10:32"), (144.4, "he locks the phone: no reflection")],
   [(137.6, "the send"), (139.0, "the reply"), (144.4, "the lock")],
   [(137.6, "whoosh", 0.45), (139.0, "tick", 0.5), (140.4, "whoosh", 0.35), (144.4, "click", 0.5)],
@@ -275,35 +275,36 @@ S("s16", 146.0, 154.0, 4, "street", "his street to the corner cafe, night",
   (54, "STREET, 21:56"), ambience=["street_air"], props=["jacket", "cafe window"], accent=["first_light"])
 
 S("s17", 154.0, 166.0, 4, "cafe", "the corner cafe at closing",
-  "The same door. His hand rises to the same handle, and this time pushes. Inside, Sam stacking chairs, looks up. "
-  "He lifts a hand. Sam lifts one back, slowly. He points at the two cups on the counter: a question.",
+  "The same door. His hand rises to the same handle, and this time pushes. Inside, Sam, wiping the counter, looks up. "
+  "He lifts a hand. A beat. Sam lifts one back, slowly. He walks to the counter.",
   "therefore", "the cafe's gold lamps", "warm", 6, "exposed, trying", 6,
-  "the door he walked past this morning", None, ["Will he go in?", "Is the cafe still open?", "Will he talk to Sam?", "Will Sam reply?"],
-  [(154.0, "close: his hand on the same handle"), (155.6, "the door opens"), (157.6, "wide: Sam stacking chairs looks up"),
-   (160.0, "he lifts a hand; Sam lifts one back"), (163.0, "he points at two cups")],
-  [(155.6, "the door bell"), (160.0, "room")],
-  [(155.6, "tick", 0.8), (157.6, "footstep", 0.3)],
+  "the door he walked past this morning", None, ["Will he go in?", "Is the cafe still open?", "Will he talk to Sam?"],
+  [(154.0, "close: his hand on the same handle"), (155.6, "the door opens"), (157.6, "wide: Sam, wiping the counter, looks up"),
+   (160.0, "he lifts a hand"), (162.0, "Sam lifts one back, slowly"), (164.0, "he walks to the counter")],
+  [(155.6, "the door bell"), (160.0, "room"), (164.0, "footsteps")],
+  [(155.6, "tick", 0.8), (157.6, "footstep", 0.3), (164.0, "footstep", 0.3), (164.6, "footstep", 0.3)],
   [], [], "full", "payoff",
   [(154.0, "close", "the door", "hold", "his hand on the handle, pushing"),
-   (157.4, "wide", "inside, eye level", "push-in 3%", "Sam with a chair, him in the doorway"),
-   (161.6, "medium", "two-shot", "push-in 3%", "two hands lifted; the cups")],
-  (54, "CAFE, 22:01"), ambience=["room_tone"], props=["cafe door", "chairs", "cups", "counter"], accent=["first_light"])
+   (157.4, "wide", "inside, eye level", "push-in 3%", "Sam behind the counter, him in the doorway"),
+   (161.6, "medium", "two-shot", "push-in 3%", "his hand lifted; Sam's, slowly, in answer")],
+  (54, "CAFE, 22:01"), ambience=["room_tone"], props=["cafe door", "chairs", "counter"], accent=["first_light"])
 
 S("s18", 166.0, 178.0, 4, "cafe", "the corner cafe at closing",
-  "They sit across a small table with two cups. A small, unsure start. On the table his phone lights up with a new "
-  "notification. He glances at it, and does not reach. He looks back at Sam.",
+  "At the counter, across from Sam. Neither speaks yet. His pocket glows: a notification. His hands stay flat on "
+  "the counter. He looks at Sam; Sam's face gives nothing away. He breathes in to speak. Cut to black. The thesis.",
   "therefore", "the cafe's gold lamps", "warm", 6, "present", 5,
-  "his phone lights up on the table; he leaves it", None, None,
-  [(166.0, "medium: two cups, two people"), (168.4, "the phone lights up on the table"), (169.6, "he glances"),
-   (171.0, "he looks back at Sam"), (172.0, "the thesis"), (174.6, "Sam turns a cup slowly; neither speaks yet"),
-   (176.6, "the phone screen goes dark on its own")],
-  [(168.4, "the notification")],
-  [(168.4, "tick", 0.6)],
+  "his phone lights up in his pocket; he leaves it", None, ["Will Sam reply?"],
+  [(166.0, "medium: across the counter, neither speaking"), (168.0, "his pocket glows"),
+   (169.0, "insert: his hands stay flat on the counter"), (170.8, "close: Sam's face, unreadable"),
+   (172.2, "he breathes in to speak: cut to black"), (172.5, "the thesis on black")],
+  [(168.0, "the notification"), (172.2, "the cut to black")],
+  [(168.0, "tick", 0.6), (172.0, "breath", 0.35)],
   [], [], "full", "mirror",
-  [(166.0, "medium", "two-shot, side on", "push-in 3%", "the two of them, the table"),
-   (168.2, "insert", "the table", "hold", "the phone lights up beside his cup; his hand stays"),
-   (170.8, "wide", "inside, eye level", "pull-out 6%", "the two of them in the gold cafe, the phone still lit")],
-  (54, "CAFE, 22:05"), ambience=["room_tone"], props=["phone", "cups", "table"], accent=["first_light"])
+  [(166.0, "medium", "two-shot, side on", "push-in 3%", "the counter between them"),
+   (168.8, "insert", "the counter", "hold", "his hands flat; the glow at his pocket"),
+   (170.6, "close", "over his shoulder", "push-in 2%", "Sam's face, unreadable"),
+   (172.2, "wide", "black card", "hold", "black; the thesis")],
+  (54, "CAFE, 22:05"), ambience=["room_tone"], props=["counter", "phone"], accent=["first_light"])
 
 TL = {
     "title": "THE SILENCE AFTER SEEN",
@@ -319,9 +320,9 @@ TL = {
     "want": "a reply, without looking like he is waiting",
     "need": "to say it out loud, face to face",
     "lie": "their silence is a message about me; my silence is just a busy day",
-    "thesis_line": {"text": "Seen tells you it was opened, not what silence means.", "t": 172.0, "dur": 5.5, "y": 230},
+    "thesis_line": {"text": "Seen tells you it was opened, not what silence means.", "t": 172.5, "dur": 5.5, "y": 520},
     "hook_type": "the device in second one: Sent 8:01, Seen 8:02, then nothing",
-    "loop_or_bridge": {"type": "mirror", "note": "Opening: his phone lights with a sent message and he watches it. End: his phone lights with a new notification and he does not."},
+    "loop_or_bridge": {"type": "mirror", "note": "Opening: his phone lights with a sent message and he watches it. End: his phone lights with a new notification in his pocket and his hands stay on the counter."},
     "total_seconds": 178.0,
     "biggest_hit": 121.0,
     "attempts": [
@@ -336,6 +337,27 @@ TL = {
              "sam": "a new stick figure, their own colour (to design at the style frames)", "maya": "seen only as messages and her phone in the split"},
     "scenes": SCENES,
 }
+
+def warp(t):
+    """STOP B (2026-12-05): the bus home cut 7 -> 3.5 s; the split held 2 s longer (6.4 s). Times above are pre-STOP-B."""
+    return t if t < 113.0 else (t - 3.5 if t < 133.0 else t - 1.5)
+
+
+for sc in SCENES:
+    sc["start"], sc["end"] = warp(sc["start"]), warp(sc["end"])
+    for k in ("new_info_events", "audio_interrupts", "captions", "villain_lines"):
+        for e in sc[k]:
+            e["t"] = round(warp(e["t"]), 2)
+    for c in sc["cues"]:
+        c["t"] = round(warp(c["t"]), 2)
+        c["id"] = f"{c['sfx']}_{str(c['t']).replace('.', '_')}"
+    for sh in sc["shots"]:
+        sh["start"] = round(warp(sh["start"]), 2)
+for a in TL["attempts"]:
+    a["t"] = warp(a["t"])
+TL["thesis_line"]["t"] = warp(TL["thesis_line"]["t"])
+TL["biggest_hit"] = warp(TL["biggest_hit"])
+TL["total_seconds"] = warp(TL["total_seconds"])
 
 Path(__file__).with_name("timeline.json").write_text(json.dumps(TL, indent=1), encoding="utf-8")
 print(f"{len(SCENES)} scenes, {TL['total_seconds']} s, {sum(len(s['captions']) for s in SCENES)} captions")

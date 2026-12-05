@@ -19,4 +19,4 @@
 - **B. "Why Being Left on Read Feels So Personal"** + #2 (face + double, LEFT ON READ): searchable, the channel's face-and-villain look.
 - **C. "Why I Checked My Phone 54 Times for One Message"** + #3 (54 TIMES.): the stat as the hook; the most "that's me" of the three.
 
-Recommendation: C for the long film (the number does the recognition work), A for the Short.
+**Chosen at STOP B (2026-12-05): B**, "Why Being Left on Read Feels So Personal" + #2 (face, the double behind, LEFT ON READ). A ("SEEN.") for the Short.

@@ -14,17 +14,17 @@
  "lie": "their silence is a message about me; my silence is just a busy day",
  "thesis_line": {
   "text": "Seen tells you it was opened, not what silence means.",
-  "t": 172.0,
+  "t": 171.0,
   "dur": 5.5,
-  "y": 230
+  "y": 520
  },
  "hook_type": "the device in second one: Sent 8:01, Seen 8:02, then nothing",
  "loop_or_bridge": {
   "type": "mirror",
-  "note": "Opening: his phone lights with a sent message and he watches it. End: his phone lights with a new notification and he does not."
+  "note": "Opening: his phone lights with a sent message and he watches it. End: his phone lights with a new notification in his pocket and his hands stay on the counter."
  },
- "total_seconds": 178.0,
- "biggest_hit": 121.0,
+ "total_seconds": 176.5,
+ "biggest_hit": 117.5,
  "attempts": [
   {
    "t": 35.0,
@@ -37,7 +37,7 @@
    "fails_how": "he deletes it and sends a casual line built to hide that he is waiting"
   },
   {
-   "t": 119.0,
+   "t": 115.5,
    "what": "he turns the phone face down to stop checking",
    "fails_how": "it lasts two seconds; he turns it back over (and finds Maya at the top)"
   }
@@ -1389,13 +1389,7 @@
      "gain": 0.35
     }
    ],
-   "captions": [
-    {
-     "t": 99.4,
-     "dur": 3.0,
-     "text": "He'll answer her later."
-    }
-   ],
+   "captions": [],
    "villain_lines": [],
    "music_role": "tired",
    "retention_role": "stakes",
@@ -1444,40 +1438,32 @@
   {
    "id": "s11",
    "start": 106.0,
-   "end": 113.0,
+   "end": 109.5,
    "act": 2,
    "environment": "bus",
    "location": "the bus home, dusk",
-   "beat": "The bus home. Checks 25 to 31 against the dark window. A banner slides down: maya: ? He swipes it away. In the glass, the double's reflection beside his.",
+   "beat": "The bus home, short. A banner slides down: maya: ? He swipes it away. In the dark glass, the double's reflection beside his.",
    "link": "therefore",
    "light_source": "the bus strip lights, dusk outside",
    "colour_temp": "cool",
    "brightness": 2,
    "emotion": "worn",
    "emotion_intensity": 2,
-   "device_state": "Seen 8:02 at every stop",
+   "device_state": "Maya's '?' swiped away; Seen at every stop",
    "open_loop": "Will he ever stop checking?",
    "closes_loop": null,
    "new_info_events": [
     {
      "t": 106.0,
-     "what": "wide: the bus at dusk"
+     "what": "insert: his thumb on the phone"
     },
     {
-     "t": 107.6,
-     "what": "checks 25 to 31"
-    },
-    {
-     "t": 108.8,
+     "t": 107.0,
      "what": "banner: maya: ? swiped away"
     },
     {
-     "t": 110.4,
+     "t": 108.2,
      "what": "the double in the window glass"
-    },
-    {
-     "t": 111.6,
-     "what": "he rests his head on the glass"
     }
    ],
    "audio_interrupts": [
@@ -1486,8 +1472,8 @@
      "what": "the bus"
     },
     {
-     "t": 109.6,
-     "what": "the double's reflection"
+     "t": 107.0,
+     "what": "the banner buzz"
     }
    ],
    "cues": [
@@ -1498,20 +1484,14 @@
      "gain": 0.3
     },
     {
+     "id": "phone_buzz_107_0",
+     "t": 107.0,
+     "sfx": "phone_buzz",
+     "gain": 0.4
+    },
+    {
      "id": "click_107_6",
      "t": 107.6,
-     "sfx": "click",
-     "gain": 0.3
-    },
-    {
-     "id": "click_108_2",
-     "t": 108.2,
-     "sfx": "click",
-     "gain": 0.3
-    },
-    {
-     "id": "click_108_8",
-     "t": 108.8,
      "sfx": "click",
      "gain": 0.3
     }
@@ -1538,13 +1518,13 @@
    "shots": [
     {
      "start": 106.0,
-     "size": "wide",
-     "angle": "side on, the bus interior",
-     "move": "drift left",
-     "note": "him by the dark window"
+     "size": "insert",
+     "angle": "his phone, face on",
+     "move": "hold",
+     "note": "maya: ? slides down; his thumb swipes it away"
     },
     {
-     "start": 109.4,
+     "start": 108.0,
      "size": "close",
      "angle": "the window glass",
      "move": "push-in 3%",
@@ -1559,8 +1539,8 @@
   },
   {
    "id": "s12",
-   "start": 113.0,
-   "end": 119.0,
+   "start": 109.5,
+   "end": 115.5,
    "act": 2,
    "environment": "kitchen",
    "location": "his kitchen, night",
@@ -1576,32 +1556,32 @@
    "closes_loop": "Will he ever stop checking?",
    "new_info_events": [
     {
-     "t": 113.0,
+     "t": 109.5,
      "what": "wide: the kitchen, one plate"
     },
     {
-     "t": 114.6,
+     "t": 111.1,
      "what": "stat: 54 CHECKS / 0 WORDS SAID"
     },
     {
-     "t": 117.4,
+     "t": 113.9,
      "what": "the phone glows again"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 113.0,
+     "t": 109.5,
      "what": "the kitchen hum"
     },
     {
-     "t": 114.6,
+     "t": 111.1,
      "what": "the stat card"
     }
    ],
    "cues": [
     {
-     "id": "heartbeat_114_6",
-     "t": 114.6,
+     "id": "heartbeat_111_1",
+     "t": 111.1,
      "sfx": "heartbeat",
      "gain": 0.35
     }
@@ -1628,7 +1608,7 @@
    ],
    "shots": [
     {
-     "start": 113.0,
+     "start": 109.5,
      "size": "wide",
      "angle": "eye level",
      "move": "push-in 4%",
@@ -1643,8 +1623,8 @@
   },
   {
    "id": "s13",
-   "start": 119.0,
-   "end": 121.0,
+   "start": 115.5,
+   "end": 117.5,
    "act": 2,
    "environment": "kitchen",
    "location": "his kitchen, night",
@@ -1660,13 +1640,13 @@
    "closes_loop": "What is all this checking costing him?",
    "new_info_events": [
     {
-     "t": 119.0,
+     "t": 115.5,
      "what": "close: the phone turned face down"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 119.0,
+     "t": 115.5,
      "what": "silence"
     }
    ],
@@ -1688,7 +1668,7 @@
    ],
    "shots": [
     {
-     "start": 119.0,
+     "start": 115.5,
      "size": "close",
      "angle": "the table",
      "move": "push-in 3%",
@@ -1703,8 +1683,8 @@
   },
   {
    "id": "s14",
-   "start": 121.0,
-   "end": 136.0,
+   "start": 117.5,
+   "end": 134.5,
    "act": 3,
    "environment": "kitchen",
    "location": "his kitchen, night",
@@ -1723,56 +1703,60 @@
    ],
    "new_info_events": [
     {
-     "t": 121.0,
+     "t": 117.5,
      "what": "the phone turned back over: maya at the top"
     },
     {
-     "t": 122.6,
+     "t": 119.1,
      "what": "he opens Maya's thread"
     },
     {
-     "t": 124.0,
+     "t": 120.5,
      "what": "he types 'sorry!! saw it, got busy'"
     },
     {
-     "t": 126.6,
+     "t": 123.1,
      "what": "the cursor blinks after 'got busy'"
     },
     {
-     "t": 128.6,
-     "what": "split: his phone and Maya's, the same Seen"
+     "t": 125.1,
+     "what": "split: his phone and Maya's, the same layout"
     },
     {
-     "t": 133.0,
+     "t": 127.1,
+     "what": "both Seen stamps land on the same frame"
+    },
+    {
+     "t": 131.5,
      "what": "close: he looks from one to the other"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 121.0,
+     "t": 117.5,
      "what": "the turn-over"
     },
     {
-     "t": 128.6,
+     "t": 125.1,
      "what": "the split"
     }
    ],
    "cues": [
     {
-     "id": "thud_121_0",
-     "t": 121.0,
+     "id": "thud_117_5",
+     "t": 117.5,
      "sfx": "thud",
      "gain": 0.9
     },
     {
-     "id": "pencil_124_0",
-     "t": 124.0,
+     "id": "pencil_120_5",
+     "t": 120.5,
      "sfx": "pencil",
      "gain": 0.3
     },
     {
-     "id": "shimmer_128_6",
-     "t": 128.6,
+     "id": "shimmer_125_1",
+     "t": 125.1,
      "sfx": "shimmer",
      "gain": 0.6
     }
@@ -1798,28 +1782,28 @@
    ],
    "shots": [
     {
-     "start": 121.0,
+     "start": 117.5,
      "size": "insert",
      "angle": "his phone, face on",
      "move": "hold",
      "note": "maya at the top of the list; the typed excuse"
     },
     {
-     "start": 126.4,
+     "start": 122.9,
      "size": "close",
      "angle": "eye level",
      "move": "push-in 4%",
      "note": "his eyes on 'got busy'"
     },
     {
-     "start": 128.6,
+     "start": 125.1,
      "size": "wide",
      "angle": "split screen",
-     "move": "hold",
+     "move": "push-in 3%",
      "note": "left: his phone, Sam, Seen 10:32; right: Maya's phone in her hand, his name in the header, Seen 15:10"
     },
     {
-     "start": 133.0,
+     "start": 131.5,
      "size": "close",
      "angle": "eye level",
      "move": "push-in 3%",
@@ -1834,12 +1818,12 @@
   },
   {
    "id": "s15",
-   "start": 136.0,
-   "end": 146.0,
+   "start": 134.5,
+   "end": 144.5,
    "act": 3,
    "environment": "kitchen",
    "location": "his kitchen, night",
-   "beat": "He deletes 'got busy' and sends Maya a plain yes: '1pm. see you sunday'. She answers in a second: a thumbs-up. He answers Jo too. Then Sam's thread: Seen 10:32. Still no reply. He does not type.",
+   "beat": "He deletes 'got busy' and sends Maya a plain yes: '1pm. see you sunday'. She answers in a second. He answers Jo too. Then Sam's thread: Seen 10:32. Still no reply. He does not type.",
    "link": "therefore",
    "light_source": "the phone, the cooker light",
    "colour_temp": "neutral",
@@ -1854,73 +1838,73 @@
    ],
    "new_info_events": [
     {
-     "t": 136.0,
+     "t": 134.5,
      "what": "insert: 'got busy' deleted"
     },
     {
-     "t": 137.6,
+     "t": 136.1,
      "what": "'1pm. see you sunday' sent"
     },
     {
-     "t": 139.0,
-     "what": "Maya's thumbs-up"
+     "t": 137.5,
+     "what": "Maya's reply: 'yay. see u x'"
     },
     {
-     "t": 140.4,
+     "t": 138.9,
      "what": "he answers Jo"
     },
     {
-     "t": 142.2,
+     "t": 140.7,
      "what": "Sam's thread: Seen 10:32"
     },
     {
-     "t": 144.4,
+     "t": 142.9,
      "what": "he locks the phone: no reflection"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 137.6,
+     "t": 136.1,
      "what": "the send"
     },
     {
-     "t": 139.0,
+     "t": 137.5,
      "what": "the reply"
     },
     {
-     "t": 144.4,
+     "t": 142.9,
      "what": "the lock"
     }
    ],
    "cues": [
     {
-     "id": "whoosh_137_6",
-     "t": 137.6,
+     "id": "whoosh_136_1",
+     "t": 136.1,
      "sfx": "whoosh",
      "gain": 0.45
     },
     {
-     "id": "tick_139_0",
-     "t": 139.0,
+     "id": "tick_137_5",
+     "t": 137.5,
      "sfx": "tick",
      "gain": 0.5
     },
     {
-     "id": "whoosh_140_4",
-     "t": 140.4,
+     "id": "whoosh_138_9",
+     "t": 138.9,
      "sfx": "whoosh",
      "gain": 0.35
     },
     {
-     "id": "click_144_4",
-     "t": 144.4,
+     "id": "click_142_9",
+     "t": 142.9,
      "sfx": "click",
      "gain": 0.5
     }
    ],
    "captions": [
     {
-     "t": 142.4,
+     "t": 140.9,
      "dur": 3.0,
      "text": "Seen 10:32. Still no reply."
     }
@@ -1944,14 +1928,14 @@
    ],
    "shots": [
     {
-     "start": 136.0,
+     "start": 134.5,
      "size": "insert",
      "angle": "his phone, face on",
      "move": "hold",
      "note": "the delete, the plain yes, her thumbs-up"
     },
     {
-     "start": 142.0,
+     "start": 140.5,
      "size": "medium",
      "angle": "eye level",
      "move": "push-in 3%",
@@ -1966,8 +1950,8 @@
   },
   {
    "id": "s16",
-   "start": 146.0,
-   "end": 154.0,
+   "start": 144.5,
+   "end": 152.5,
    "act": 4,
    "environment": "street",
    "location": "his street to the corner cafe, night",
@@ -1983,50 +1967,50 @@
    "closes_loop": null,
    "new_info_events": [
     {
-     "t": 146.0,
+     "t": 144.5,
      "what": "medium: phone into the pocket"
     },
     {
-     "t": 148.0,
+     "t": 146.5,
      "what": "wide: the street, the gold window ahead"
     },
     {
-     "t": 151.0,
+     "t": 149.5,
      "what": "he walks on"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 146.0,
+     "t": 144.5,
      "what": "the street"
     },
     {
-     "t": 148.0,
+     "t": 146.5,
      "what": "footsteps"
     }
    ],
    "cues": [
     {
-     "id": "footstep_148_0",
-     "t": 148.0,
+     "id": "footstep_146_5",
+     "t": 146.5,
      "sfx": "footstep",
      "gain": 0.4
     },
     {
-     "id": "footstep_148_6",
-     "t": 148.6,
+     "id": "footstep_147_1",
+     "t": 147.1,
      "sfx": "footstep",
      "gain": 0.4
     },
     {
-     "id": "footstep_149_2",
-     "t": 149.2,
+     "id": "footstep_147_7",
+     "t": 147.7,
      "sfx": "footstep",
      "gain": 0.4
     },
     {
-     "id": "footstep_149_8",
-     "t": 149.8,
+     "id": "footstep_148_3",
+     "t": 148.3,
      "sfx": "footstep",
      "gain": 0.4
     }
@@ -2052,14 +2036,14 @@
    ],
    "shots": [
     {
-     "start": 146.0,
+     "start": 144.5,
      "size": "medium",
      "angle": "eye level",
      "move": "hold",
      "note": "the phone into the jacket pocket"
     },
     {
-     "start": 148.0,
+     "start": 146.5,
      "size": "wide",
      "angle": "street level",
      "move": "track left with him",
@@ -2074,12 +2058,12 @@
   },
   {
    "id": "s17",
-   "start": 154.0,
-   "end": 166.0,
+   "start": 152.5,
+   "end": 164.5,
    "act": 4,
    "environment": "cafe",
    "location": "the corner cafe at closing",
-   "beat": "The same door. His hand rises to the same handle, and this time pushes. Inside, Sam stacking chairs, looks up. He lifts a hand. Sam lifts one back, slowly. He points at the two cups on the counter: a question.",
+   "beat": "The same door. His hand rises to the same handle, and this time pushes. Inside, Sam, wiping the counter, looks up. He lifts a hand. A beat. Sam lifts one back, slowly. He walks to the counter.",
    "link": "therefore",
    "light_source": "the cafe's gold lamps",
    "colour_temp": "warm",
@@ -2091,51 +2075,70 @@
    "closes_loop": [
     "Will he go in?",
     "Is the cafe still open?",
-    "Will he talk to Sam?",
-    "Will Sam reply?"
+    "Will he talk to Sam?"
    ],
    "new_info_events": [
     {
-     "t": 154.0,
+     "t": 152.5,
      "what": "close: his hand on the same handle"
     },
     {
-     "t": 155.6,
+     "t": 154.1,
      "what": "the door opens"
     },
     {
-     "t": 157.6,
-     "what": "wide: Sam stacking chairs looks up"
+     "t": 156.1,
+     "what": "wide: Sam, wiping the counter, looks up"
     },
     {
-     "t": 160.0,
-     "what": "he lifts a hand; Sam lifts one back"
+     "t": 158.5,
+     "what": "he lifts a hand"
     },
     {
-     "t": 163.0,
-     "what": "he points at two cups"
+     "t": 160.5,
+     "what": "Sam lifts one back, slowly"
+    },
+    {
+     "t": 162.5,
+     "what": "he walks to the counter"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 155.6,
+     "t": 154.1,
      "what": "the door bell"
     },
     {
-     "t": 160.0,
+     "t": 158.5,
      "what": "room"
+    },
+    {
+     "t": 162.5,
+     "what": "footsteps"
     }
    ],
    "cues": [
     {
-     "id": "tick_155_6",
-     "t": 155.6,
+     "id": "tick_154_1",
+     "t": 154.1,
      "sfx": "tick",
      "gain": 0.8
     },
     {
-     "id": "footstep_157_6",
-     "t": 157.6,
+     "id": "footstep_156_1",
+     "t": 156.1,
+     "sfx": "footstep",
+     "gain": 0.3
+    },
+    {
+     "id": "footstep_162_5",
+     "t": 162.5,
+     "sfx": "footstep",
+     "gain": 0.3
+    },
+    {
+     "id": "footstep_163_1",
+     "t": 163.1,
      "sfx": "footstep",
      "gain": 0.3
     }
@@ -2155,7 +2158,6 @@
    "props": [
     "cafe door",
     "chairs",
-    "cups",
     "counter"
    ],
    "layers": [
@@ -2163,25 +2165,25 @@
    ],
    "shots": [
     {
-     "start": 154.0,
+     "start": 152.5,
      "size": "close",
      "angle": "the door",
      "move": "hold",
      "note": "his hand on the handle, pushing"
     },
     {
-     "start": 157.4,
+     "start": 155.9,
      "size": "wide",
      "angle": "inside, eye level",
      "move": "push-in 3%",
-     "note": "Sam with a chair, him in the doorway"
+     "note": "Sam behind the counter, him in the doorway"
     },
     {
-     "start": 161.6,
+     "start": 160.1,
      "size": "medium",
      "angle": "two-shot",
      "move": "push-in 3%",
-     "note": "two hands lifted; the cups"
+     "note": "his hand lifted; Sam's, slowly, in answer"
     }
    ],
    "hud": {
@@ -2192,63 +2194,71 @@
   },
   {
    "id": "s18",
-   "start": 166.0,
-   "end": 178.0,
+   "start": 164.5,
+   "end": 176.5,
    "act": 4,
    "environment": "cafe",
    "location": "the corner cafe at closing",
-   "beat": "They sit across a small table with two cups. A small, unsure start. On the table his phone lights up with a new notification. He glances at it, and does not reach. He looks back at Sam.",
+   "beat": "At the counter, across from Sam. Neither speaks yet. His pocket glows: a notification. His hands stay flat on the counter. He looks at Sam; Sam's face gives nothing away. He breathes in to speak. Cut to black. The thesis.",
    "link": "therefore",
    "light_source": "the cafe's gold lamps",
    "colour_temp": "warm",
    "brightness": 6,
    "emotion": "present",
    "emotion_intensity": 5,
-   "device_state": "his phone lights up on the table; he leaves it",
+   "device_state": "his phone lights up in his pocket; he leaves it",
    "open_loop": null,
-   "closes_loop": null,
+   "closes_loop": [
+    "Will Sam reply?"
+   ],
    "new_info_events": [
     {
-     "t": 166.0,
-     "what": "medium: two cups, two people"
+     "t": 164.5,
+     "what": "medium: across the counter, neither speaking"
     },
     {
-     "t": 168.4,
-     "what": "the phone lights up on the table"
+     "t": 166.5,
+     "what": "his pocket glows"
     },
     {
-     "t": 169.6,
-     "what": "he glances"
+     "t": 167.5,
+     "what": "insert: his hands stay flat on the counter"
+    },
+    {
+     "t": 169.3,
+     "what": "close: Sam's face, unreadable"
+    },
+    {
+     "t": 170.7,
+     "what": "he breathes in to speak: cut to black"
     },
     {
      "t": 171.0,
-     "what": "he looks back at Sam"
-    },
-    {
-     "t": 172.0,
-     "what": "the thesis"
-    },
-    {
-     "t": 174.6,
-     "what": "Sam turns a cup slowly; neither speaks yet"
-    },
-    {
-     "t": 176.6,
-     "what": "the phone screen goes dark on its own"
+     "what": "the thesis on black"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 168.4,
+     "t": 166.5,
      "what": "the notification"
+    },
+    {
+     "t": 170.7,
+     "what": "the cut to black"
     }
    ],
    "cues": [
     {
-     "id": "tick_168_4",
-     "t": 168.4,
+     "id": "tick_166_5",
+     "t": 166.5,
      "sfx": "tick",
      "gain": 0.6
+    },
+    {
+     "id": "breath_170_5",
+     "t": 170.5,
+     "sfx": "breath",
+     "gain": 0.35
     }
    ],
    "captions": [],
@@ -2264,34 +2274,40 @@
     "room_tone"
    ],
    "props": [
-    "phone",
-    "cups",
-    "table"
+    "counter",
+    "phone"
    ],
    "layers": [
     "the room (1.0)"
    ],
    "shots": [
     {
-     "start": 166.0,
+     "start": 164.5,
      "size": "medium",
      "angle": "two-shot, side on",
      "move": "push-in 3%",
-     "note": "the two of them, the table"
+     "note": "the counter between them"
     },
     {
-     "start": 168.2,
+     "start": 167.3,
      "size": "insert",
-     "angle": "the table",
+     "angle": "the counter",
      "move": "hold",
-     "note": "the phone lights up beside his cup; his hand stays"
+     "note": "his hands flat; the glow at his pocket"
     },
     {
-     "start": 170.8,
+     "start": 169.1,
+     "size": "close",
+     "angle": "over his shoulder",
+     "move": "push-in 2%",
+     "note": "Sam's face, unreadable"
+    },
+    {
+     "start": 170.7,
      "size": "wide",
-     "angle": "inside, eye level",
-     "move": "pull-out 6%",
-     "note": "the two of them in the gold cafe, the phone still lit"
+     "angle": "black card",
+     "move": "hold",
+     "note": "black; the thesis"
     }
    ],
    "hud": {
