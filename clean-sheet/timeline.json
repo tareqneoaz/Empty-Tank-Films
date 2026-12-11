@@ -1404,9 +1404,9 @@
     {
      "start": 97.0,
      "size": "close",
-     "angle": "the Assembler's hands at the binding press",
+     "angle": "the Assembler's hands at the binding press, top down",
      "move": "push-in 3%",
-     "note": "edition #1 bound; the Starter's bird visible in an open copy; the stack"
+     "note": "STOP C fixes 1-2: hands only; the open copy shows the printed grid, her bird in her square, a gap where his square was; the stack"
     }
    ],
    "hud": {
@@ -1506,6 +1506,13 @@
      "angle": "the worktable, edition #1 stacked",
      "move": "push-in 6%",
      "note": "he arrives; the closed square; he stops; the room goes quieter"
+    },
+    {
+     "start": 110.0,
+     "size": "close",
+     "angle": "his face, the CLOSED square behind him",
+     "move": "push-in 3%",
+     "note": "STOP C fix 1: hold on his face: the deadline has passed without him"
     }
    ],
    "hud": {
@@ -2370,12 +2377,12 @@
    ],
    "hud": {
     "label": "LINES KEPT",
-    "value": "0",
+    "value": "37",
     "day": "DAY 5",
     "steps": [
      {
       "t": 173.0,
-      "value": "1"
+      "value": "38"
      }
     ]
    },

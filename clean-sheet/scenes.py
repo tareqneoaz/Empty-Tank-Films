@@ -97,6 +97,18 @@ class Tomorrow(_om.Double):
         c.drawPath(sm, P(C.DEMON_GLOW, a, stroke=r * 0.07))
 
 
+def bun(c, fig, p, t):
+    """The Imperfect Starter's hair bun: dark, at the back of her head (STOP C fix 2: who is who)."""
+    k = fig.skeleton(p, t)
+    hx, hy = k["head"]
+    r = C.HEAD_R * k["s"]
+    bx, by = hx - k["f"] * r * 0.7, hy - r * 0.75
+    c.drawCircle(bx, by, r * 0.42, P(C.LINE_HAIR))
+    c.drawCircle(bx, by, r * 0.42, P(C.STICK_CONTOUR, stroke=2.5))
+    c.drawArc(R(hx - r * 1.02, hy - r * 1.02, r * 2.04, r * 2.04), 190 if k["f"] > 0 else 250, 100, False,
+              P(C.LINE_HAIR, stroke=r * 0.22))
+
+
 HERO = Tee("hero", C.FMM_TEE)
 STARTER = Tee("imperfect-starter", C.AIF_JOSS)
 ASSEMBLER = Tee("zine-assembler", C.LINE_COAT, apron=True)
@@ -304,9 +316,12 @@ def flyer(c, x, y, s=1.0, a=1.0, names=False, closed=False):
 
 
 def notebook(c, x, y, w=300, h=220, open_=0.0, diagrams=0, a=1.0):
-    if open_ < 0.5:
-        lined(c, R(x, y, w, h), r=8, fill=C.LINE_PROP_DARK, a=a)
-        c.drawRect(R(x + 12, y, 14, h), P(C.LINE_CLOTH, a))                    # the band
+    if open_ < 0.5:                                                         # closed: pages showing, a label, an elastic
+        c.drawRect(R(x + 6, y + 6, w, h), P(C.LINE_PAPER, 0.8 * a))
+        lined(c, R(x, y, w, h), r=8, fill=C.LINE_CLOTH, a=a)
+        c.drawRect(R(x, y, w * 0.08, h), P(C.LINE_PROP_DARK, a))              # the spine
+        lined(c, R(x + w * 0.3, y + h * 0.18, w * 0.5, h * 0.2), r=4, fill=C.LINE_PAPER, a=a)   # the label
+        c.drawLine(x + w * 0.85, y - 4, x + w * 0.85, y + h + 4, P(C.STICK_CONTOUR, a, stroke=w * 0.03))  # the elastic
         return
     for k in (0, 1):
         paper(c, x + k * w / 2, y, w / 2, h, a)
@@ -352,24 +367,40 @@ def hand_top(c, x, y, a=1.0, ang=200):
 
 
 def ghost_hand_top(c, x, y, a=1.0, ang=-20):
+    """Tomorrow-Me's hand from above: his black arm and sleeve, a flat palm and four fingers pressing (not a beam)."""
     r = math.radians(ang)
-    glow = skia.Paint(AntiAlias=True, Color4f=world.col(C.DEMON_GLOW, 0.8 * a), StrokeWidth=34,
-                      Style=skia.Paint.kStroke_Style, ImageFilter=skia.ImageFilters.Blur(10, 10))
-    sx, sy = x + 900 * math.cos(r), y + 900 * math.sin(r)
+    ux, uy = math.cos(r), math.sin(r)                      # towards his shoulder
+    nx, ny = -uy, ux
+    sx, sy = x + 900 * ux, y + 900 * uy
+    glow = skia.Paint(AntiAlias=True, Color4f=world.col(C.DEMON_GLOW, 0.7 * a), StrokeWidth=40,
+                      Style=skia.Paint.kStroke_Style, ImageFilter=skia.ImageFilters.Blur(12, 12))
     c.drawLine(x, y, sx, sy, glow)
-    c.drawLine(x, y, sx, sy, P(C.FMM_GHOST, a, stroke=22))
-    c.drawCircle(x, y, 26, P(C.FMM_GHOST, a))
-    c.drawCircle(x, y, 26, P(C.DEMON_GLOW, a, stroke=3))
+    c.drawLine(x + 90 * ux, y + 90 * uy, sx, sy, P(C.FMM_GHOST, a, stroke=46))       # the sleeve
+    c.drawLine(x, y, x + 120 * ux, y + 120 * uy, P(C.FMM_GHOST, a, stroke=26))      # the wrist
+    palm = skia.Path()
+    palm.addOval(R(x - 38, y - 30, 76, 60))
+    c.drawPath(palm, P(C.FMM_GHOST, a))
+    for k in (-1.5, -0.5, 0.5, 1.5):                                                  # four fingers, away from him
+        bx, by = x - 28 * ux + 14 * k * nx, y - 28 * uy + 14 * k * ny
+        c.drawLine(bx, by, bx - 46 * ux, by - 46 * uy, P(C.FMM_GHOST, a, stroke=13))
+        c.drawLine(bx, by, bx - 46 * ux, by - 46 * uy, P(C.DEMON_GLOW, 0.9 * a, stroke=2))
+    c.drawOval(R(x - 38, y - 30, 76, 60), P(C.DEMON_GLOW, a, stroke=3))
 
 
-def table_top(f, warm=False, col=C.LINE_FILL):
-    """The insert background: a desk surface under a lamp."""
+def table_top(f, warm=False, col=C.LINE_FILL, edge=False):
+    """The insert background: a desk surface under a lamp; edge = the desk's front edge along the bottom."""
     c = f.c
     c.drawColor(world.col(C.LINE_BG))
     c.drawRect(R(-400, -300, 2700, 1700), P(col))
     for k in range(-4, 40):
         c.drawLine(-400, k * 64, 2300, k * 64 + 30, P(C.LINE_GRIME, 0.25, stroke=1.5))        # the wood grain
     pool_of_light(c, (960, 520), 900, C.LINE_WARM if warm else C.LINE_LIGHT_GREY, 0.18)
+    if edge:
+        c.drawRect(R(-400, EDGE_Y, 2700, 400), P(C.LINE_BG))
+        c.drawLine(-400, EDGE_Y, 2300, EDGE_Y, P(C.LINE_INK, stroke=4))
+
+
+EDGE_Y = 940
 
 
 def pool_of_light(c, centre, radius, col, a):
@@ -523,24 +554,23 @@ def s3(f):
     t = f.time()
     if i == 0:
         f.cam = Cam(cx=960, cy=540, zoom=1.0)
-        table_top(f, warm=True)
+        table_top(f, warm=True, edge=True)
         c = f.c
         k = 0 if t < ev(f, "the paper squared") else (1 if t < ev(f, "the pencil sharpened") else 2)
         t0 = [ev(f, "the crooked notebook"), ev(f, "the paper squared"), ev(f, "the pencil sharpened")][k]
         uu = win(t, t0 + 0.2, t0 + 1.6)
-        if k == 0:
-            notebook(c, 760, 330, 420, 300, a=1.0) if uu >= 1 else None
-            if uu < 1:
-                c.save()
-                c.translate(970, 480)
-                c.rotate(-14 * (1 - uu))
-                notebook(c, -210, -150, 420, 300)
-                c.restore()
-            hand_top(c, 1180, 480, ang=-10)
-        elif k == 1:
-            paper(c, 620, 200, 640, 640, tilt=-6 * (1 - uu))
-            hand_top(c, 1260 - 10 * uu, 520, ang=-10)
-            hand_top(c, 620 + 10 * uu, 520, ang=190)
+        if k == 0:                                                     # crooked -> square to the desk edge
+            c.save()
+            c.translate(960, EDGE_Y - 40 - 200)
+            c.rotate(-18 * (1 - uu))
+            notebook(c, -280, -200, 560, 400)
+            c.restore()
+            hand_top(c, 1240 - 20 * (1 - uu), 560 - 90 * (1 - uu), ang=-10)
+        elif k == 1:                                                   # the sheet squared to the desk edge
+            paper(c, 640, EDGE_Y - 40 - 640, 640, 640, tilt=-12 * (1 - uu))
+            c.drawLine(640, EDGE_Y - 34, 1280, EDGE_Y - 34, P(C.LINE_LIGHT_GREY, 0.5 * uu, stroke=2))
+            hand_top(c, 1280, 560, ang=-10)
+            hand_top(c, 640, 560, ang=190)
         else:
             paper(c, 520, 180, 640, 640)
             spin = (t - t0) * 400
@@ -653,6 +683,7 @@ def s5(f):
             stroke = 30 * math.sin(t * 3) if t < ev(f, "she corrects") or t > ev(f, "and keeps going") else 0
             p = sit_pose(1150, t, BUSY, lean=0.3)
             f.character(STARTER, p, touch={"hand_near": (1270 + stroke, TABLE[1] - 8)})
+            bun(f.c, STARTER, p, t)
         return
     f.cam = Cam(cx=960, cy=540, zoom=1.0 * (1 + 0.03 * ease_in_out(u)))
     table_top(f)
@@ -814,9 +845,10 @@ def assembler_at_press(f, t, work=0.0):
                 touch={"hand_far": (PRESS_X + 80, WT[1] - 190 + 30 * down)})
 
 
-def ghost_seat(f, t, expr_dim=0.0, hand=None, lean=0.2):
-    chair(f, GHOST_SEAT, facing=-1, name="his chair")
-    p = sit_pose(GHOST_SEAT, t, NEUTRAL, facing=-1, lean=lean, look=(-1, 0.6))
+def ghost_seat(f, t, expr_dim=0.0, hand=None, lean=0.2, back=0.0):
+    x = GHOST_SEAT + 160 * back                                   # STOP C fix 5: he slides his chair away
+    chair(f, x, facing=-1, name="his chair")
+    p = sit_pose(x, t, NEUTRAL, facing=-1, lean=lean, look=(-1, 0.6))
     ghost(f, p, t, dim=expr_dim, touch={"hand_near": hand} if hand else None)
     return p
 
@@ -907,7 +939,7 @@ def s9(f):
 
 def calendar(c, x, y, s, day_k, crossed=0.0, circled=True):
     paper(c, x, y, 420 * s, 520 * s, col=C.LINE_CARD)
-    world.text(c, f"DAY {day_k}", x + 210 * s, y + 300 * s, int(160 * s), h=C.STICK_CONTOUR, align="center")
+    world.text(c, f"DAY {day_k}", x + 210 * s, y + 296 * s, int(112 * s), h=C.STICK_CONTOUR, align="center")
     if circled and day_k == 3:
         c.drawOval(R(x + 40 * s, y + 140 * s, 340 * s, 220 * s), P(C.LINE_HAND_INK, stroke=8 * s))
     if crossed > 0:
@@ -925,12 +957,7 @@ def s10(f):
     pool_of_light(f.c, (960, 520), 900, C.LINE_LIGHT_GREY, 0.18)
     cross = ev(f, "DAY 3 circled")
     turn = ev(f, "the page turns")
-    if t < cross - 0.6:
-        day = 2
-    elif t < turn:
-        day = 3
-    else:
-        day = 4
+    day = 3 if t < turn else 4                                         # STOP C fix 1: DAY 3 from the first frame
     flip = win(t, turn, turn + 0.4)
     calendar(f.c, 750, 230, 1.0, day, crossed=win(t, cross, cross + 0.6) if day == 3 else 0.0)
     if 0 < flip < 1:
@@ -939,42 +966,88 @@ def s10(f):
         flyer(f.c, 1260, 340, 0.55)
 
 
+def printed_page(c, x, y, s=1.0, a=1.0):
+    """Edition #1's printed grid: eight squares filled, her bird in hers, and a gap where his square was."""
+    w, h = 420 * s, 520 * s
+    paper(c, x, y, w, h, a, col=C.LINE_CARD)
+    world.text(c, "ZINE #1", x + w / 2, y + 58 * s, int(40 * s), h=C.STICK_CONTOUR, a=a, align="center")
+    cell = 110 * s
+    gx, gy = x + (w - 3 * cell - 20 * s) / 2, y + 100 * s
+    for r in range(3):
+        for k in range(3):
+            cx, cy = gx + k * (cell + 10 * s), gy + r * (cell + 10 * s)
+            if (r, k) == (1, 1):                                          # his square: not there
+                continue
+            c.drawRect(R(cx, cy, cell, cell), P(C.STICK_CONTOUR, a, stroke=2.5 * s))
+            if (r, k) == (0, 2):                                          # her bird, printed
+                bird(c, cx + cell / 2, cy + cell / 2 - 8 * s, 0.26 * s, a, rough=True, width=5)
+            elif (r * 3 + k) % 2 == 0:
+                c.drawCircle(cx + cell / 2, cy + cell / 2, cell * 0.25, P(C.LINE_HAND_INK, a, stroke=3 * s))
+            else:
+                c.drawLine(cx + 18 * s, cy + cell - 22 * s, cx + cell - 18 * s, cy + 24 * s,
+                           P(C.LINE_HAND_INK, a, stroke=3 * s))
+
+
 def s11(f):
-    """The Assembler binds edition #1; the Starter's bird in an open copy; it closes; the stack."""
+    """Top down, hands only: the Assembler binds edition #1; an open copy shows the grid, her bird, his gap; the stack."""
     i, ts, u = shot(f)
     t = f.time()
-    scam(f, i, u, PRESS_X - 120, 500, 2.0)
-    with f.layer(1.0):
-        worktable(f, starter=False)
-        c = f.c
-        open_t, close_t = ev(f, "the Starter's bird"), ev(f, "the copy closes")
-        stack = int(win(t, ev(f, "the stack forms") - 1, ev(f, "the stack forms") + 0.6) * 8)
-        for k in range(stack):
-            lined(c, R(PRESS_X - 360, WT[1] - 10 - k * 10, 160, 10), r=2, fill=C.LINE_CARD)
-        if open_t <= t < close_t + 0.5:                                   # an open copy held up: her bird inside
-            sh = 1 - win(t, close_t, close_t + 0.5)
-            paper(c, PRESS_X - 330, 260, 200 * sh, 220, col=C.LINE_CARD)
-            paper(c, PRESS_X - 130 - 200 * (1 - sh), 260, 200 * sh + 1, 220, col=C.LINE_CARD)
-            if sh > 0.6:
-                bird(c, PRESS_X - 230, 370, 0.4, rough=True)
-                world.text(c, "#1", PRESS_X - 300, 300, 34, h=C.STICK_CONTOUR)
-        assembler_at_press(f, t, work=1.0 if t < open_t else 0.2)
-        if t > ev(f, "the stack forms"):
-            world.text(c, "EDITION #1", PRESS_X - 280, WT[1] - 120, 34, align="center")
+    f.cam = Cam(cx=960, cy=540, zoom=1.0 * (1 + 0.03 * ease_in_out(u)))
+    table_top(f, col=C.LINE_PROP)
+    c = f.c
+    open_t, close_t, stack_t = ev(f, "the Starter's bird"), ev(f, "the copy closes"), ev(f, "the stack forms")
+    n = int(win(t, 0.0, stack_t + 0.6) * 9)
+    for k in range(n):                                                    # the stack, bound copies
+        lined(c, R(1380 + k * 3, 700 - k * 14, 380, 260), r=4, fill=C.LINE_CARD)
+        world.text(c, "#1", 1400 + k * 3 + 190, 700 - k * 14 + 150, 60, h=C.STICK_CONTOUR, align="center")
+    if t < open_t:                                                        # the press coming down on a copy
+        lined(c, R(520, 260, 560, 600), r=6, fill=C.LINE_CARD)
+        down = abs(math.sin(t * 2.2))
+        lined(c, R(500, 200 + 60 * down, 600, 60), r=6, fill=C.LINE_PROP_DARK)
+        apron_hand(c, 1120, 230 + 60 * down, ang=-15)
+        apron_hand(c, 480, 230 + 60 * down, ang=195)
+    else:
+        sh = 1 - win(t, close_t, close_t + 0.6)                           # the open copy: two pages, then shut
+        if sh > 0.05:
+            printed_page(c, 560, 220, 1.05)
+            lined(c, R(560 - 440 * sh, 220, 440 * sh, 546), r=4, fill=C.LINE_CARD)
+            if sh > 0.9 and t > open_t + 0.8:                             # his square, missing: looked at
+                pool_of_light(c, (560 + 220, 220 + 105 + 175), 140, C.LINE_LIGHT_GREY, 0.25)
+        else:
+            lined(c, R(560, 220, 440, 546), r=4, fill=C.LINE_CARD)
+            world.text(c, "#1", 780, 520, 80, h=C.STICK_CONTOUR, align="center")
+        apron_hand(c, 560 - 440 * sh, 500, ang=190)
+        apron_hand(c, 1010, 500, ang=-10)
+
+
+def apron_hand(c, x, y, ang=0):
+    """The Assembler's hand from above: a rose-brown sleeve (her top), so it is never his."""
+    r = math.radians(ang)
+    sx, sy = x + 900 * math.cos(r), y + 900 * math.sin(r)
+    c.drawLine(x, y, sx, sy, P(C.STICK_CONTOUR, stroke=30))
+    c.drawLine(x, y, sx, sy, P(C.STICK_CREAM, stroke=22))
+    mx, my = x + 120 * math.cos(r), y + 120 * math.sin(r)
+    c.drawLine(mx, my, sx, sy, P(C.LINE_COAT, stroke=40))
+    c.drawCircle(x, y, 26, P(C.STICK_CREAM))
+    c.drawCircle(x, y, 26, P(C.STICK_CONTOUR, stroke=3))
 
 
 def s12(f):
     """Day 4: he arrives with a bag of preparation, sees edition #1 and the square CLOSED; he stops."""
     i, ts, u = shot(f)
     t = f.time()
-    scam(f, i, u, 960, 470, 1.0)
+    if i == 0:
+        scam(f, i, u, 960, 470, 1.0)
+    else:
+        scam(f, i, u, 600, 400, 2.1)                                     # his face, the CLOSED square behind him
     with f.layer(1.0):
         worktable(f, light=0.85)
         noticeboard_small(f.c, closed=t > ev(f, "the contribution space"))
         c = f.c
-        for k in range(8):
-            lined(c, R(1000, WT[1] - 10 - k * 10, 180, 10), r=2, fill=C.LINE_CARD)
-        world.text(c, "EDITION #1", 1090, WT[1] - 100, 30, align="center")
+        if i == 0:                                                      # the stack reads in the wide; the close is his face
+            for k in range(8):
+                lined(c, R(1000, WT[1] - 10 - k * 10, 180, 10), r=2, fill=C.LINE_CARD)
+            world.text(c, "EDITION #1", 1090, WT[1] - 100, 30, align="center")
         stop = ev(f, "he stops")
         x = 120 + 520 * win(t, 0.0, stop)
         walking = 1.0 if t < stop else 0.0
@@ -1003,11 +1076,22 @@ def s13(f):
         f.cam = Cam(cx=960, cy=540, zoom=1.0 * (1 + 0.03 * ease_in_out(u)))
         table_top(f, col=C.LINE_PROP_DARK)
         c = f.c
-        lined(c, R(620, 280, 680, 520), r=40, fill=C.LINE_CLOTH)              # the open bag
-        c.drawRoundRect(R(660, 320, 600, 440), 30, 30, P(C.LINE_BG))
+        lined(c, R(600, 300, 720, 520), r=60, fill=C.LINE_CLOTH)              # the open bag, from above
+        for side in (-1, 1):                                                  # its two handles
+            c.drawArc(R(860 + side * 120 - 70, 200, 140, 180), 180, 180, False, P(C.LINE_CLOTH, stroke=16))
+        c.drawOval(R(660, 380, 600, 360), P(C.LINE_BG))                       # the mouth, open
+        for k in range(24):                                                   # the zip's teeth round it
+            a = 2 * math.pi * k / 24
+            zx, zy = 960 + 312 * math.cos(a), 560 + 192 * math.sin(a)
+            c.drawLine(zx - 5, zy, zx + 5, zy, P(C.LINE_LIGHT_GREY, 0.8, stroke=3))
+        lined(c, R(960 + 300, 540, 30, 60), r=6, fill=C.LINE_LIGHT_GREY)      # the zip pull
         n_nb = int(win(t, ev(f, "notebooks come out") - 0.4, found - 0.4) * 5)
-        for k in range(n_nb):
-            notebook(c, 60 + (k % 2) * 260, 120 + k * 150, 220, 130)
+        for k in range(n_nb):                                                 # notebooks piled beside the bag
+            c.save()
+            c.translate(330 - (k % 2) * 40, 260 + k * 120)
+            c.rotate(-12 + 9 * k)
+            notebook(c, -140, -90, 280, 180)
+            c.restore()
         n_c = int(win(t, ev(f, "reference cards"), found) * 10)
         for k in range(n_c):
             card(c, 1360 + (k % 2) * 180, 60 + (k // 2) * 160, tilt=(k * 13) % 20 - 10)
@@ -1154,7 +1238,9 @@ def s16(f):
         c = f.c
         side_sheet(c, WT_SEAT + 60, WT[1], 220)
         dim = win(t, ev(f, "Tomorrow-Me's glow dims"), ev(f, "Tomorrow-Me's glow dims") + 1.2)
-        ghost_seat(f, t, expr_dim=dim, lean=0.05)
+        f.c.saveLayer(paint=skia.Paint(Alphaf=1 - 0.5 * dim))         # fades to half, slides back, the smirk flat
+        ghost_seat(f, t, expr_dim=dim, lean=0.05 - 0.1 * dim, back=dim)
+        f.c.restore()
         lift = win(t, ev(f, "the pencil lifts"), ev(f, "the pencil lifts") + 0.5)
         hand = (WT_SEAT + 150, WT[1] - 8 - 50 * lift)
         pencil(c, hand[0] - 6, hand[1] + 30, ang=-70, L=60) if lift > 0 else None

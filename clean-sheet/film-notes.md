@@ -2,7 +2,7 @@
 
 Folder made 2026-12-11 from the director's seed (seed.md, verbatim: a timed 190 s storyboard). No _template/ in the
 repo: built like useful/. Working title CLEAN SHEET (the thing Tomorrow-Me keeps offering him); the director names it.
-Status: STOP B answered 2026-12-11: fixes 2, 4, 5 applied, defaults kept. Step 4 done (blocking, animatic, qa 0 FAIL); waiting at STOP C.
+Status: STOP C answered 2026-12-11: all five panel fixes applied, animatic-locked. Next: step 5, batch 1 (0-30 s).
 
 ## STOP A: three directions (2026-12-11)
 Seed vs channel rules (need a decision):
@@ -110,3 +110,14 @@ his line "start fresh tomorrow." (s2, s9), cut to "start fresh." at the turn (s1
   visibly lose; the 37 -> 0 reset on Day 5 reads as a relapse.
 - Muted retelling: "...the first edition goes out (without him?), and for the second he finally keeps his bad lines
   and finishes." The "(without him?)" is the hole.
+
+## STOP C answer (2026-12-11): apply all five panel fixes
+- (1) Missed deadline: calendar now shows DAY 3 then DAY 4 (bug fixed); s11 is a top-down insert of the printed
+  page with a gap where his square was; s12 adds a close on his face with the CLOSED square behind him.
+- (2) Who is who: the Starter has a bun; the Assembler is seen only as apron hands at the press (s11).
+- (3) Inserts: the 0:17 notebook squared to the desk edge, the 0:21 paper squared, the bag drawn from above with
+  zip and handles; the ghost's arm ends in a real hand (palm + fingers, black sleeve).
+- (4) The Day 5 reset: the counter no longer drops 37 -> 0; it carries on 37 -> 38 at 173 s.
+- (5) Tomorrow-Me visibly loses: in s16 his chair slides back 160 px and he fades to half strength.
+- Not changed: the 0:47-1:03 stall and teaching LINES KEPT earlier (panel note 4) stay as weak spots for batch 2.
+- qa --animatic 0 FAIL; qa --scenes s1-s19 0 FAIL; preview re-rendered; sheets in qa/animatic/.

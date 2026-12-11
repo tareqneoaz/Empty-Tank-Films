@@ -231,8 +231,9 @@ scenes = [
       captions=[(103.0, 3.0, "Day 4. Edition #1 is out.")],
       music="tired", role="pain", props=["binding press", "edition #1"],
       counter=hud("DAY 4"), seed_shots="5.2",
-      shots=[sh(97.0, "close", "the Assembler's hands at the binding press", "push-in 3%",
-                "edition #1 bound; the Starter's bird visible in an open copy; the stack")]),
+      shots=[sh(97.0, "close", "the Assembler's hands at the binding press, top down", "push-in 3%",
+                "STOP C fixes 1-2: hands only; the open copy shows the printed grid, her bird in her square, a gap "
+                "where his square was; the stack")]),
     S("s12", 106.0, 113.0, 2, "worktable", "the worktable, edition #1 stacked",
       "Day 4: he arrives with a bag full of preparation, sees the finished copies and the contribution space, now "
       "closed. He stops.",
@@ -245,7 +246,9 @@ scenes = [
       music="tired", role="pain", props=["edition #1", "his bag", "noticeboard"],
       counter=hud("DAY 4"), seed_shots="5.3",
       shots=[sh(106.0, "wide", "the worktable, edition #1 stacked", "push-in 6%",
-                "he arrives; the closed square; he stops; the room goes quieter")]),
+                "he arrives; the closed square; he stops; the room goes quieter"),
+             sh(110.0, "close", "his face, the CLOSED square behind him", "push-in 3%",
+                "STOP C fix 1: hold on his face: the deadline has passed without him")]),
     S("s13", 113.0, 124.0, 2, "worktable", "the worktable, his bag",
       "Overhead: he opens his bag. Notebooks and reference cards come out, more and more; at the bottom, the original "
       "scrap sketch. Hold. His face. The Zine Assembler sets a blank sheet marked #2 beside his seat (STOP B fix 4: the "
@@ -347,7 +350,7 @@ scenes = [
        cue(175.0, "pencil", 0.7), cue(179.4, "pencil", 0.4)],
       captions=[(165.4, 2.6, "Day 5. 6:12 a.m.")],
       music="warm", role="payoff", props=["desk", "scrap sketch", "fresh sheet", "pencil", "window"],
-      ambience=["birdsong", "room_tone"], counter=hud("DAY 5", "0", steps=[(173.0, dict(value="1"))]),
+      ambience=["birdsong", "room_tone"], counter=hud("DAY 5", "37", steps=[(173.0, dict(value="38"))]),   # STOP C fix 4: the count carries on
       seed_shots="8.1-8.4",
       shots=[sh(165.0, "wide", "the bedroom desk at sunrise", "push-in 3%", "the imperfect desk; no montage"),
              sh(169.0, "close", "his hand, a fresh sheet", "push-in 3%", "the pencil hovers; the faint reflection"),
