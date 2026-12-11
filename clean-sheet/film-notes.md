@@ -59,7 +59,7 @@ his line "start fresh tomorrow." (s2, s9), cut to "start fresh." at the turn (s1
   felt safer than starting badly."
 - Colour script: cool lamp-at-night s1-s3 (4); grey daylight studio 5 -> nook 3 -> worktable 4 -> Day 4 3 ->
   bag 2 (darkest = lowest); neutral lamp 4-6 after the turn; gold sunrise only s19-s20 (Act IV).
-- Packaging: publish/packaging.md (trio E1r / A2 / D2; thumbnails F1 START OVER main, F2 0 DRAWN, F4 ERASE IT?).
+- Packaging: publish/packaging.md (trio E1r / A2 / D2; thumbnails F1 START FRESH main, F2 0 DRAWN, F4 ERASE IT?).
 - qa --animatic (plan checks): 0 FAIL. Emotion curve: qa/emotion_curve.png.
 - New foley for step 4: eraser, eraser_slide, sharpener, page_turn, card_slide, zipper, binding_press, book_close,
   notebook_tap, pencil_down, hum, slipper (check which exist; make the rest with tools/make_foley.py).
@@ -68,3 +68,21 @@ his line "start fresh tomorrow." (s2, s9), cut to "start fresh." at the turn (s1
 1. 48-93 s: 45 s at intensity 3 in two studio places, preparing. The flattest stretch; a phone viewer leaves here.
 2. 93-97 s: the whole deadline rides on a 4 s calendar insert + one caption. Miss it and Day 4 does not land.
 3. 151-175 s: three payoff scenes in a row after the peak (finish, folder, cabinet) at 5-6; the ending is long.
+
+## Pre-mortem (fresh subagent, timeline.json + packaging.md only), 2026-12-11
+1. Packaging speaks only to artists; D2 promises an explainer the film is not; A2 (54) truncates on phones.
+   Fix: swap D2 for a universal "getting ready instead of starting" title, 50 or fewer characters; E1r leads.
+2. 30-39 s: s4 re-shows the flyer and the square from 1.6 s, right after the title. Fix: open on the other names
+   pencilled into the other squares.
+3. 48-93 s: the same beat five times; the villain line at 86.6 repeats 12.8 word for word. Fix: merge s6+s7
+   (~10 s); give s9 a new, worse line.
+4. 113-159 s: no goal on screen after the square closes; "Edition #2. Open." comes only after the climax.
+   Fix: the Assembler's blank sheet at 121.6 s carries a visible "#2".
+5. 159-175 s: 16 s of walking and filing after the peak; viewers leave before the comment question.
+   Fix: merge s17+s18 into about 6 s.
+- First phone boredom: about 19 s (the second of three slow tidy inserts). Muted risks: the sketch is never seen
+  going into the bag (57 s); a crossed-off DAY 3 reads "done" (94 s); CLOSED must be a readable word (108.6 s);
+  "pushes it closer" at 147.4 s could read as the sheet.
+- Packaging: F1 used the wrong words (fixed to START FRESH); F2's pile promises cards not seen until 58 s and
+  brushes the bag reveal; F4 is the climax image. No twist leak.
+- Must not cut: the eraser hold in s15 (141.6-146 s).

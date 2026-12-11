@@ -20,7 +20,7 @@ Search numbers: none. vidIQ has 0 credits until 27 December, so keyword research
 |---|---|---|---|---|---|
 | A1 | threat | 49 | He Prepared for Days and Never Drew a Single Line | 10 | 1, 10 (also untrue: he draws, at 75 s and at the end) |
 | A2 | threat | 54 | Getting Ready Is Stealing the Drawings You Never Start | 11 | 1 |
-| B1 | contrarian | 46 | More References Will Never Fix Your First Line | 11 | 12 (no reference cards until 48 s) |
+| B1 | contrarian | 46 | More References Will Never Fix Your First Line | 11 | 12 (no reference cards until 58 s) |
 | B2 | contrarian | 50 | Planning Your Art Is the Best Way to Never Make It | 10 | 2, 10 |
 | C1 | specificity | 49 | 4 Days, 30 Reference Cards and Not One Line Drawn | 8 | 2, 6, 10, 12 (and the "30" is invented) |
 | C2 | specificity | 38 | One Empty Square and 3 Days to Fill It | 11 | 10 (repaired: the seed draft said "4 Days", but it is due Day 3) |
@@ -50,7 +50,7 @@ Search numbers: none. vidIQ has 0 credits until 27 December, so keyword research
 
 | # | Framework | The picture | Words | Verdict |
 |---|---|---|---|---|
-| F1 | freeze-frame | Pencil 1 cm above the blank sheet; Tomorrow-Me's crimson hand slides a fresh sheet over it. | START OVER | **Keep, main** |
+| F1 | freeze-frame | Pencil 1 cm above the blank sheet; Tomorrow-Me's crimson hand slides a fresh sheet over it. | START FRESH | **Keep, main** (his own words) |
 | F2 | extreme scale | A tiny him under a towering wall of reference cards and notebooks; one blank sheet at his feet. | 0 DRAWN | **Keep** |
 | F3 | before/after | Empty square, then a printed edition without him. | — | **Kill:** shows the missed deadline (the twist). |
 | F4 | evidence close-up | His hand holds the eraser over one wobbly line, frozen. | ERASE IT? | **Keep** |
