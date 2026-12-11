@@ -2,7 +2,7 @@
 
 Folder made 2026-12-11 from the director's seed (seed.md, verbatim: a timed 190 s storyboard). No _template/ in the
 repo: built like useful/. Working title CLEAN SHEET (the thing Tomorrow-Me keeps offering him); the director names it.
-Status: STOP B answered 2026-12-11: fixes 2, 4, 5 applied, defaults kept. Next: step 4 (style frames + animatic).
+Status: STOP B answered 2026-12-11: fixes 2, 4, 5 applied, defaults kept. Step 4 done (blocking, animatic, qa 0 FAIL); waiting at STOP C.
 
 ## STOP A: three directions (2026-12-11)
 Seed vs channel rules (need a decision):
@@ -93,3 +93,20 @@ his line "start fresh tomorrow." (s2, s9), cut to "start fresh." at the turn (s1
 - Fix 5: s17+s18 merged into s17 (159-165 s). Act IV moves 10 s earlier: sunrise s18 165-180, end card s19
   180-186; thesis at 174 s. Film 186 s, 19 scenes. qa --animatic: 0 FAIL; peak at 75-81 %.
 - Not applied (director's call): fix 1 (titles), fix 3 (merge s6+s7, new s9 line).
+
+## Step 4: blocking + animatic (2026-12-11)
+- scenes.py (19 scenes, blocking), sound.py (D-minor music box; motif A-G-F-E, home on F# in Act IV), 12 new foley.
+- qa --animatic 0 FAIL; qa --scenes s1-s19 0 FAIL (after fixing reflection feet, two reaches, arms across faces,
+  and "start fresh." over white paper). Style frames: qa/animatic/frame_002, 144, 176.5. Preview: build/preview_film.mp4.
+
+## Panel (fresh subagent: 4 contact sheets + the words only)
+- Scroller leaves at 0:22: the 0:17 / 0:21 inserts don't read; 0:25-0:29 repeats the 0:12 desk shot.
+- Target viewer: "that's me" at 0:55-1:03 (the bird cards), 1:16-1:20 (one line, erased), 2:20-2:28. Lost at
+  1:33-1:50: can't tell he missed the deadline. Would comment ("40 practice sketches of one bird...").
+- Director's top 5: (1) 1:33-1:50 missed deadline doesn't read (calendar prop shows DAY 2 under the DAY 3 label:
+  confirmed bug; edition #1's bird muddies whose square shipped); (2) who is who: the Starter and Assembler share
+  the hero's build, the Assembler fills his framing at 1:37-1:45; (3) inserts unreadable at 0:17, 0:21, 1:54, 2:20
+  (the red arm reads as a laser); (4) LINES KEPT not taught until 1:16, and 0:47-1:03 stalls; (5) Tomorrow-Me doesn't
+  visibly lose; the 37 -> 0 reset on Day 5 reads as a relapse.
+- Muted retelling: "...the first edition goes out (without him?), and for the second he finally keeps his bad lines
+  and finishes." The "(without him?)" is the hole.
