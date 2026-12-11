@@ -1,14 +1,14 @@
 # Channel description and About (draft, 2026-12-11)
 
 Paste the About text into YouTube Studio > Customisation > Basic info > Description (limit 1,000 characters).
-The first line is what shows under the channel name and in search, so it carries the whole idea.
+No film is named in it (director, 2026-12-11). The first line is what shows under the channel name and in search, so it carries the whole idea.
 [CHANNEL NAME] and [EMAIL] are placeholders: the channel's name and contact are not in the repo.
 
 ## About (the channel description)
 
 Short animated films about the small ways we get in our own way.
 
-One more episode. Five more minutes. A message left on Seen. Fixing everyone's problems except your own.
+Hitting snooze again. Starting the next episode at 2 a.m. Staring at a message nobody has answered. Saying yes to everyone but yourself.
 
 Each film follows one man through one ordinary habit: the trap, the day he swears it's over, the relapse, and the quiet morning he finally gets out. Usually with Tomorrow-Me in the room, the smug version of him in crimson slippers who always says "later".
 
