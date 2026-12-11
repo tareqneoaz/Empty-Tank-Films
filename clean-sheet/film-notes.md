@@ -21,7 +21,7 @@ Weak spots in the seed: (a) 0:00-0:06 a still close-up of paper: no conflict in 
 4 s calendar insert (5.1); miss it and Day 4 does not land. (d) Biggest build yet: ~37 shots, 5 places,
 2 new characters, reflections in three kinds of glass.
 
-A FAITHFUL: the storyboard as written. Device: the scrap sketch (5/5/5/5/4). Line: "start fresh tomorrow."
+A FAITHFUL: the storyboard as written. Device: the scrap sketch (4/5/5/5/5). Line: "start fresh tomorrow."
 B SHARPER (recommended): same scenes, order and ending. Device: the eraser, worn down by every line he takes back
 (5/4/5/5/5). Hook at 0:00, three visible attempts, preparation trimmed 63 -> ~48 s, the deadline on screen
 all film. Line: "one more reference first."
