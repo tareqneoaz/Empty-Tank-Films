@@ -17,7 +17,7 @@
  "lie": "if I'm ready enough, the first line will come out right",
  "thesis_line": {
   "text": "Getting ready felt safer than starting badly.",
-  "t": 184.0,
+  "t": 174.0,
   "dur": 5.0,
   "y": 930
  },
@@ -26,7 +26,7 @@
   "type": "mirror",
   "note": "Opening: a pencil raised over a clean sheet, then put down. End: a pencil on a fresh sheet, and the first rough mark stays."
  },
- "total_seconds": 196.0,
+ "total_seconds": 186.0,
  "biggest_hit": 140.0,
  "attempts": [
   {
@@ -47,7 +47,7 @@
  ],
  "cast": {
   "hero": "TeeHero in the channel's blue tee (no curl: the LINE hero)",
-  "villain": "Tomorrow-Me (the Double): reflections in s2, s3, s7, s18, s19; in the room in s9, s14, s15, s16",
+  "villain": "Tomorrow-Me (the Double): reflections in s2, s3, s7, s17, s18; in the room in s9, s14, s15, s16",
   "starter": "the Imperfect Starter: a TeeHero in an olive tee, always drawing",
   "assembler": "the Zine Assembler: a TeeHero in a rose-brown apron, pages, press and folders"
  },
@@ -444,7 +444,7 @@
    "act": 2,
    "environment": "studio entrance",
    "location": "the shared studio's entrance: the noticeboard, day",
-   "beat": "Day 2. He comes into the shared studio; the noticeboard fills the frame. The flyer: the empty square among the sample drawings.",
+   "beat": "Day 2. He comes into the shared studio; the noticeboard fills the frame. On the flyer, other names are pencilled into the other squares; one is already filled with a drawing. (STOP B fix 2: no repeat of the empty square.)",
    "link": "therefore",
    "light_source": "grey daylight from the studio windows",
    "colour_temp": "neutral",
@@ -465,15 +465,15 @@
     },
     {
      "t": 34.0,
-     "what": "the flyer, close"
+     "what": "other names pencilled into the other squares"
     },
     {
      "t": 35.6,
-     "what": "the empty square among the samples"
+     "what": "one square already filled with a drawing"
     },
     {
      "t": 37.4,
-     "what": "other names pencilled in the other squares"
+     "what": "he looks down at his own sketchbook"
     }
    ],
    "audio_interrupts": [
@@ -543,7 +543,7 @@
      "size": "insert",
      "angle": "the flyer on the board",
      "move": "push-in 3%",
-     "note": "the empty square among the samples"
+     "note": "the rivals: names in the other squares, one already drawn; never the empty square again"
     }
    ],
    "hud": {
@@ -1523,7 +1523,7 @@
    "act": 2,
    "environment": "worktable",
    "location": "the worktable, his bag",
-   "beat": "Overhead: he opens his bag. Notebooks and reference cards come out, more and more; at the bottom, the original scrap sketch. Hold. His face. The Zine Assembler sets a blank sheet beside his seat. He sits.",
+   "beat": "Overhead: he opens his bag. Notebooks and reference cards come out, more and more; at the bottom, the original scrap sketch. Hold. His face. The Zine Assembler sets a blank sheet marked #2 beside his seat (STOP B fix 4: the climax has a target). He sits.",
    "link": "therefore",
    "light_source": "grey daylight, fading",
    "colour_temp": "cool",
@@ -1564,7 +1564,7 @@
     },
     {
      "t": 121.6,
-     "what": "the Assembler sets a blank sheet by his seat"
+     "what": "the Assembler sets a blank sheet marked #2 by his seat"
     },
     {
      "t": 123.0,
@@ -1656,7 +1656,7 @@
      "size": "close",
      "angle": "his face, then the seat beside him",
      "move": "push-in 3%",
-     "note": "the Assembler's blank sheet; he sits"
+     "note": "the Assembler's blank sheet, '#2' readable in its corner; he sits"
     }
    ],
    "hud": {
@@ -1681,7 +1681,7 @@
    "brightness": 4,
    "emotion": "unsteady",
    "emotion_intensity": 5,
-   "device_state": "the sketch beside the blank sheet: the model for the line",
+   "device_state": "the sketch beside the #2 sheet: the model for the line",
    "open_loop": "Will he erase it?",
    "closes_loop": "Will he use the old sketch?",
    "new_info_events": [
@@ -2096,52 +2096,66 @@
   {
    "id": "s17",
    "start": 159.0,
-   "end": 167.0,
+   "end": 165.0,
    "act": 3,
    "environment": "display",
-   "location": "the studio's community display area",
-   "beat": "Edition #1 stacked on the shelf; the #2 folder beside it. He comes in with the finished page and looks at edition one, then his page.",
+   "location": "the studio's community display area, the cabinet glass",
+   "beat": "Edition #1 stacked on the shelf; the #2 folder beside it. He puts the finished page in the #2 folder; the Zine Assembler makes room. Tomorrow-Me recedes into the cabinet's glass. (STOP B fix 5: s17 + s18 merged, 16 -> 6 s.)",
    "link": "therefore",
    "light_source": "the display's shelf light",
    "colour_temp": "neutral",
    "brightness": 5,
-   "emotion": "weighing it",
+   "emotion": "accepting",
    "emotion_intensity": 5,
-   "device_state": "the finished page in his hands",
-   "open_loop": "Where will the page go?",
-   "closes_loop": null,
+   "device_state": "the finished page into the #2 folder",
+   "open_loop": null,
+   "closes_loop": "Will he start the way she does?",
    "new_info_events": [
     {
      "t": 159.0,
-     "what": "edition #1 on the shelf; the #2 folder"
+     "what": "edition #1 on the shelf; the #2 folder; he comes in with the page"
     },
     {
-     "t": 163.0,
-     "what": "he comes in with the page"
+     "t": 161.0,
+     "what": "the page goes into #2"
     },
     {
-     "t": 164.6,
-     "what": "edition one, then his page"
+     "t": 162.4,
+     "what": "the Assembler makes room"
+    },
+    {
+     "t": 163.4,
+     "what": "the cabinet glass: Tomorrow-Me recedes"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 163.0,
-     "what": "footsteps"
+     "t": 161.0,
+     "what": "paper into the folder"
+    },
+    {
+     "t": 163.4,
+     "what": "the hum fades"
     }
    ],
    "cues": [
     {
-     "id": "footstep_163_0",
-     "t": 163.0,
+     "id": "footstep_159_6",
+     "t": 159.6,
      "sfx": "footstep",
      "gain": 0.5
     },
     {
-     "id": "paper_rustle_164_6",
-     "t": 164.6,
-     "sfx": "paper_rustle",
-     "gain": 0.4
+     "id": "paper_slap_161_0",
+     "t": 161.0,
+     "sfx": "paper_slap",
+     "gain": 0.6
+    },
+    {
+     "id": "hum_163_4",
+     "t": 163.4,
+     "sfx": "hum",
+     "gain": 0.2
     }
    ],
    "captions": [
@@ -2163,7 +2177,8 @@
    "props": [
     "edition #1",
     "#2 folder",
-    "finished illustration"
+    "finished illustration",
+    "display cabinet"
    ],
    "layers": [
     "the room (1.0)"
@@ -2174,124 +2189,21 @@
      "size": "wide",
      "angle": "the display area",
      "move": "drift",
-     "note": "#1 stack and #2 folder: two different, readable looks"
+     "note": "#1 stack and #2 folder; he comes in with the page"
     },
     {
-     "start": 163.0,
-     "size": "medium",
-     "angle": "him coming in with the page",
-     "move": "push-in 3%",
-     "note": "#1, then his page"
-    }
-   ],
-   "hud": {
-    "label": "LINES KEPT",
-    "value": "37",
-    "day": "DAY 4",
-    "steps": []
-   },
-   "seed_shots": "7.1-7.2"
-  },
-  {
-   "id": "s18",
-   "start": 167.0,
-   "end": 175.0,
-   "act": 3,
-   "environment": "display",
-   "location": "the display area, the cabinet glass",
-   "beat": "He puts the page in the #2 folder; the Zine Assembler makes room. Tomorrow-Me recedes into the display cabinet's glass. He steps back.",
-   "link": "therefore",
-   "light_source": "the display's shelf light",
-   "colour_temp": "neutral",
-   "brightness": 5,
-   "emotion": "accepting",
-   "emotion_intensity": 5,
-   "device_state": "the finished page into the #2 folder",
-   "open_loop": null,
-   "closes_loop": [
-    "Where will the page go?",
-    "Will he start the way she does?"
-   ],
-   "new_info_events": [
-    {
-     "t": 167.0,
-     "what": "the page goes into #2"
-    },
-    {
-     "t": 169.0,
-     "what": "the Assembler makes room"
-    },
-    {
-     "t": 171.0,
-     "what": "the cabinet glass: Tomorrow-Me recedes"
-    },
-    {
-     "t": 173.4,
-     "what": "he steps back"
-    }
-   ],
-   "audio_interrupts": [
-    {
-     "t": 167.0,
-     "what": "paper into the folder"
-    },
-    {
-     "t": 171.0,
-     "what": "the hum fades"
-    }
-   ],
-   "cues": [
-    {
-     "id": "paper_slap_167_0",
-     "t": 167.0,
-     "sfx": "paper_slap",
-     "gain": 0.6
-    },
-    {
-     "id": "hum_171_0",
-     "t": 171.0,
-     "sfx": "hum",
-     "gain": 0.2
-    },
-    {
-     "id": "footstep_173_4",
-     "t": 173.4,
-     "sfx": "footstep",
-     "gain": 0.4
-    }
-   ],
-   "captions": [],
-   "villain_lines": [],
-   "music_role": "open",
-   "retention_role": "payoff",
-   "share_moment": false,
-   "comment_moment": false,
-   "accent_allowed": [],
-   "ambience": [
-    "room_tone"
-   ],
-   "props": [
-    "#2 folder",
-    "finished illustration",
-    "display cabinet"
-   ],
-   "layers": [
-    "the room (1.0)"
-   ],
-   "shots": [
-    {
-     "start": 167.0,
+     "start": 161.0,
      "size": "close",
      "angle": "the #2 folder",
      "move": "push-in 3%",
      "note": "the page goes in, once; the Assembler makes room"
     },
     {
-     "start": 171.0,
+     "start": 163.4,
      "size": "medium",
      "angle": "the display cabinet glass",
      "move": "drift",
-     "note": "Tomorrow-Me recedes; he steps back"
+     "note": "Tomorrow-Me recedes"
     }
    ],
    "hud": {
@@ -2300,12 +2212,12 @@
     "day": "DAY 4",
     "steps": []
    },
-   "seed_shots": "7.3-7.4"
+   "seed_shots": "7.1-7.4"
   },
   {
-   "id": "s19",
-   "start": 175.0,
-   "end": 190.0,
+   "id": "s18",
+   "start": 165.0,
+   "end": 180.0,
    "act": 4,
    "environment": "bedroom",
    "location": "his bedroom desk, sunrise",
@@ -2321,87 +2233,87 @@
    "closes_loop": null,
    "new_info_events": [
     {
-     "t": 175.0,
+     "t": 165.0,
      "what": "his imperfect desk, the sketch pinned up"
     },
     {
-     "t": 177.4,
+     "t": 167.4,
      "what": "no preparation"
     },
     {
-     "t": 179.0,
+     "t": 169.0,
      "what": "a fresh sheet"
     },
     {
-     "t": 180.6,
+     "t": 170.6,
      "what": "the pencil hovers"
     },
     {
-     "t": 181.6,
+     "t": 171.6,
      "what": "Tomorrow-Me, faint in the window"
     },
     {
-     "t": 183.0,
+     "t": 173.0,
      "what": "the first rough mark"
     },
     {
-     "t": 184.6,
+     "t": 174.6,
      "what": "he keeps going"
     },
     {
-     "t": 187.0,
+     "t": 177.0,
      "what": "the pull-back: sunrise"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 179.0,
+     "t": 169.0,
      "what": "a fresh sheet"
     },
     {
-     "t": 183.0,
+     "t": 173.0,
      "what": "a clear pencil stroke"
     },
     {
-     "t": 189.4,
+     "t": 179.4,
      "what": "the last stroke into silence"
     }
    ],
    "cues": [
     {
-     "id": "paper_rustle_179_0",
-     "t": 179.0,
+     "id": "paper_rustle_169_0",
+     "t": 169.0,
      "sfx": "paper_rustle",
      "gain": 0.6
     },
     {
-     "id": "pencil_180_6",
-     "t": 180.6,
+     "id": "pencil_170_6",
+     "t": 170.6,
      "sfx": "pencil",
      "gain": 0.3
     },
     {
-     "id": "pencil_183_0",
-     "t": 183.0,
+     "id": "pencil_173_0",
+     "t": 173.0,
      "sfx": "pencil",
      "gain": 0.9
     },
     {
-     "id": "pencil_185_0",
-     "t": 185.0,
+     "id": "pencil_175_0",
+     "t": 175.0,
      "sfx": "pencil",
      "gain": 0.7
     },
     {
-     "id": "pencil_189_4",
-     "t": 189.4,
+     "id": "pencil_179_4",
+     "t": 179.4,
      "sfx": "pencil",
      "gain": 0.4
     }
    ],
    "captions": [
     {
-     "t": 175.4,
+     "t": 165.4,
      "dur": 2.6,
      "text": "Day 5. 6:12 a.m."
     }
@@ -2428,28 +2340,28 @@
    ],
    "shots": [
     {
-     "start": 175.0,
+     "start": 165.0,
      "size": "wide",
      "angle": "the bedroom desk at sunrise",
      "move": "push-in 3%",
      "note": "the imperfect desk; no montage"
     },
     {
-     "start": 179.0,
+     "start": 169.0,
      "size": "close",
      "angle": "his hand, a fresh sheet",
      "move": "push-in 3%",
      "note": "the pencil hovers; the faint reflection"
     },
     {
-     "start": 183.0,
+     "start": 173.0,
      "size": "insert",
      "angle": "the pencil on the paper",
      "move": "push-in 3%",
      "note": "the first rough mark; he keeps going"
     },
     {
-     "start": 187.0,
+     "start": 177.0,
      "size": "medium",
      "angle": "the room",
      "move": "pull-out 4%",
@@ -2462,7 +2374,7 @@
     "day": "DAY 5",
     "steps": [
      {
-      "t": 183.0,
+      "t": 173.0,
       "value": "1"
      }
     ]
@@ -2470,9 +2382,9 @@
    "seed_shots": "8.1-8.4"
   },
   {
-   "id": "s20",
-   "start": 190.0,
-   "end": 196.0,
+   "id": "s19",
+   "start": 180.0,
+   "end": 186.0,
    "act": 4,
    "environment": "endcard",
    "location": "end card: the desk, a fresh sheet",
@@ -2488,56 +2400,56 @@
    "closes_loop": null,
    "new_info_events": [
     {
-     "t": 190.0,
+     "t": 180.0,
      "what": "end card: a fresh sheet slides in"
     },
     {
-     "t": 190.6,
+     "t": 180.6,
      "what": "the question"
     },
     {
-     "t": 191.9,
+     "t": 181.9,
      "what": "tell us in the comments"
     },
     {
-     "t": 192.9,
+     "t": 182.9,
      "what": "the subscribe button"
     }
    ],
    "audio_interrupts": [
     {
-     "t": 190.5,
+     "t": 180.5,
      "what": "the sheet slides in"
     },
     {
-     "t": 192.9,
+     "t": 182.9,
      "what": "the button"
     }
    ],
    "cues": [
     {
-     "id": "paper_rustle_190_5",
-     "t": 190.5,
+     "id": "paper_rustle_180_5",
+     "t": 180.5,
      "sfx": "paper_rustle",
      "gain": 0.7
     },
     {
-     "id": "click_192_9",
-     "t": 192.9,
+     "id": "click_182_9",
+     "t": 182.9,
      "sfx": "click",
      "gain": 0.45
     }
    ],
    "captions": [
     {
-     "t": 190.6,
+     "t": 180.6,
      "dur": 5.2,
      "text": "What are you still getting ready to start?",
      "y": 420,
      "size": 84
     },
     {
-     "t": 191.9,
+     "t": 181.9,
      "dur": 3.9,
      "text": "Tell us in the comments.",
      "y": 580
@@ -2562,7 +2474,7 @@
    ],
    "shots": [
     {
-     "start": 190.0,
+     "start": 180.0,
      "size": "wide",
      "angle": "the desk, top down",
      "move": "slow push-in 3%",

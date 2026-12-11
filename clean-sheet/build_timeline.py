@@ -1,6 +1,7 @@
 """CLEAN SHEET: writes timeline.json from the plan (direction A, faithful, picked at STOP A 2026-12-11).
-The director's 190 s storyboard, shot times kept exactly, plus the channel's 6 s CTA end card (196 s).
-Its 8 scenes are split at the storyboard's own shot boundaries into 20 (the line gate needs 18+).
+The director's 190 s storyboard plus the channel's 6 s CTA end card; STOP B fixes 2, 4, 5 applied (2026-12-11):
+s17+s18 merged (16 -> 6 s), so Act IV starts at 165 s and the film runs 186 s.
+Its 8 scenes are split at the storyboard's own shot boundaries into 19 after the merge (the line gate needs 18+).
 Defaults taken at STOP A (no answer given; overridable at STOP B): no curl; the counter top-left (LINES KEPT) and the
 day bottom-right, no stat card (gate line waived); the end card; 9 captions, time and place only; Tomorrow-Me's glow dims as
 his "expression weakens"; his line "start fresh tomorrow."
@@ -57,7 +58,6 @@ Q_LEFT = "What is left for him?"
 Q_OLD = "Will he use the old sketch?"
 Q_ERASE = "Will he erase it?"
 Q_FINISH = "Will he finish?"
-Q_WHERE = "Where will the page go?"
 
 scenes = [
     # ================================================================ ACT I: the trap (seed scene 1, his bedroom)
@@ -115,19 +115,20 @@ scenes = [
                 "pencil down, notebook open; the blank sheet in front; the smile in the glass")]),
     # ================================================================ ACT II: the studio and the Day 4 relapse
     S("s4", 30.0, 39.0, 2, "studio entrance", "the shared studio's entrance: the noticeboard, day",
-      "Day 2. He comes into the shared studio; the noticeboard fills the frame. The flyer: the empty square among the "
-      "sample drawings.",
+      "Day 2. He comes into the shared studio; the noticeboard fills the frame. On the flyer, other names are pencilled "
+      "into the other squares; one is already filled with a drawing. (STOP B fix 2: no repeat of the empty square.)",
       "therefore", "grey daylight from the studio windows", "neutral", 5, "curious", 4,
       "the scrap sketch, folded into his sketchbook", Q_OTHERS, None,
-      [(30.0, "the studio door opens"), (31.4, "the noticeboard"), (34.0, "the flyer, close"),
-       (35.6, "the empty square among the samples"), (37.4, "other names pencilled in the other squares")],
+      [(30.0, "the studio door opens"), (31.4, "the noticeboard"), (34.0, "other names pencilled into the other squares"),
+       (35.6, "one square already filled with a drawing"), (37.4, "he looks down at his own sketchbook")],
       [(30.0, "the door"), (34.0, "the flyer rattles")],
       [cue(30.0, "door_creak", 0.6), cue(30.8, "footstep", 0.5), cue(34.0, "paper_rustle", 0.5)],
       captions=[(32.4, 2.6, "Day 2. The shared studio.")],
       music="beats", role="stakes", props=["noticeboard", "zine flyer", "sketchbook"],
       counter=hud("DAY 2"), seed_shots="2.1-2.2",
       shots=[sh(30.0, "wide", "the entrance and its noticeboard", "pan", "he enters; the board is big in frame"),
-             sh(34.0, "insert", "the flyer on the board", "push-in 3%", "the empty square among the samples")]),
+             sh(34.0, "insert", "the flyer on the board", "push-in 3%",
+                "the rivals: names in the other squares, one already drawn; never the empty square again")]),
     S("s5", 39.0, 48.0, 2, "studio entrance", "a table by the studio entrance",
       "At a table the Imperfect Starter draws a rough line, corrects it and keeps going. Over his shoulder, his "
       "meticulous sketchbook against her rough page. He closes it and heads for the reference nook.",
@@ -247,12 +248,13 @@ scenes = [
                 "he arrives; the closed square; he stops; the room goes quieter")]),
     S("s13", 113.0, 124.0, 2, "worktable", "the worktable, his bag",
       "Overhead: he opens his bag. Notebooks and reference cards come out, more and more; at the bottom, the original "
-      "scrap sketch. Hold. His face. The Zine Assembler sets a blank sheet beside his seat. He sits.",
+      "scrap sketch. Hold. His face. The Zine Assembler sets a blank sheet marked #2 beside his seat (STOP B fix 4: the "
+      "climax has a target). He sits.",
       "therefore", "grey daylight, fading", "cool", 2, "empty", 1,
       "the scrap sketch found at the bottom of the bag", Q_OLD, [Q_SKETCH, Q_NOTEBOOK, Q_LEFT],
       [(113.0, "overhead: he opens his bag"), (114.4, "notebooks come out"), (115.8, "reference cards, more"),
        (117.6, "at the bottom: the scrap sketch"), (119.0, "he lifts it"), (120.0, "his face"),
-       (121.6, "the Assembler sets a blank sheet by his seat"), (123.0, "he sits")],
+       (121.6, "the Assembler sets a blank sheet marked #2 by his seat"), (123.0, "he sits")],
       [(113.0, "the zip"), (117.6, "the paper rustle stops: silence"), (121.6, "a sheet set down")],
       [cue(113.0, "zipper", 0.8), cue(114.4, "notebook_tap", 0.5), cue(115.8, "card_slide", 0.5),
        cue(117.6, "paper_rustle", 0.5), cue(121.6, "paper_rustle", 0.4), cue(123.0, "chair_creak", 0.5)],
@@ -262,14 +264,14 @@ scenes = [
       shots=[sh(113.0, "insert", "his bag, top down", "slow push-in 3%",
                 "do not rush: the audience finds the sketch with him (7 s)"),
              sh(120.0, "close", "his face, then the seat beside him", "push-in 3%",
-                "the Assembler's blank sheet; he sits")]),
+                "the Assembler's blank sheet, '#2' readable in its corner; he sits")]),
     # ================================================================ ACT III: the resistance (seed scenes 6-7)
     S("s14", 124.0, 140.0, 3, "worktable", "the worktable, late afternoon",
       "Overhead: the old sketch beside the blank sheet. He begins: one rough line. His hand goes to the eraser; "
       "Tomorrow-Me slides a fresh sheet over the flawed mark, then sets a notebook beside it. He studies the tempting "
       "clean beginning.",
       "but", "the worktable lamp", "neutral", 4, "unsteady", 5,
-      "the sketch beside the blank sheet: the model for the line", Q_ERASE, Q_OLD,
+      "the sketch beside the #2 sheet: the model for the line", Q_ERASE, Q_OLD,
       [(124.0, "the sketch beside the blank sheet"), (126.4, "he begins"), (128.0, "one rough line"),
        (130.0, "his hand reaches for the eraser"), (131.4, "Tomorrow-Me slides a fresh sheet over the mark"),
        (135.0, "the notebook placed beside it"), (137.0, "he studies the clean beginning")],
@@ -315,68 +317,56 @@ scenes = [
       shots=[sh(151.0, "insert", "the paper", "hold", "the light shifts across it"),
              sh(153.0, "close", "him and the finished page", "push-in 3%",
                 "the last strokes; Tomorrow-Me's glow dims")]),
-    S("s17", 159.0, 167.0, 3, "display", "the studio's community display area",
-      "Edition #1 stacked on the shelf; the #2 folder beside it. He comes in with the finished page and looks at "
-      "edition one, then his page.",
-      "therefore", "the display's shelf light", "neutral", 5, "weighing it", 5,
-      "the finished page in his hands", Q_WHERE, None,
-      [(159.0, "edition #1 on the shelf; the #2 folder"), (163.0, "he comes in with the page"),
-       (164.6, "edition one, then his page")],
-      [(163.0, "footsteps")],
-      [cue(163.0, "footstep", 0.5), cue(164.6, "paper_rustle", 0.4)],
-      captions=[(159.4, 2.6, "Edition #2. Open.")],
-      music="open", role="payoff", props=["edition #1", "#2 folder", "finished illustration"],
-      counter=hud("DAY 4", "37"), seed_shots="7.1-7.2",
-      shots=[sh(159.0, "wide", "the display area", "drift", "#1 stack and #2 folder: two different, readable looks"),
-             sh(163.0, "medium", "him coming in with the page", "push-in 3%", "#1, then his page")]),
-    S("s18", 167.0, 175.0, 3, "display", "the display area, the cabinet glass",
-      "He puts the page in the #2 folder; the Zine Assembler makes room. Tomorrow-Me recedes into the display "
-      "cabinet's glass. He steps back.",
+    S("s17", 159.0, 165.0, 3, "display", "the studio's community display area, the cabinet glass",
+      "Edition #1 stacked on the shelf; the #2 folder beside it. He puts the finished page in the #2 folder; the Zine "
+      "Assembler makes room. Tomorrow-Me recedes into the cabinet's glass. (STOP B fix 5: s17 + s18 merged, 16 -> 6 s.)",
       "therefore", "the display's shelf light", "neutral", 5, "accepting", 5,
-      "the finished page into the #2 folder", None, [Q_WHERE, Q_HER],
-      [(167.0, "the page goes into #2"), (169.0, "the Assembler makes room"),
-       (171.0, "the cabinet glass: Tomorrow-Me recedes"), (173.4, "he steps back")],
-      [(167.0, "paper into the folder"), (171.0, "the hum fades")],
-      [cue(167.0, "paper_slap", 0.6), cue(171.0, "hum", 0.2), cue(173.4, "footstep", 0.4)],
-      music="open", role="payoff", props=["#2 folder", "finished illustration", "display cabinet"],
-      counter=hud("DAY 4", "37"), seed_shots="7.3-7.4",
-      shots=[sh(167.0, "close", "the #2 folder", "push-in 3%", "the page goes in, once; the Assembler makes room"),
-             sh(171.0, "medium", "the display cabinet glass", "drift", "Tomorrow-Me recedes; he steps back")]),
+      "the finished page into the #2 folder", None, Q_HER,
+      [(159.0, "edition #1 on the shelf; the #2 folder; he comes in with the page"), (161.0, "the page goes into #2"),
+       (162.4, "the Assembler makes room"), (163.4, "the cabinet glass: Tomorrow-Me recedes")],
+      [(161.0, "paper into the folder"), (163.4, "the hum fades")],
+      [cue(159.6, "footstep", 0.5), cue(161.0, "paper_slap", 0.6), cue(163.4, "hum", 0.2)],
+      captions=[(159.4, 2.6, "Edition #2. Open.")],
+      music="open", role="payoff", props=["edition #1", "#2 folder", "finished illustration", "display cabinet"],
+      counter=hud("DAY 4", "37"), seed_shots="7.1-7.4",
+      shots=[sh(159.0, "wide", "the display area", "drift", "#1 stack and #2 folder; he comes in with the page"),
+             sh(161.0, "close", "the #2 folder", "push-in 3%", "the page goes in, once; the Assembler makes room"),
+             sh(163.4, "medium", "the display cabinet glass", "drift", "Tomorrow-Me recedes")]),
     # ================================================================ ACT IV: the sunrise (seed scene 8)
-    S("s19", 175.0, 190.0, 4, "bedroom", "his bedroom desk, sunrise",
+    S("s18", 165.0, 180.0, 4, "bedroom", "his bedroom desk, sunrise",
       "His imperfect desk; the old sketch pinned up. No preparation. He takes a fresh sheet; the pencil hovers; "
       "Tomorrow-Me faint in the window. The first rough mark, and he keeps going: no erasing, no rearranging. The "
       "camera pulls back as warm sunrise comes in. Cut to black.",
       "therefore", "sunrise through the window (gold)", "warm", 7, "beginning", 5,
       "the sketch pinned at the desk; a fresh sheet", None, None,
-      [(175.0, "his imperfect desk, the sketch pinned up"), (177.4, "no preparation"),
-       (179.0, "a fresh sheet"), (180.6, "the pencil hovers"), (181.6, "Tomorrow-Me, faint in the window"),
-       (183.0, "the first rough mark"), (184.6, "he keeps going"), (187.0, "the pull-back: sunrise")],
-      [(179.0, "a fresh sheet"), (183.0, "a clear pencil stroke"), (189.4, "the last stroke into silence")],
-      [cue(179.0, "paper_rustle", 0.6), cue(180.6, "pencil", 0.3), cue(183.0, "pencil", 0.9),
-       cue(185.0, "pencil", 0.7), cue(189.4, "pencil", 0.4)],
-      captions=[(175.4, 2.6, "Day 5. 6:12 a.m.")],
+      [(165.0, "his imperfect desk, the sketch pinned up"), (167.4, "no preparation"),
+       (169.0, "a fresh sheet"), (170.6, "the pencil hovers"), (171.6, "Tomorrow-Me, faint in the window"),
+       (173.0, "the first rough mark"), (174.6, "he keeps going"), (177.0, "the pull-back: sunrise")],
+      [(169.0, "a fresh sheet"), (173.0, "a clear pencil stroke"), (179.4, "the last stroke into silence")],
+      [cue(169.0, "paper_rustle", 0.6), cue(170.6, "pencil", 0.3), cue(173.0, "pencil", 0.9),
+       cue(175.0, "pencil", 0.7), cue(179.4, "pencil", 0.4)],
+      captions=[(165.4, 2.6, "Day 5. 6:12 a.m.")],
       music="warm", role="payoff", props=["desk", "scrap sketch", "fresh sheet", "pencil", "window"],
-      ambience=["birdsong", "room_tone"], counter=hud("DAY 5", "0", steps=[(183.0, dict(value="1"))]),
+      ambience=["birdsong", "room_tone"], counter=hud("DAY 5", "0", steps=[(173.0, dict(value="1"))]),
       seed_shots="8.1-8.4",
-      shots=[sh(175.0, "wide", "the bedroom desk at sunrise", "push-in 3%", "the imperfect desk; no montage"),
-             sh(179.0, "close", "his hand, a fresh sheet", "push-in 3%", "the pencil hovers; the faint reflection"),
-             sh(183.0, "insert", "the pencil on the paper", "push-in 3%", "the first rough mark; he keeps going"),
-             sh(187.0, "medium", "the room", "pull-out 4%", "warm sunrise; not a celebration; cut to black")]),
-    S("s20", 190.0, 196.0, 4, "endcard", "end card: the desk, a fresh sheet",
+      shots=[sh(165.0, "wide", "the bedroom desk at sunrise", "push-in 3%", "the imperfect desk; no montage"),
+             sh(169.0, "close", "his hand, a fresh sheet", "push-in 3%", "the pencil hovers; the faint reflection"),
+             sh(173.0, "insert", "the pencil on the paper", "push-in 3%", "the first rough mark; he keeps going"),
+             sh(177.0, "medium", "the room", "pull-out 4%", "warm sunrise; not a celebration; cut to black")]),
+    S("s19", 180.0, 186.0, 4, "endcard", "end card: the desk, a fresh sheet",
       "End card (the CTA): the desk top down at sunrise, a fresh sheet slides in beside the old sketch; the question; "
       "'Tell us in the comments.'; the SUBSCRIBE button lands and settles.",
       "therefore", "sunrise (gold)", "warm", 6, "open", 5,
       "the old sketch and a fresh sheet", None, None,
-      [(190.0, "end card: a fresh sheet slides in"), (190.6, "the question"), (191.9, "tell us in the comments"),
-       (192.9, "the subscribe button")],
-      [(190.5, "the sheet slides in"), (192.9, "the button")],
-      [cue(190.5, "paper_rustle", 0.7), cue(192.9, "click", 0.45)],
-      captions=[(190.6, 5.2, "What are you still getting ready to start?", dict(y=420, size=84)),
-                (191.9, 3.9, "Tell us in the comments.", dict(y=580))],
+      [(180.0, "end card: a fresh sheet slides in"), (180.6, "the question"), (181.9, "tell us in the comments"),
+       (182.9, "the subscribe button")],
+      [(180.5, "the sheet slides in"), (182.9, "the button")],
+      [cue(180.5, "paper_rustle", 0.7), cue(182.9, "click", 0.45)],
+      captions=[(180.6, 5.2, "What are you still getting ready to start?", dict(y=420, size=84)),
+                (181.9, 3.9, "Tell us in the comments.", dict(y=580))],
       music="warm", role="mirror", props=["scrap sketch", "fresh sheet"], ambience=["birdsong", "room_tone"],
       comment=True, seed_shots="end card",
-      shots=[sh(190.0, "wide", "the desk, top down", "slow push-in 3%", "end card")]),
+      shots=[sh(180.0, "wide", "the desk, top down", "slow push-in 3%", "end card")]),
 ]
 scenes[3]["title_overlay"] = dict(t=30.0, dur=2.0)          # the title rides the studio's establishing shot
 
@@ -391,11 +381,11 @@ tl = dict(
             "between a fresh clean sheet and the flawed line he already made.",
     want="a perfect page in the zine", need="an imperfect page that exists",
     lie="if I'm ready enough, the first line will come out right",
-    thesis_line=dict(text="Getting ready felt safer than starting badly.", t=184.0, dur=5.0, y=930),
+    thesis_line=dict(text="Getting ready felt safer than starting badly.", t=174.0, dur=5.0, y=930),
     hook_type="the goal in second one: the zine flyer slides in beside his rough sketch, one empty square, due Day 3",
     loop_or_bridge=dict(type="mirror", note="Opening: a pencil raised over a clean sheet, then put down. End: a pencil "
                                             "on a fresh sheet, and the first rough mark stays."),
-    total_seconds=196.0, biggest_hit=140.0,
+    total_seconds=186.0, biggest_hit=140.0,
     attempts=[
         dict(t=24.0, what="the pencil up over the clean sheet, at home",
              fails_how="never touches the paper: he puts the pencil down and opens the notebook to plan"),
@@ -404,7 +394,7 @@ tl = dict(
         dict(t=106.0, what="he arrives on Day 4 with a bag full of preparation",
              fails_how="too late: edition #1 is bound and the square is closed")],
     cast=dict(hero="TeeHero in the channel's blue tee (no curl: the LINE hero)",
-              villain="Tomorrow-Me (the Double): reflections in s2, s3, s7, s18, s19; in the room in s9, s14, s15, s16",
+              villain="Tomorrow-Me (the Double): reflections in s2, s3, s7, s17, s18; in the room in s9, s14, s15, s16",
               starter="the Imperfect Starter: a TeeHero in an olive tee, always drawing",
               assembler="the Zine Assembler: a TeeHero in a rose-brown apron, pages, press and folders"),
     villain="Tomorrow-Me: 'start fresh tomorrow.' (s2, s9), 'start fresh.' (s14); glow dims in s16",

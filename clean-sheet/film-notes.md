@@ -2,7 +2,7 @@
 
 Folder made 2026-12-11 from the director's seed (seed.md, verbatim: a timed 190 s storyboard). No _template/ in the
 repo: built like useful/. Working title CLEAN SHEET (the thing Tomorrow-Me keeps offering him); the director names it.
-Status: STOP A answered "A" (faithful). Concept pack written; waiting at STOP B.
+Status: STOP B answered 2026-12-11: fixes 2, 4, 5 applied, defaults kept. Next: step 4 (style frames + animatic).
 
 ## STOP A: three directions (2026-12-11)
 Seed vs channel rules (need a decision):
@@ -86,3 +86,10 @@ his line "start fresh tomorrow." (s2, s9), cut to "start fresh." at the turn (s1
 - Packaging: F1 used the wrong words (fixed to START FRESH); F2's pile promises cards not seen until 58 s and
   brushes the bag reveal; F4 is the climax image. No twist leak.
 - Must not cut: the eraser hold in s15 (141.6-146 s).
+
+## STOP B answer (2026-12-11): apply pre-mortem fixes 2, 4, 5; keep the six defaults
+- Fix 2: s4 (34-39 s) shows the rivals (names in the other squares, one already drawn), not the empty square again.
+- Fix 4: the Assembler's blank sheet at 121.6 s is marked "#2" (readable in close-up): the climax has a target.
+- Fix 5: s17+s18 merged into s17 (159-165 s). Act IV moves 10 s earlier: sunrise s18 165-180, end card s19
+  180-186; thesis at 174 s. Film 186 s, 19 scenes. qa --animatic: 0 FAIL; peak at 75-81 %.
+- Not applied (director's call): fix 1 (titles), fix 3 (merge s6+s7, new s9 line).
