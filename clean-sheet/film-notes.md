@@ -2,7 +2,7 @@
 
 Folder made 2026-12-11 from the director's seed (seed.md, verbatim: a timed 190 s storyboard). No _template/ in the
 repo: built like useful/. Working title CLEAN SHEET (the thing Tomorrow-Me keeps offering him); the director names it.
-Status: waiting at STOP A.
+Status: STOP A answered "A" (faithful). Concept pack written; waiting at STOP B.
 
 ## STOP A: three directions (2026-12-11)
 Seed vs channel rules (need a decision):
@@ -27,3 +27,44 @@ B SHARPER (recommended): same scenes, order and ending. Device: the eraser, worn
 all film. Line: "one more reference first."
 C BOLD: the reference cards wall him in; Tomorrow-Me looks back from every glossy card; at the turn he draws on
 the back of one. Device: a reference card (4/5/5/5/4). Changes the decisive image. Line: "find a better one."
+
+## STOP A answer: A (faithful), 2026-12-11
+The six questions went unanswered, so the recommendations stand until STOP B:
+no curl; counter LINES KEPT top-left + day bottom-right (no stat card: gate line "stat" waived in timeline.json);
+CTA end card (196 s); 9 captions, time and place only; Tomorrow-Me's glow dims and the smirk flattens (s16);
+his line "start fresh tomorrow." (s2, s9), cut to "start fresh." at the turn (s14).
+
+## Concept pack (step 3)
+- Logline: an illustrator with one empty square to fill in a community zine prepares instead of drawing, until
+  edition #1 is printed without him; with his buried first sketch in front of him, he must choose between a fresh
+  clean sheet and the flawed line he already made.
+- Want: a perfect page in the zine. Need: an imperfect page that exists. Lie: ready enough = the line comes out right.
+- Structure: the seed's 8 scenes split at its own shot boundaries into 20 (line gate: 18+). Shot times unchanged.
+  Act I s1-s3 bedroom (trap); Act II s4-s13 studio Day 2 to Day 4 (relapse s12, rock bottom s13);
+  Act III s14-s18 (turn, eraser down, #2 folder); Act IV s19-s20 sunrise + end card.
+- Places (6): bedroom, studio entrance, reference nook, worktable, display, end card. Explained by caption or action.
+- Hook lab: H1 flyer slides in beside the sketch + caption "One empty square. Due Day 3." PICKED (goal in 1 s).
+  H2 pencil hover alone (goal unknown); H3 villain first (no want yet); H4 flash-forward to the printed edition
+  (spoils, breaks chronology); H5 eraser first (spends the climax prop).
+- Turn lab (clear / surprising / earned): T1 he puts the eraser down and draws past the flawed line 5/5/5 PICKED;
+  T2 he submits the old scrap sketch 4/3/5; T3 he snaps the eraser 4/2/4 (a gesture, not a choice).
+- Attempts: (1) 24 s pencil up at home, never touches paper, opens the notebook; (2) 75.6 s one line, erased at
+  once, rearranges cards; (3) 106 s arrives Day 4 with a bag of preparation: the square is closed.
+- 6-frame test: flyer square beside the sketch / Tomorrow-Me in the window pointing at the notebook / cards in rows,
+  sheet blank / edition #1 bound / the sketch at the bottom of the bag / eraser put down beside a flawed line.
+- Counter LINES KEPT: 0 all film; 1 then 0 at s8 (drawn, erased); 1, 2 at the fight; 14, 37 as he finishes;
+  back to 0 on Day 5, then 1 at the first mark (the mirror).
+- Captions (9): One empty square. Due Day 3. / Day 2. The shared studio. / Day 3. The deadline. / Day 4. Edition #1
+  is out. / Three hours later. / Edition #2. Open. / Day 5. 6:12 a.m. / end card x2. Thesis 184 s: "Getting ready
+  felt safer than starting badly."
+- Colour script: cool lamp-at-night s1-s3 (4); grey daylight studio 5 -> nook 3 -> worktable 4 -> Day 4 3 ->
+  bag 2 (darkest = lowest); neutral lamp 4-6 after the turn; gold sunrise only s19-s20 (Act IV).
+- Packaging: publish/packaging.md (trio E1r / A2 / D2; thumbnails F1 START OVER main, F2 0 DRAWN, F4 ERASE IT?).
+- qa --animatic (plan checks): 0 FAIL. Emotion curve: qa/emotion_curve.png.
+- New foley for step 4: eraser, eraser_slide, sharpener, page_turn, card_slide, zipper, binding_press, book_close,
+  notebook_tap, pencil_down, hum, slipper (check which exist; make the rest with tools/make_foley.py).
+
+## My 3 weakest moments (before the pre-mortem)
+1. 48-93 s: 45 s at intensity 3 in two studio places, preparing. The flattest stretch; a phone viewer leaves here.
+2. 93-97 s: the whole deadline rides on a 4 s calendar insert + one caption. Miss it and Day 4 does not land.
+3. 151-175 s: three payoff scenes in a row after the peak (finish, folder, cabinet) at 5-6; the ending is long.

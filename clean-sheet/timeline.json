@@ -3,5 +3,2574 @@
  "film_id": "clean-sheet",
  "look": "line",
  "fps": 30,
- "silent_film": true
+ "gamma": 0.82,
+ "grain": 0.0,
+ "boil": false,
+ "silent_film": true,
+ "gate_waivers": [
+  "stat"
+ ],
+ "promise": "An illustrator spends the days before a zine deadline getting ready to draw instead of drawing, while a smug double of himself keeps offering a clean start tomorrow.",
+ "logline": "An illustrator with one empty square to fill in a community zine prepares instead of drawing, until the first edition is printed without him; with his buried first sketch in front of him, he has to choose between a fresh clean sheet and the flawed line he already made.",
+ "want": "a perfect page in the zine",
+ "need": "an imperfect page that exists",
+ "lie": "if I'm ready enough, the first line will come out right",
+ "thesis_line": {
+  "text": "Getting ready felt safer than starting badly.",
+  "t": 184.0,
+  "dur": 5.0,
+  "y": 930
+ },
+ "hook_type": "the goal in second one: the zine flyer slides in beside his rough sketch, one empty square, due Day 3",
+ "loop_or_bridge": {
+  "type": "mirror",
+  "note": "Opening: a pencil raised over a clean sheet, then put down. End: a pencil on a fresh sheet, and the first rough mark stays."
+ },
+ "total_seconds": 196.0,
+ "biggest_hit": 140.0,
+ "attempts": [
+  {
+   "t": 24.0,
+   "what": "the pencil up over the clean sheet, at home",
+   "fails_how": "never touches the paper: he puts the pencil down and opens the notebook to plan"
+  },
+  {
+   "t": 75.6,
+   "what": "one line on a clean sheet at the worktable",
+   "fails_how": "drawn, then erased at once; he rearranges the reference cards instead"
+  },
+  {
+   "t": 106.0,
+   "what": "he arrives on Day 4 with a bag full of preparation",
+   "fails_how": "too late: edition #1 is bound and the square is closed"
+  }
+ ],
+ "cast": {
+  "hero": "TeeHero in the channel's blue tee (no curl: the LINE hero)",
+  "villain": "Tomorrow-Me (the Double): reflections in s2, s3, s7, s18, s19; in the room in s9, s14, s15, s16",
+  "starter": "the Imperfect Starter: a TeeHero in an olive tee, always drawing",
+  "assembler": "the Zine Assembler: a TeeHero in a rose-brown apron, pages, press and folders"
+ },
+ "villain": "Tomorrow-Me: 'start fresh tomorrow.' (s2, s9), 'start fresh.' (s14); glow dims in s16",
+ "scenes": [
+  {
+   "id": "s1",
+   "start": 0.0,
+   "end": 11.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "his bedroom desk, night, under the one lamp",
+   "beat": "His rough scrap sketch of a bird on a wire. A hand slides the zine flyer in beside it: a grid of sample drawings and one empty contribution square, DAY 3 circled. He looks from sketch to flyer, smiles, takes a clean sheet and raises the pencil.",
+   "link": "start",
+   "light_source": "the desk lamp (the one warm practical)",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "hopeful",
+   "emotion_intensity": 4,
+   "device_state": "the scrap sketch beside the flyer's empty square",
+   "open_loop": "Will he fill the empty square?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 0.0,
+     "what": "his rough sketch: a bird on a wire"
+    },
+    {
+     "t": 0.2,
+     "what": "a hand slides the zine flyer in beside it"
+    },
+    {
+     "t": 1.6,
+     "what": "the empty contribution square"
+    },
+    {
+     "t": 3.4,
+     "what": "the sample drawings round it"
+    },
+    {
+     "t": 4.6,
+     "what": "DAY 3, circled"
+    },
+    {
+     "t": 6.0,
+     "what": "he looks from sketch to flyer"
+    },
+    {
+     "t": 7.6,
+     "what": "he smiles"
+    },
+    {
+     "t": 8.6,
+     "what": "a clean sheet"
+    },
+    {
+     "t": 9.8,
+     "what": "the pencil goes up"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 0.2,
+     "what": "the flyer slides in"
+    },
+    {
+     "t": 6.4,
+     "what": "the chair creaks"
+    },
+    {
+     "t": 8.6,
+     "what": "the clean sheet"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_rustle_0_2",
+     "t": 0.2,
+     "sfx": "paper_rustle",
+     "gain": 0.8
+    },
+    {
+     "id": "pencil_1_0",
+     "t": 1.0,
+     "sfx": "pencil",
+     "gain": 0.3
+    },
+    {
+     "id": "chair_creak_6_4",
+     "t": 6.4,
+     "sfx": "chair_creak",
+     "gain": 0.6
+    },
+    {
+     "id": "paper_rustle_8_6",
+     "t": 8.6,
+     "sfx": "paper_rustle",
+     "gain": 0.6
+    }
+   ],
+   "captions": [
+    {
+     "t": 0.4,
+     "dur": 3.0,
+     "text": "One empty square. Due Day 3."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "hook",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "scrap sketch",
+    "zine flyer",
+    "clean sheet",
+    "pencil",
+    "desk",
+    "lamp"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 0.0,
+     "size": "insert",
+     "angle": "the sketch on the desk, top down",
+     "move": "push-in 3%",
+     "note": "the flyer slides in beside it: the empty square must read before anything else"
+    },
+    {
+     "start": 6.0,
+     "size": "close",
+     "angle": "him at the desk",
+     "move": "push-in 3%",
+     "note": "sketch, flyer, the smile, the clean sheet, pencil up"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 1",
+    "steps": []
+   },
+   "seed_shots": "1.1-1.2"
+  },
+  {
+   "id": "s2",
+   "start": 11.0,
+   "end": 16.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "his bedroom desk, the dark window behind it",
+   "beat": "Over his shoulder, the dark window: Tomorrow-Me's crimson reflection, waist-up, gestures at the real notebook on the shelf.",
+   "link": "but",
+   "light_source": "the desk lamp; the window black",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "tempted",
+   "emotion_intensity": 4,
+   "device_state": "the pencil raised over the clean sheet",
+   "open_loop": "What does the reflection want?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 11.0,
+     "what": "over his shoulder: the dark window"
+    },
+    {
+     "t": 12.4,
+     "what": "Tomorrow-Me's reflection, waist-up"
+    },
+    {
+     "t": 14.0,
+     "what": "he gestures at the notebook on the shelf"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 12.4,
+     "what": "the low hum"
+    }
+   ],
+   "cues": [
+    {
+     "id": "hum_12_4",
+     "t": 12.4,
+     "sfx": "hum",
+     "gain": 0.35
+    }
+   ],
+   "captions": [],
+   "villain_lines": [
+    {
+     "t": 12.8,
+     "dur": 2.6,
+     "text": "start fresh tomorrow.",
+     "voice": false
+    }
+   ],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "window",
+    "notebook",
+    "shelf"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 11.0,
+     "size": "medium",
+     "angle": "over his shoulder to the dark window",
+     "move": "drift",
+     "note": "Tomorrow-Me appears in the glass and points at the notebook: recognisable by 16 s"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 1",
+    "steps": []
+   },
+   "seed_shots": "1.3"
+  },
+  {
+   "id": "s3",
+   "start": 16.0,
+   "end": 30.0,
+   "act": 1,
+   "environment": "bedroom",
+   "location": "his bedroom desk",
+   "beat": "Three deliberate inserts: the crooked notebook straightened, the paper squared, the pencil sharpened. He puts the pencil down and opens the notebook. The blank sheet stays in the foreground; in the glass, Tomorrow-Me smiles.",
+   "link": "therefore",
+   "light_source": "the desk lamp",
+   "colour_temp": "cool",
+   "brightness": 4,
+   "emotion": "comfortable, busy",
+   "emotion_intensity": 4,
+   "device_state": "the blank sheet untouched beside the scrap sketch",
+   "open_loop": "Will he ever make the first line?",
+   "closes_loop": "What does the reflection want?",
+   "new_info_events": [
+    {
+     "t": 16.0,
+     "what": "the crooked notebook straightened"
+    },
+    {
+     "t": 18.6,
+     "what": "the paper squared to the desk edge"
+    },
+    {
+     "t": 21.2,
+     "what": "the pencil sharpened"
+    },
+    {
+     "t": 22.6,
+     "what": "shavings fall on the blank sheet"
+    },
+    {
+     "t": 24.0,
+     "what": "he puts the pencil down"
+    },
+    {
+     "t": 25.6,
+     "what": "he opens the notebook"
+    },
+    {
+     "t": 27.4,
+     "what": "the blank sheet, untouched, in front"
+    },
+    {
+     "t": 28.6,
+     "what": "Tomorrow-Me smiles in the glass"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 16.0,
+     "what": "the notebook tap"
+    },
+    {
+     "t": 21.2,
+     "what": "the sharpener"
+    },
+    {
+     "t": 24.0,
+     "what": "the pencil down"
+    }
+   ],
+   "cues": [
+    {
+     "id": "notebook_tap_16_0",
+     "t": 16.0,
+     "sfx": "notebook_tap",
+     "gain": 0.7
+    },
+    {
+     "id": "paper_rustle_18_6",
+     "t": 18.6,
+     "sfx": "paper_rustle",
+     "gain": 0.4
+    },
+    {
+     "id": "sharpener_21_2",
+     "t": 21.2,
+     "sfx": "sharpener",
+     "gain": 0.8
+    },
+    {
+     "id": "paper_rustle_22_6",
+     "t": 22.6,
+     "sfx": "paper_rustle",
+     "gain": 0.25
+    },
+    {
+     "id": "pencil_down_24_0",
+     "t": 24.0,
+     "sfx": "pencil_down",
+     "gain": 0.6
+    },
+    {
+     "id": "page_turn_25_6",
+     "t": 25.6,
+     "sfx": "page_turn",
+     "gain": 0.6
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "quiet",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "notebook",
+    "blank sheet",
+    "pencil",
+    "sharpener",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 16.0,
+     "size": "insert",
+     "angle": "the desk, top down",
+     "move": "three cuts",
+     "note": "notebook straightened, paper squared, pencil sharpened: deliberate, not frantic"
+    },
+    {
+     "start": 24.0,
+     "size": "medium",
+     "angle": "him at the desk, the window behind",
+     "move": "push-in 3%",
+     "note": "pencil down, notebook open; the blank sheet in front; the smile in the glass"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 1",
+    "steps": []
+   },
+   "seed_shots": "1.4-1.5"
+  },
+  {
+   "id": "s4",
+   "start": 30.0,
+   "end": 39.0,
+   "act": 2,
+   "environment": "studio entrance",
+   "location": "the shared studio's entrance: the noticeboard, day",
+   "beat": "Day 2. He comes into the shared studio; the noticeboard fills the frame. The flyer: the empty square among the sample drawings.",
+   "link": "therefore",
+   "light_source": "grey daylight from the studio windows",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "curious",
+   "emotion_intensity": 4,
+   "device_state": "the scrap sketch, folded into his sketchbook",
+   "open_loop": "Who else is answering the flyer?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 30.0,
+     "what": "the studio door opens"
+    },
+    {
+     "t": 31.4,
+     "what": "the noticeboard"
+    },
+    {
+     "t": 34.0,
+     "what": "the flyer, close"
+    },
+    {
+     "t": 35.6,
+     "what": "the empty square among the samples"
+    },
+    {
+     "t": 37.4,
+     "what": "other names pencilled in the other squares"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 30.0,
+     "what": "the door"
+    },
+    {
+     "t": 34.0,
+     "what": "the flyer rattles"
+    }
+   ],
+   "cues": [
+    {
+     "id": "door_creak_30_0",
+     "t": 30.0,
+     "sfx": "door_creak",
+     "gain": 0.6
+    },
+    {
+     "id": "footstep_30_8",
+     "t": 30.8,
+     "sfx": "footstep",
+     "gain": 0.5
+    },
+    {
+     "id": "paper_rustle_34_0",
+     "t": 34.0,
+     "sfx": "paper_rustle",
+     "gain": 0.5
+    }
+   ],
+   "captions": [
+    {
+     "t": 32.4,
+     "dur": 2.6,
+     "text": "Day 2. The shared studio."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "noticeboard",
+    "zine flyer",
+    "sketchbook"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 30.0,
+     "size": "wide",
+     "angle": "the entrance and its noticeboard",
+     "move": "pan",
+     "note": "he enters; the board is big in frame"
+    },
+    {
+     "start": 34.0,
+     "size": "insert",
+     "angle": "the flyer on the board",
+     "move": "push-in 3%",
+     "note": "the empty square among the samples"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 2",
+    "steps": []
+   },
+   "seed_shots": "2.1-2.2",
+   "title_overlay": {
+    "t": 30.0,
+    "dur": 2.0
+   }
+  },
+  {
+   "id": "s5",
+   "start": 39.0,
+   "end": 48.0,
+   "act": 2,
+   "environment": "studio entrance",
+   "location": "a table by the studio entrance",
+   "beat": "At a table the Imperfect Starter draws a rough line, corrects it and keeps going. Over his shoulder, his meticulous sketchbook against her rough page. He closes it and heads for the reference nook.",
+   "link": "but",
+   "light_source": "grey daylight",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "uneasy",
+   "emotion_intensity": 4,
+   "device_state": "his tidy sketchbook against her rough page",
+   "open_loop": "Will he start the way she does?",
+   "closes_loop": "Who else is answering the flyer?",
+   "new_info_events": [
+    {
+     "t": 39.0,
+     "what": "the Imperfect Starter draws a rough line"
+    },
+    {
+     "t": 40.8,
+     "what": "she corrects it"
+    },
+    {
+     "t": 42.2,
+     "what": "and keeps going"
+    },
+    {
+     "t": 44.0,
+     "what": "his tidy sketchbook, her rough page beyond"
+    },
+    {
+     "t": 45.6,
+     "what": "he closes it"
+    },
+    {
+     "t": 46.6,
+     "what": "he turns to the reference nook"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 39.0,
+     "what": "her pencil"
+    },
+    {
+     "t": 45.6,
+     "what": "the sketchbook shuts"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pencil_39_0",
+     "t": 39.0,
+     "sfx": "pencil",
+     "gain": 0.8
+    },
+    {
+     "id": "eraser_40_8",
+     "t": 40.8,
+     "sfx": "eraser",
+     "gain": 0.4
+    },
+    {
+     "id": "pencil_42_2",
+     "t": 42.2,
+     "sfx": "pencil",
+     "gain": 0.7
+    },
+    {
+     "id": "book_close_45_6",
+     "t": 45.6,
+     "sfx": "book_close",
+     "gain": 0.7
+    },
+    {
+     "id": "footstep_46_6",
+     "t": 46.6,
+     "sfx": "footstep",
+     "gain": 0.5
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "stakes",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "the Starter's page",
+    "sketchbook"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 39.0,
+     "size": "medium",
+     "angle": "the Imperfect Starter at her table",
+     "move": "drift",
+     "note": "a rough line, corrected, kept"
+    },
+    {
+     "start": 44.0,
+     "size": "close",
+     "angle": "over his shoulder: his sketchbook, her page beyond",
+     "move": "push-in 3%",
+     "note": "work against preparation, without his thoughts; he closes it and turns away"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 2",
+    "steps": []
+   },
+   "seed_shots": "2.3-2.4"
+  },
+  {
+   "id": "s6",
+   "start": 48.0,
+   "end": 58.0,
+   "act": 2,
+   "environment": "reference nook",
+   "location": "the studio's reference nook: shelves of art books, a glass cabinet",
+   "beat": "He opens an art book on a polished illustration of a bird, the same kind he wants to make. Close: the polished bird, then his rough one. He slides his sketch under the notebook.",
+   "link": "therefore",
+   "light_source": "a dim shelf lamp",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "small",
+   "emotion_intensity": 3,
+   "device_state": "his rough bird beside the polished one, then slid under the notebook",
+   "open_loop": "Where did his sketch go?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 48.0,
+     "what": "he opens an art book"
+    },
+    {
+     "t": 50.0,
+     "what": "a polished illustration: a bird"
+    },
+    {
+     "t": 53.0,
+     "what": "close: the polished bird"
+    },
+    {
+     "t": 55.4,
+     "what": "his rough bird beside it"
+    },
+    {
+     "t": 57.0,
+     "what": "he slides his sketch under the notebook"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 48.0,
+     "what": "pages turning"
+    },
+    {
+     "t": 53.0,
+     "what": "a pencil tap"
+    }
+   ],
+   "cues": [
+    {
+     "id": "page_turn_48_0",
+     "t": 48.0,
+     "sfx": "page_turn",
+     "gain": 0.7
+    },
+    {
+     "id": "finger_tap_53_0",
+     "t": 53.0,
+     "sfx": "finger_tap",
+     "gain": 0.5
+    },
+    {
+     "id": "paper_rustle_57_0",
+     "t": 57.0,
+     "sfx": "paper_rustle",
+     "gain": 0.4
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "art book",
+    "scrap sketch",
+    "notebook"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 48.0,
+     "size": "medium",
+     "angle": "him at the shelves",
+     "move": "push-in 3%",
+     "note": "the art book; the polished bird"
+    },
+    {
+     "start": 53.0,
+     "size": "close",
+     "angle": "the polished bird, then his rough one",
+     "move": "hold",
+     "note": "hold until the difference registers"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 2",
+    "steps": []
+   },
+   "seed_shots": "3.1-3.2"
+  },
+  {
+   "id": "s7",
+   "start": 58.0,
+   "end": 69.0,
+   "act": 2,
+   "environment": "reference nook",
+   "location": "the reference nook, the glass cabinet",
+   "beat": "Reference cards accumulate into neat rows; the notebook fills with diagrams, all of them birds. In the cabinet glass Tomorrow-Me nods. He picks another card.",
+   "link": "therefore",
+   "light_source": "a dim shelf lamp",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "absorbed",
+   "emotion_intensity": 3,
+   "device_state": "the sketch hidden under the notebook",
+   "open_loop": "When will he have enough references?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 58.0,
+     "what": "reference cards slide out"
+    },
+    {
+     "t": 60.0,
+     "what": "the cards in rows"
+    },
+    {
+     "t": 62.0,
+     "what": "the notebook fills with diagrams"
+    },
+    {
+     "t": 64.0,
+     "what": "the cabinet glass: Tomorrow-Me"
+    },
+    {
+     "t": 65.6,
+     "what": "he nods"
+    },
+    {
+     "t": 67.2,
+     "what": "one more card"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 58.0,
+     "what": "card slides"
+    },
+    {
+     "t": 64.0,
+     "what": "the hum"
+    }
+   ],
+   "cues": [
+    {
+     "id": "card_slide_58_0",
+     "t": 58.0,
+     "sfx": "card_slide",
+     "gain": 0.6
+    },
+    {
+     "id": "card_slide_60_0",
+     "t": 60.0,
+     "sfx": "card_slide",
+     "gain": 0.5
+    },
+    {
+     "id": "pencil_62_0",
+     "t": 62.0,
+     "sfx": "pencil",
+     "gain": 0.5
+    },
+    {
+     "id": "hum_64_0",
+     "t": 64.0,
+     "sfx": "hum",
+     "gain": 0.3
+    },
+    {
+     "id": "card_slide_67_2",
+     "t": 67.2,
+     "sfx": "card_slide",
+     "gain": 0.6
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "grind",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "reference cards",
+    "notebook",
+    "cabinet"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 58.0,
+     "size": "insert",
+     "angle": "the table, top down",
+     "move": "push-in 3%",
+     "note": "cards slide into rows; the notebook fills: all of them birds, the kind he wants to draw"
+    },
+    {
+     "start": 64.0,
+     "size": "medium",
+     "angle": "the cabinet glass",
+     "move": "drift",
+     "note": "Tomorrow-Me nods; he picks another card"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 2",
+    "steps": []
+   },
+   "seed_shots": "3.3-3.4"
+  },
+  {
+   "id": "s8",
+   "start": 69.0,
+   "end": 84.0,
+   "act": 2,
+   "environment": "worktable",
+   "location": "the studio's main worktable",
+   "beat": "The Imperfect Starter's drawing is pinned up behind; the Zine Assembler stacks pages. He sits, lays a clean sheet down and draws one line, erases it, looks at the cards and rearranges them.",
+   "link": "therefore",
+   "light_source": "the worktable's hanging lamp",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "stalled",
+   "emotion_intensity": 3,
+   "device_state": "a clean sheet, one line, erased",
+   "open_loop": "Will he keep a line?",
+   "closes_loop": "When will he have enough references?",
+   "new_info_events": [
+    {
+     "t": 69.0,
+     "what": "the worktable: the Starter's drawing pinned up"
+    },
+    {
+     "t": 71.6,
+     "what": "the Zine Assembler stacks pages"
+    },
+    {
+     "t": 74.0,
+     "what": "he sits, a clean sheet down"
+    },
+    {
+     "t": 75.6,
+     "what": "one line"
+    },
+    {
+     "t": 79.0,
+     "what": "he erases it"
+    },
+    {
+     "t": 80.6,
+     "what": "he looks at the cards"
+    },
+    {
+     "t": 82.0,
+     "what": "and rearranges them"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 74.0,
+     "what": "the chair"
+    },
+    {
+     "t": 75.6,
+     "what": "the pencil"
+    },
+    {
+     "t": 79.0,
+     "what": "the eraser"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pencil_69_0",
+     "t": 69.0,
+     "sfx": "pencil",
+     "gain": 0.4
+    },
+    {
+     "id": "paper_slap_71_6",
+     "t": 71.6,
+     "sfx": "paper_slap",
+     "gain": 0.4
+    },
+    {
+     "id": "chair_creak_74_0",
+     "t": 74.0,
+     "sfx": "chair_creak",
+     "gain": 0.6
+    },
+    {
+     "id": "pencil_75_6",
+     "t": 75.6,
+     "sfx": "pencil",
+     "gain": 0.8
+    },
+    {
+     "id": "eraser_79_0",
+     "t": 79.0,
+     "sfx": "eraser",
+     "gain": 0.8
+    },
+    {
+     "id": "card_slide_82_0",
+     "t": 82.0,
+     "sfx": "card_slide",
+     "gain": 0.5
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "beats",
+   "retention_role": "dip-fix",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "worktable",
+    "clean sheet",
+    "pencil",
+    "eraser",
+    "reference cards"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 69.0,
+     "size": "wide",
+     "angle": "the worktable, both of them working",
+     "move": "pan",
+     "note": "the Starter's drawing recognisable behind; the Assembler preparing pages"
+    },
+    {
+     "start": 74.0,
+     "size": "close",
+     "angle": "him sitting, the sheet down",
+     "move": "push-in 3%",
+     "note": "one line"
+    },
+    {
+     "start": 79.0,
+     "size": "insert",
+     "angle": "the sheet",
+     "move": "push-in 3%",
+     "note": "the line erased; the cards rearranged"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 2",
+    "steps": [
+     {
+      "t": 75.6,
+      "value": "1"
+     },
+     {
+      "t": 79.0,
+      "value": "0"
+     }
+    ]
+   },
+   "seed_shots": "4.1-4.3"
+  },
+  {
+   "id": "s9",
+   "start": 84.0,
+   "end": 93.0,
+   "act": 2,
+   "environment": "worktable",
+   "location": "the worktable, the empty chair beside him",
+   "beat": "Tomorrow-Me appears in the empty chair beside him, crimson slippers, and sets a notebook on the table. He opens the notebook instead of drawing. Tomorrow-Me settles back.",
+   "link": "but",
+   "light_source": "the worktable's hanging lamp",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "settled",
+   "emotion_intensity": 3,
+   "device_state": "the sketch under the notebooks in his bag",
+   "open_loop": "Will the notebook ever turn into a drawing?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 84.0,
+     "what": "Tomorrow-Me in the empty chair, crimson slippers"
+    },
+    {
+     "t": 86.0,
+     "what": "he sets a notebook on the table"
+    },
+    {
+     "t": 89.0,
+     "what": "he opens the notebook"
+    },
+    {
+     "t": 91.0,
+     "what": "Tomorrow-Me settles back"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 84.0,
+     "what": "the chair creaks"
+    },
+    {
+     "t": 86.0,
+     "what": "the notebook lands"
+    }
+   ],
+   "cues": [
+    {
+     "id": "chair_creak_84_0",
+     "t": 84.0,
+     "sfx": "chair_creak",
+     "gain": 0.5
+    },
+    {
+     "id": "slipper_84_6",
+     "t": 84.6,
+     "sfx": "slipper",
+     "gain": 0.4
+    },
+    {
+     "id": "notebook_tap_86_0",
+     "t": 86.0,
+     "sfx": "notebook_tap",
+     "gain": 0.8
+    },
+    {
+     "id": "page_turn_89_0",
+     "t": 89.0,
+     "sfx": "page_turn",
+     "gain": 0.6
+    }
+   ],
+   "captions": [],
+   "villain_lines": [
+    {
+     "t": 86.6,
+     "dur": 2.6,
+     "text": "start fresh tomorrow.",
+     "voice": false
+    }
+   ],
+   "music_role": "beats",
+   "retention_role": "dip-fix",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "notebook",
+    "empty chair",
+    "worktable"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 84.0,
+     "size": "medium",
+     "angle": "the empty chair beside him",
+     "move": "drift",
+     "note": "Tomorrow-Me sits down like a friend: slippers, the notebook placed; not a monster reveal"
+    },
+    {
+     "start": 89.0,
+     "size": "close",
+     "angle": "him",
+     "move": "push-in 3%",
+     "note": "he opens the notebook; Tomorrow-Me settles back"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 2",
+    "steps": []
+   },
+   "seed_shots": "4.4-4.5"
+  },
+  {
+   "id": "s10",
+   "start": 93.0,
+   "end": 97.0,
+   "act": 2,
+   "environment": "worktable",
+   "location": "the noticeboard calendar",
+   "beat": "The calendar on the noticeboard: days pass, DAY 3 circled, crossed off, the page turns.",
+   "link": "therefore",
+   "light_source": "grey daylight",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "drifting",
+   "emotion_intensity": 3,
+   "device_state": "the sketch buried in his bag",
+   "open_loop": "Will Day 3 pass without him?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 93.0,
+     "what": "the calendar: days pass"
+    },
+    {
+     "t": 94.4,
+     "what": "DAY 3 circled, crossed off"
+    },
+    {
+     "t": 96.0,
+     "what": "the page turns"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 93.0,
+     "what": "page turns"
+    },
+    {
+     "t": 96.0,
+     "what": "a firm paper flick"
+    }
+   ],
+   "cues": [
+    {
+     "id": "page_turn_93_0",
+     "t": 93.0,
+     "sfx": "page_turn",
+     "gain": 0.6
+    },
+    {
+     "id": "page_turn_94_0",
+     "t": 94.0,
+     "sfx": "page_turn",
+     "gain": 0.6
+    },
+    {
+     "id": "pencil_94_4",
+     "t": 94.4,
+     "sfx": "pencil",
+     "gain": 0.7
+    },
+    {
+     "id": "paper_slap_96_0",
+     "t": 96.0,
+     "sfx": "paper_slap",
+     "gain": 0.8
+    }
+   ],
+   "captions": [
+    {
+     "t": 93.4,
+     "dur": 2.6,
+     "text": "Day 3. The deadline."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "calendar",
+    "noticeboard"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 93.0,
+     "size": "insert",
+     "angle": "the noticeboard calendar",
+     "move": "push-in 3%",
+     "note": "three page turns; DAY 3 circled and crossed off: the deadline must be seen to expire"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 3",
+    "steps": []
+   },
+   "seed_shots": "5.1"
+  },
+  {
+   "id": "s11",
+   "start": 97.0,
+   "end": 106.0,
+   "act": 2,
+   "environment": "worktable",
+   "location": "the binding press at the end of the worktable",
+   "beat": "The Zine Assembler binds the first edition; the Imperfect Starter's bird is in an open copy; it closes; a stack forms.",
+   "link": "therefore",
+   "light_source": "grey daylight",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "shut out",
+   "emotion_intensity": 2,
+   "device_state": "the sketch buried in his bag",
+   "open_loop": "Is there still room for him?",
+   "closes_loop": "Will Day 3 pass without him?",
+   "new_info_events": [
+    {
+     "t": 97.0,
+     "what": "the Assembler at the binding press"
+    },
+    {
+     "t": 99.4,
+     "what": "the Starter's bird inside an open copy"
+    },
+    {
+     "t": 102.4,
+     "what": "the copy closes"
+    },
+    {
+     "t": 104.0,
+     "what": "the stack forms: EDITION #1"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 97.0,
+     "what": "the binding press"
+    },
+    {
+     "t": 102.4,
+     "what": "a booklet closes"
+    }
+   ],
+   "cues": [
+    {
+     "id": "binding_press_97_0",
+     "t": 97.0,
+     "sfx": "binding_press",
+     "gain": 0.8
+    },
+    {
+     "id": "book_close_102_4",
+     "t": 102.4,
+     "sfx": "book_close",
+     "gain": 0.8
+    },
+    {
+     "id": "paper_slap_104_0",
+     "t": 104.0,
+     "sfx": "paper_slap",
+     "gain": 0.5
+    }
+   ],
+   "captions": [
+    {
+     "t": 103.0,
+     "dur": 3.0,
+     "text": "Day 4. Edition #1 is out."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "binding press",
+    "edition #1"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 97.0,
+     "size": "close",
+     "angle": "the Assembler's hands at the binding press",
+     "move": "push-in 3%",
+     "note": "edition #1 bound; the Starter's bird visible in an open copy; the stack"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 4",
+    "steps": []
+   },
+   "seed_shots": "5.2"
+  },
+  {
+   "id": "s12",
+   "start": 106.0,
+   "end": 113.0,
+   "act": 2,
+   "environment": "worktable",
+   "location": "the worktable, edition #1 stacked",
+   "beat": "Day 4: he arrives with a bag full of preparation, sees the finished copies and the contribution space, now closed. He stops.",
+   "link": "but",
+   "light_source": "grey daylight",
+   "colour_temp": "cool",
+   "brightness": 3,
+   "emotion": "too late",
+   "emotion_intensity": 2,
+   "device_state": "the sketch buried in his bag",
+   "open_loop": "What is left for him?",
+   "closes_loop": [
+    "Is there still room for him?",
+    "Will he fill the empty square?"
+   ],
+   "new_info_events": [
+    {
+     "t": 106.0,
+     "what": "relapse: he arrives on Day 4 with a bag full of preparation"
+    },
+    {
+     "t": 108.6,
+     "what": "the contribution space: CLOSED"
+    },
+    {
+     "t": 110.6,
+     "what": "he stops"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 106.0,
+     "what": "footsteps"
+    },
+    {
+     "t": 110.6,
+     "what": "his footsteps stop"
+    }
+   ],
+   "cues": [
+    {
+     "id": "footstep_106_0",
+     "t": 106.0,
+     "sfx": "footstep",
+     "gain": 0.6
+    },
+    {
+     "id": "footstep_107_0",
+     "t": 107.0,
+     "sfx": "footstep",
+     "gain": 0.6
+    },
+    {
+     "id": "footstep_108_0",
+     "t": 108.0,
+     "sfx": "footstep",
+     "gain": 0.5
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "tired",
+   "retention_role": "pain",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "edition #1",
+    "his bag",
+    "noticeboard"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 106.0,
+     "size": "wide",
+     "angle": "the worktable, edition #1 stacked",
+     "move": "push-in 6%",
+     "note": "he arrives; the closed square; he stops; the room goes quieter"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 4",
+    "steps": []
+   },
+   "seed_shots": "5.3"
+  },
+  {
+   "id": "s13",
+   "start": 113.0,
+   "end": 124.0,
+   "act": 2,
+   "environment": "worktable",
+   "location": "the worktable, his bag",
+   "beat": "Overhead: he opens his bag. Notebooks and reference cards come out, more and more; at the bottom, the original scrap sketch. Hold. His face. The Zine Assembler sets a blank sheet beside his seat. He sits.",
+   "link": "therefore",
+   "light_source": "grey daylight, fading",
+   "colour_temp": "cool",
+   "brightness": 2,
+   "emotion": "empty",
+   "emotion_intensity": 1,
+   "device_state": "the scrap sketch found at the bottom of the bag",
+   "open_loop": "Will he use the old sketch?",
+   "closes_loop": [
+    "Where did his sketch go?",
+    "Will the notebook ever turn into a drawing?",
+    "What is left for him?"
+   ],
+   "new_info_events": [
+    {
+     "t": 113.0,
+     "what": "overhead: he opens his bag"
+    },
+    {
+     "t": 114.4,
+     "what": "notebooks come out"
+    },
+    {
+     "t": 115.8,
+     "what": "reference cards, more"
+    },
+    {
+     "t": 117.6,
+     "what": "at the bottom: the scrap sketch"
+    },
+    {
+     "t": 119.0,
+     "what": "he lifts it"
+    },
+    {
+     "t": 120.0,
+     "what": "his face"
+    },
+    {
+     "t": 121.6,
+     "what": "the Assembler sets a blank sheet by his seat"
+    },
+    {
+     "t": 123.0,
+     "what": "he sits"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 113.0,
+     "what": "the zip"
+    },
+    {
+     "t": 117.6,
+     "what": "the paper rustle stops: silence"
+    },
+    {
+     "t": 121.6,
+     "what": "a sheet set down"
+    }
+   ],
+   "cues": [
+    {
+     "id": "zipper_113_0",
+     "t": 113.0,
+     "sfx": "zipper",
+     "gain": 0.8
+    },
+    {
+     "id": "notebook_tap_114_4",
+     "t": 114.4,
+     "sfx": "notebook_tap",
+     "gain": 0.5
+    },
+    {
+     "id": "card_slide_115_8",
+     "t": 115.8,
+     "sfx": "card_slide",
+     "gain": 0.5
+    },
+    {
+     "id": "paper_rustle_117_6",
+     "t": 117.6,
+     "sfx": "paper_rustle",
+     "gain": 0.5
+    },
+    {
+     "id": "paper_rustle_121_6",
+     "t": 121.6,
+     "sfx": "paper_rustle",
+     "gain": 0.4
+    },
+    {
+     "id": "chair_creak_123_0",
+     "t": 123.0,
+     "sfx": "chair_creak",
+     "gain": 0.5
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "silent",
+   "retention_role": "rock-bottom",
+   "share_moment": true,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "his bag",
+    "notebooks",
+    "reference cards",
+    "scrap sketch",
+    "blank sheet"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 113.0,
+     "size": "insert",
+     "angle": "his bag, top down",
+     "move": "slow push-in 3%",
+     "note": "do not rush: the audience finds the sketch with him (7 s)"
+    },
+    {
+     "start": 120.0,
+     "size": "close",
+     "angle": "his face, then the seat beside him",
+     "move": "push-in 3%",
+     "note": "the Assembler's blank sheet; he sits"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 4",
+    "steps": []
+   },
+   "seed_shots": "5.4-5.5"
+  },
+  {
+   "id": "s14",
+   "start": 124.0,
+   "end": 140.0,
+   "act": 3,
+   "environment": "worktable",
+   "location": "the worktable, late afternoon",
+   "beat": "Overhead: the old sketch beside the blank sheet. He begins: one rough line. His hand goes to the eraser; Tomorrow-Me slides a fresh sheet over the flawed mark, then sets a notebook beside it. He studies the tempting clean beginning.",
+   "link": "but",
+   "light_source": "the worktable lamp",
+   "colour_temp": "neutral",
+   "brightness": 4,
+   "emotion": "unsteady",
+   "emotion_intensity": 5,
+   "device_state": "the sketch beside the blank sheet: the model for the line",
+   "open_loop": "Will he erase it?",
+   "closes_loop": "Will he use the old sketch?",
+   "new_info_events": [
+    {
+     "t": 124.0,
+     "what": "the sketch beside the blank sheet"
+    },
+    {
+     "t": 126.4,
+     "what": "he begins"
+    },
+    {
+     "t": 128.0,
+     "what": "one rough line"
+    },
+    {
+     "t": 130.0,
+     "what": "his hand reaches for the eraser"
+    },
+    {
+     "t": 131.4,
+     "what": "Tomorrow-Me slides a fresh sheet over the mark"
+    },
+    {
+     "t": 135.0,
+     "what": "the notebook placed beside it"
+    },
+    {
+     "t": 137.0,
+     "what": "he studies the clean beginning"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 126.4,
+     "what": "pencil on paper, close and dry"
+    },
+    {
+     "t": 131.4,
+     "what": "the paper slide; the pencil stops"
+    },
+    {
+     "t": 135.0,
+     "what": "the notebook taps the table"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pencil_126_4",
+     "t": 126.4,
+     "sfx": "pencil",
+     "gain": 0.9
+    },
+    {
+     "id": "pencil_128_0",
+     "t": 128.0,
+     "sfx": "pencil",
+     "gain": 0.8
+    },
+    {
+     "id": "paper_rustle_131_4",
+     "t": 131.4,
+     "sfx": "paper_rustle",
+     "gain": 0.7
+    },
+    {
+     "id": "notebook_tap_135_0",
+     "t": 135.0,
+     "sfx": "notebook_tap",
+     "gain": 0.7
+    }
+   ],
+   "captions": [],
+   "villain_lines": [
+    {
+     "t": 132.0,
+     "dur": 2.6,
+     "text": "start fresh.",
+     "voice": false
+    }
+   ],
+   "music_role": "quiet",
+   "retention_role": "turn",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "scrap sketch",
+    "blank sheet",
+    "pencil",
+    "eraser",
+    "fresh sheet",
+    "notebook"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 124.0,
+     "size": "insert",
+     "angle": "the table, top down: sketch and blank sheet",
+     "move": "push-in 2%",
+     "note": "one rough line"
+    },
+    {
+     "start": 130.0,
+     "size": "close",
+     "angle": "his hand",
+     "move": "push-in 3%",
+     "note": "the eraser; the fresh sheet slides over the mark"
+    },
+    {
+     "start": 135.0,
+     "size": "close",
+     "angle": "him and Tomorrow-Me at the table",
+     "move": "drift",
+     "note": "the notebook; the clean beginning"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 4",
+    "steps": [
+     {
+      "t": 128.0,
+      "value": "1"
+     }
+    ]
+   },
+   "seed_shots": "6.1-6.3"
+  },
+  {
+   "id": "s15",
+   "start": 140.0,
+   "end": 151.0,
+   "act": 3,
+   "environment": "worktable",
+   "location": "the worktable",
+   "beat": "He pulls the fresh sheet away, picks up the eraser and holds it over the flawed line. A pause. He puts it down. Tomorrow-Me pushes it closer again. He draws past the flawed mark.",
+   "link": "but",
+   "light_source": "the worktable lamp",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "the choice",
+   "emotion_intensity": 8,
+   "device_state": "the sketch, the flawed line, the eraser put down",
+   "open_loop": "Will he finish?",
+   "closes_loop": [
+    "Will he erase it?",
+    "Will he ever make the first line?",
+    "Will he keep a line?"
+   ],
+   "new_info_events": [
+    {
+     "t": 140.0,
+     "what": "he pulls the fresh sheet away"
+    },
+    {
+     "t": 141.6,
+     "what": "picks up the eraser"
+    },
+    {
+     "t": 143.0,
+     "what": "holds it over the line"
+    },
+    {
+     "t": 146.0,
+     "what": "he puts it down"
+    },
+    {
+     "t": 147.4,
+     "what": "Tomorrow-Me pushes it closer"
+    },
+    {
+     "t": 149.0,
+     "what": "he draws past the mark"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 141.6,
+     "what": "the eraser lifted; near silence"
+    },
+    {
+     "t": 146.0,
+     "what": "the eraser set down"
+    },
+    {
+     "t": 147.4,
+     "what": "the eraser slides"
+    },
+    {
+     "t": 149.0,
+     "what": "the pencil resumes"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_rustle_140_0",
+     "t": 140.0,
+     "sfx": "paper_rustle",
+     "gain": 0.6
+    },
+    {
+     "id": "pencil_down_141_6",
+     "t": 141.6,
+     "sfx": "pencil_down",
+     "gain": 0.3
+    },
+    {
+     "id": "pencil_down_146_0",
+     "t": 146.0,
+     "sfx": "pencil_down",
+     "gain": 0.6
+    },
+    {
+     "id": "eraser_slide_147_4",
+     "t": 147.4,
+     "sfx": "eraser_slide",
+     "gain": 0.6
+    },
+    {
+     "id": "pencil_149_0",
+     "t": 149.0,
+     "sfx": "pencil",
+     "gain": 1.0
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "silent",
+   "retention_role": "fight",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [
+    "villain"
+   ],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "flawed line",
+    "eraser",
+    "fresh sheet",
+    "pencil"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 140.0,
+     "size": "insert",
+     "angle": "the line, the eraser over it",
+     "move": "push-in 2%",
+     "note": "the decisive action: picked up, held, considered; no fast cuts"
+    },
+    {
+     "start": 146.0,
+     "size": "close",
+     "angle": "his hand and Tomorrow-Me's",
+     "move": "push-in 3%",
+     "note": "down; pushed back; he draws past it"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "1",
+    "day": "DAY 4",
+    "steps": [
+     {
+      "t": 149.0,
+      "value": "2"
+     }
+    ]
+   },
+   "seed_shots": "6.4-6.5"
+  },
+  {
+   "id": "s16",
+   "start": 151.0,
+   "end": 159.0,
+   "act": 3,
+   "environment": "worktable",
+   "location": "the worktable, evening",
+   "beat": "The light moves across the paper: time passes. The final details. The simple illustration is complete; Tomorrow-Me's glow dims and his smirk flattens.",
+   "link": "therefore",
+   "light_source": "the lamp, evening",
+   "colour_temp": "neutral",
+   "brightness": 6,
+   "emotion": "quiet, done",
+   "emotion_intensity": 6,
+   "device_state": "the finished page beside the sketch",
+   "open_loop": null,
+   "closes_loop": "Will he finish?",
+   "new_info_events": [
+    {
+     "t": 151.0,
+     "what": "the light moves across the paper"
+    },
+    {
+     "t": 153.0,
+     "what": "the last details"
+    },
+    {
+     "t": 155.0,
+     "what": "the page complete"
+    },
+    {
+     "t": 156.6,
+     "what": "Tomorrow-Me's glow dims"
+    },
+    {
+     "t": 158.0,
+     "what": "the pencil lifts"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 151.0,
+     "what": "a musical transition"
+    },
+    {
+     "t": 158.0,
+     "what": "the pencil lifted"
+    }
+   ],
+   "cues": [
+    {
+     "id": "pencil_153_0",
+     "t": 153.0,
+     "sfx": "pencil",
+     "gain": 0.8
+    },
+    {
+     "id": "pencil_155_0",
+     "t": 155.0,
+     "sfx": "pencil",
+     "gain": 0.6
+    },
+    {
+     "id": "pencil_down_158_0",
+     "t": 158.0,
+     "sfx": "pencil_down",
+     "gain": 0.5
+    }
+   ],
+   "captions": [
+    {
+     "t": 151.4,
+     "dur": 2.6,
+     "text": "Three hours later."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "finished illustration",
+    "scrap sketch",
+    "pencil"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 151.0,
+     "size": "insert",
+     "angle": "the paper",
+     "move": "hold",
+     "note": "the light shifts across it"
+    },
+    {
+     "start": 153.0,
+     "size": "close",
+     "angle": "him and the finished page",
+     "move": "push-in 3%",
+     "note": "the last strokes; Tomorrow-Me's glow dims"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "2",
+    "day": "DAY 4",
+    "steps": [
+     {
+      "t": 153.0,
+      "value": "14"
+     },
+     {
+      "t": 155.0,
+      "value": "37"
+     }
+    ]
+   },
+   "seed_shots": "6.6-6.7"
+  },
+  {
+   "id": "s17",
+   "start": 159.0,
+   "end": 167.0,
+   "act": 3,
+   "environment": "display",
+   "location": "the studio's community display area",
+   "beat": "Edition #1 stacked on the shelf; the #2 folder beside it. He comes in with the finished page and looks at edition one, then his page.",
+   "link": "therefore",
+   "light_source": "the display's shelf light",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "weighing it",
+   "emotion_intensity": 5,
+   "device_state": "the finished page in his hands",
+   "open_loop": "Where will the page go?",
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 159.0,
+     "what": "edition #1 on the shelf; the #2 folder"
+    },
+    {
+     "t": 163.0,
+     "what": "he comes in with the page"
+    },
+    {
+     "t": 164.6,
+     "what": "edition one, then his page"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 163.0,
+     "what": "footsteps"
+    }
+   ],
+   "cues": [
+    {
+     "id": "footstep_163_0",
+     "t": 163.0,
+     "sfx": "footstep",
+     "gain": 0.5
+    },
+    {
+     "id": "paper_rustle_164_6",
+     "t": 164.6,
+     "sfx": "paper_rustle",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 159.4,
+     "dur": 2.6,
+     "text": "Edition #2. Open."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "edition #1",
+    "#2 folder",
+    "finished illustration"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 159.0,
+     "size": "wide",
+     "angle": "the display area",
+     "move": "drift",
+     "note": "#1 stack and #2 folder: two different, readable looks"
+    },
+    {
+     "start": 163.0,
+     "size": "medium",
+     "angle": "him coming in with the page",
+     "move": "push-in 3%",
+     "note": "#1, then his page"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "37",
+    "day": "DAY 4",
+    "steps": []
+   },
+   "seed_shots": "7.1-7.2"
+  },
+  {
+   "id": "s18",
+   "start": 167.0,
+   "end": 175.0,
+   "act": 3,
+   "environment": "display",
+   "location": "the display area, the cabinet glass",
+   "beat": "He puts the page in the #2 folder; the Zine Assembler makes room. Tomorrow-Me recedes into the display cabinet's glass. He steps back.",
+   "link": "therefore",
+   "light_source": "the display's shelf light",
+   "colour_temp": "neutral",
+   "brightness": 5,
+   "emotion": "accepting",
+   "emotion_intensity": 5,
+   "device_state": "the finished page into the #2 folder",
+   "open_loop": null,
+   "closes_loop": [
+    "Where will the page go?",
+    "Will he start the way she does?"
+   ],
+   "new_info_events": [
+    {
+     "t": 167.0,
+     "what": "the page goes into #2"
+    },
+    {
+     "t": 169.0,
+     "what": "the Assembler makes room"
+    },
+    {
+     "t": 171.0,
+     "what": "the cabinet glass: Tomorrow-Me recedes"
+    },
+    {
+     "t": 173.4,
+     "what": "he steps back"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 167.0,
+     "what": "paper into the folder"
+    },
+    {
+     "t": 171.0,
+     "what": "the hum fades"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_slap_167_0",
+     "t": 167.0,
+     "sfx": "paper_slap",
+     "gain": 0.6
+    },
+    {
+     "id": "hum_171_0",
+     "t": 171.0,
+     "sfx": "hum",
+     "gain": 0.2
+    },
+    {
+     "id": "footstep_173_4",
+     "t": 173.4,
+     "sfx": "footstep",
+     "gain": 0.4
+    }
+   ],
+   "captions": [],
+   "villain_lines": [],
+   "music_role": "open",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "room_tone"
+   ],
+   "props": [
+    "#2 folder",
+    "finished illustration",
+    "display cabinet"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 167.0,
+     "size": "close",
+     "angle": "the #2 folder",
+     "move": "push-in 3%",
+     "note": "the page goes in, once; the Assembler makes room"
+    },
+    {
+     "start": 171.0,
+     "size": "medium",
+     "angle": "the display cabinet glass",
+     "move": "drift",
+     "note": "Tomorrow-Me recedes; he steps back"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "37",
+    "day": "DAY 4",
+    "steps": []
+   },
+   "seed_shots": "7.3-7.4"
+  },
+  {
+   "id": "s19",
+   "start": 175.0,
+   "end": 190.0,
+   "act": 4,
+   "environment": "bedroom",
+   "location": "his bedroom desk, sunrise",
+   "beat": "His imperfect desk; the old sketch pinned up. No preparation. He takes a fresh sheet; the pencil hovers; Tomorrow-Me faint in the window. The first rough mark, and he keeps going: no erasing, no rearranging. The camera pulls back as warm sunrise comes in. Cut to black.",
+   "link": "therefore",
+   "light_source": "sunrise through the window (gold)",
+   "colour_temp": "warm",
+   "brightness": 7,
+   "emotion": "beginning",
+   "emotion_intensity": 5,
+   "device_state": "the sketch pinned at the desk; a fresh sheet",
+   "open_loop": null,
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 175.0,
+     "what": "his imperfect desk, the sketch pinned up"
+    },
+    {
+     "t": 177.4,
+     "what": "no preparation"
+    },
+    {
+     "t": 179.0,
+     "what": "a fresh sheet"
+    },
+    {
+     "t": 180.6,
+     "what": "the pencil hovers"
+    },
+    {
+     "t": 181.6,
+     "what": "Tomorrow-Me, faint in the window"
+    },
+    {
+     "t": 183.0,
+     "what": "the first rough mark"
+    },
+    {
+     "t": 184.6,
+     "what": "he keeps going"
+    },
+    {
+     "t": 187.0,
+     "what": "the pull-back: sunrise"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 179.0,
+     "what": "a fresh sheet"
+    },
+    {
+     "t": 183.0,
+     "what": "a clear pencil stroke"
+    },
+    {
+     "t": 189.4,
+     "what": "the last stroke into silence"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_rustle_179_0",
+     "t": 179.0,
+     "sfx": "paper_rustle",
+     "gain": 0.6
+    },
+    {
+     "id": "pencil_180_6",
+     "t": 180.6,
+     "sfx": "pencil",
+     "gain": 0.3
+    },
+    {
+     "id": "pencil_183_0",
+     "t": 183.0,
+     "sfx": "pencil",
+     "gain": 0.9
+    },
+    {
+     "id": "pencil_185_0",
+     "t": 185.0,
+     "sfx": "pencil",
+     "gain": 0.7
+    },
+    {
+     "id": "pencil_189_4",
+     "t": 189.4,
+     "sfx": "pencil",
+     "gain": 0.4
+    }
+   ],
+   "captions": [
+    {
+     "t": 175.4,
+     "dur": 2.6,
+     "text": "Day 5. 6:12 a.m."
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "payoff",
+   "share_moment": false,
+   "comment_moment": false,
+   "accent_allowed": [],
+   "ambience": [
+    "birdsong",
+    "room_tone"
+   ],
+   "props": [
+    "desk",
+    "scrap sketch",
+    "fresh sheet",
+    "pencil",
+    "window"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 175.0,
+     "size": "wide",
+     "angle": "the bedroom desk at sunrise",
+     "move": "push-in 3%",
+     "note": "the imperfect desk; no montage"
+    },
+    {
+     "start": 179.0,
+     "size": "close",
+     "angle": "his hand, a fresh sheet",
+     "move": "push-in 3%",
+     "note": "the pencil hovers; the faint reflection"
+    },
+    {
+     "start": 183.0,
+     "size": "insert",
+     "angle": "the pencil on the paper",
+     "move": "push-in 3%",
+     "note": "the first rough mark; he keeps going"
+    },
+    {
+     "start": 187.0,
+     "size": "medium",
+     "angle": "the room",
+     "move": "pull-out 4%",
+     "note": "warm sunrise; not a celebration; cut to black"
+    }
+   ],
+   "hud": {
+    "label": "LINES KEPT",
+    "value": "0",
+    "day": "DAY 5",
+    "steps": [
+     {
+      "t": 183.0,
+      "value": "1"
+     }
+    ]
+   },
+   "seed_shots": "8.1-8.4"
+  },
+  {
+   "id": "s20",
+   "start": 190.0,
+   "end": 196.0,
+   "act": 4,
+   "environment": "endcard",
+   "location": "end card: the desk, a fresh sheet",
+   "beat": "End card (the CTA): the desk top down at sunrise, a fresh sheet slides in beside the old sketch; the question; 'Tell us in the comments.'; the SUBSCRIBE button lands and settles.",
+   "link": "therefore",
+   "light_source": "sunrise (gold)",
+   "colour_temp": "warm",
+   "brightness": 6,
+   "emotion": "open",
+   "emotion_intensity": 5,
+   "device_state": "the old sketch and a fresh sheet",
+   "open_loop": null,
+   "closes_loop": null,
+   "new_info_events": [
+    {
+     "t": 190.0,
+     "what": "end card: a fresh sheet slides in"
+    },
+    {
+     "t": 190.6,
+     "what": "the question"
+    },
+    {
+     "t": 191.9,
+     "what": "tell us in the comments"
+    },
+    {
+     "t": 192.9,
+     "what": "the subscribe button"
+    }
+   ],
+   "audio_interrupts": [
+    {
+     "t": 190.5,
+     "what": "the sheet slides in"
+    },
+    {
+     "t": 192.9,
+     "what": "the button"
+    }
+   ],
+   "cues": [
+    {
+     "id": "paper_rustle_190_5",
+     "t": 190.5,
+     "sfx": "paper_rustle",
+     "gain": 0.7
+    },
+    {
+     "id": "click_192_9",
+     "t": 192.9,
+     "sfx": "click",
+     "gain": 0.45
+    }
+   ],
+   "captions": [
+    {
+     "t": 190.6,
+     "dur": 5.2,
+     "text": "What are you still getting ready to start?",
+     "y": 420,
+     "size": 84
+    },
+    {
+     "t": 191.9,
+     "dur": 3.9,
+     "text": "Tell us in the comments.",
+     "y": 580
+    }
+   ],
+   "villain_lines": [],
+   "music_role": "warm",
+   "retention_role": "mirror",
+   "share_moment": false,
+   "comment_moment": true,
+   "accent_allowed": [],
+   "ambience": [
+    "birdsong",
+    "room_tone"
+   ],
+   "props": [
+    "scrap sketch",
+    "fresh sheet"
+   ],
+   "layers": [
+    "the room (1.0)"
+   ],
+   "shots": [
+    {
+     "start": 190.0,
+     "size": "wide",
+     "angle": "the desk, top down",
+     "move": "slow push-in 3%",
+     "note": "end card"
+    }
+   ],
+   "hud": null,
+   "seed_shots": "end card"
+  }
+ ]
 }
