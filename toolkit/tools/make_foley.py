@@ -10,6 +10,8 @@ Writes 48 kHz mono 16-bit wavs into assets/sfx/. Run from toolkit/:  python tool
     mug_lift     a mug lifted off a desk         phone_slide  a phone slid over wood
 USEFUL: drip, toolbox_snap, squeak, tape_rip, valve_creak, wrench_lift, hiss, sign_bang, clamp_ratchet, squelch,
     rattle_hollow, plaster_crack, knock, pipe_groan, pipe_burst, spray, toolbox_scrape
+CLEAN SHEET: eraser, eraser_slide, sharpener, page_turn, card_slide, zipper, binding_press, book_close, notebook_tap,
+    pencil_down, hum, slipper
 """
 from pathlib import Path
 
@@ -329,6 +331,104 @@ KIT.update(drip=drip, toolbox_snap=toolbox_snap, squeak=squeak, tape_rip=tape_ri
            wrench_lift=wrench_lift, hiss=hiss, sign_bang=sign_bang, clamp_ratchet=clamp_ratchet, squelch=squelch,
            rattle_hollow=rattle_hollow, plaster_crack=plaster_crack, knock=knock, pipe_groan=pipe_groan,
            pipe_burst=pipe_burst, spray=spray, toolbox_scrape=toolbox_scrape)
+
+def eraser():
+    d = 0.7
+    t = t_of(d)
+    rub = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 7 * t))              # back and forth, rubber on paper
+    x = band(noise(d), 300, 2600) * rub * np.sin(np.pi * t / d) ** 0.7
+    return norm(fade(x, 20), 0.35)
+
+
+def eraser_slide():
+    d = 0.35
+    t = t_of(d)
+    x = band(noise(d), 200, 1800) * np.sin(np.pi * t / d) + 0.4 * sine(220, d, 0.02)  # pushed over the desk, a stop
+    return norm(fade(x, 10), 0.35)
+
+
+def sharpener():
+    d = 1.4
+    t = t_of(d)
+    turns = (np.sin(2 * np.pi * 4.5 * t) > 0.2).astype(float)       # blade bites in turns
+    x = band(noise(d), 1200, 7000) * (0.25 + turns) * np.sin(np.pi * t / d) ** 0.5
+    x += 0.2 * band(noise(d), 300, 900) * turns
+    return norm(fade(x, 20), 0.4)
+
+
+def page_turn():
+    d = 0.5
+    t = t_of(d)
+    x = band(noise(d), 700, 8000) * np.exp(-((t - 0.18) / 0.09) ** 2)  # a swish
+    x += 0.6 * band(noise(d), 200, 3000) * np.exp(-((t - 0.36) / 0.015) ** 2)  # the page lands
+    return norm(fade(x, 10), 0.4)
+
+
+def card_slide():
+    d = 0.3
+    t = t_of(d)
+    x = band(noise(d), 1500, 9000) * np.sin(np.pi * t / d) ** 2 + 0.5 * band(noise(d), 400, 3000) * np.exp(-((t - 0.26) / 0.008) ** 2)
+    return norm(fade(x, 8), 0.35)
+
+
+def zipper():
+    d = 0.9
+    t = t_of(d)
+    teeth = np.zeros(len(t))
+    for k in np.cumsum(np.full(60, 0.013)) + 0.05:                  # one tick per tooth
+        i = int(k * SR)
+        if i < len(t) - 200:
+            teeth[i:i + 200] += np.exp(-np.arange(200) / 30)
+    x = band(teeth * band(noise(d), 1000, 9000) + 0.05 * noise(d), 900, 9000) * np.sin(np.pi * t / d) ** 0.4
+    return norm(fade(x, 10), 0.45)
+
+
+def binding_press():
+    d = 1.0
+    x = 0.8 * band(noise(d), 100, 1500) * at(np.ones(int(0.25 * SR)) * np.linspace(0, 1, int(0.25 * SR)), 0.0, d)
+    x += at(sine(90, 0.6, 0.08) + 0.6 * sine(310, 0.6, 0.04) + 0.5 * band(noise(0.6), 200, 4000) * decay(0.6, 0.012), 0.3, d)
+    x += 0.4 * at(sine(1800, 0.2, 0.01), 0.32, d)                   # the staple
+    return norm(fade(x, 20), 0.7)
+
+
+def book_close():
+    d = 0.5
+    x = at(band(noise(0.1), 400, 4000) * np.linspace(0, 1, int(0.1 * SR)), 0.0, d)
+    x += at(sine(150, 0.4, 0.04) + 0.8 * band(noise(0.4), 100, 3000) * decay(0.4, 0.01), 0.1, d)
+    return norm(fade(x, 10), 0.6)
+
+
+def notebook_tap():
+    d = 0.35
+    x = sine(180, d, 0.03) + 0.5 * sine(420, d, 0.015) + 0.6 * band(noise(d), 300, 3500) * decay(d, 0.006)
+    return norm(fade(x, 8), 0.5)
+
+
+def pencil_down():
+    d = 0.4
+    x = sine(1900, d, 0.012) + 0.6 * sine(3100, d, 0.008) + 0.5 * band(noise(d), 1500, 8000) * decay(d, 0.004)
+    x += 0.6 * at(sine(2300, 0.2, 0.008) + 0.3 * band(noise(0.2), 1500, 8000) * decay(0.2, 0.003), 0.09, d)  # a roll-bounce
+    return norm(fade(x, 8), 0.4)
+
+
+def hum():
+    d = 3.0
+    t = t_of(d)
+    x = sine(55, d, 99) + 0.5 * sine(110, d, 99) + 0.2 * sine(165.4, d, 99)   # a low, warm drone: Tomorrow-Me near
+    x *= (0.85 + 0.15 * np.sin(2 * np.pi * 0.7 * t)) * np.minimum(1, t / 0.6) * np.minimum(1, (d - t) / 0.8)
+    return norm(fade(x, 40), 0.3)
+
+
+def slipper():
+    d = 0.4
+    t = t_of(d)
+    x = band(noise(d), 150, 1400) * np.exp(-((t - 0.1) / 0.05) ** 2) + 0.4 * sine(95, d, 0.03)  # a soft scuff
+    return norm(fade(x, 10), 0.35)
+
+
+KIT.update(eraser=eraser, eraser_slide=eraser_slide, sharpener=sharpener, page_turn=page_turn, card_slide=card_slide,
+           zipper=zipper, binding_press=binding_press, book_close=book_close, notebook_tap=notebook_tap,
+           pencil_down=pencil_down, hum=hum, slipper=slipper)
 
 if __name__ == "__main__":
     for name, fn in KIT.items():
