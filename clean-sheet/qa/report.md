@@ -7,6 +7,7 @@
 | 10 | 10 HOOK | PASS | 0:00.00 | s1 | first sound at 0.2 s (by 0.5 s) |
 | 10 | 10 HOOK | PASS | 0:00.00 | s1 | first text at 0.4 s (by 1.5 s) |
 | 10 | 10 HOOK | PASS |  |  | pain stated by 5 s: 'One empty square. Due Day 3.' |
+| 10 | 10 HOOK | PASS |  |  | first frame is not black |
 | 11 | 11 NOVELTY | PASS |  |  | new information every 2.6 s at most in the first 30 s |
 | 12 | 12 READING SPEED | PASS |  |  | 9 captions, all under 2 words/s and on screen 2.5 s or more; villain lines 2.2 s or more; thesis readable |
 | 13 | 13 MUTE TEST | INFO |  |  | read in order, sound off: One empty square. Due Day 3. / [villain] start fresh tomorrow. / Day 2. The shared studio. / [villain] start fresh tomorrow. / Day 3. The deadline. / Day 4. Edition #1 is out. / [villain] start fresh. / Three hours later. / Edition #2. Open. / Day 5. 6:12 a.m. / [thesis] Getting ready felt safer than starting badly. / What are you still getting ready to start? / Tell us in the comments. |
